@@ -105,7 +105,10 @@ def part_C():
         "Monétaire € 100 %": (["eurc"], lambda p, s: (lambda t, st: {"eurc": 1.0}), {}),
         "W1 CPPI plancher 100 %, m=4": (["us", "eurc"], lambda p, s: R.cppi_rule(p, H, 1.00), {"band": 0.05}),
         "W2 CPPI plancher 90 %, m=4": (["us", "eurc"], lambda p, s: R.cppi_rule(p, H, 0.90), {"band": 0.05}),
+        "W1-init (actualisation brute)": (["us", "eurc"], lambda p, s: R.cppi_rule(p, H, 1.00, tax_rate=0.0), {"band": 0.05}),
+        "W2-init (actualisation brute)": (["us", "eurc"], lambda p, s: R.cppi_rule(p, H, 0.90, tax_rate=0.0), {"band": 0.05}),
         "Statique 20/80": (["us", "eurc"], lambda p, s: R.static_rule(0.2, "eurc"), {"rebal_months": {1}}),
+        "Statique 10/90": (["us", "eurc"], lambda p, s: R.static_rule(0.1, "eurc"), {"rebal_months": {1}}),
         "Statique 40/60": (["us", "eurc"], lambda p, s: R.static_rule(0.4, "eurc"), {"rebal_months": {1}}),
         "Actions US 100 %": (["us"], lambda p, s: (lambda t, st: {"us": 1.0}), {}),
     }

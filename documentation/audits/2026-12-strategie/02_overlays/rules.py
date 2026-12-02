@@ -65,13 +65,16 @@ def static_rule(w, safe):
     return f
 
 
-def cppi_rule(p, horizon, floor_frac, m=4.0, init=1.0, safe="eurc"):
-    """Plancher = floor_frac * capital initial à l'échéance, actualisé au taux 3 mois € courant."""
+def cppi_rule(p, horizon, floor_frac, m=4.0, init=1.0, safe="eurc", tax_rate=0.314):
+    """Plancher = floor_frac * capital initial à l'échéance, actualisé au taux 3 mois € courant NET d'impôt
+    (le monétaire ne capitalise qu'à y*(1-31,4 %) en CTO). tax_rate=0 reproduit l'implémentation initiale
+    (actualisation au taux brut), conservée pour transparence."""
     rate = (p["eurc"].shift(-1)).values  # taux du mois t+1 connu à la fin du mois t (taux 3m observé en t)
 
     def f(t, st):
         rem = horizon - t
         y = rate[t] if not np.isnan(rate[t]) else 0.0
+        y = y * (1 - tax_rate) if y > 0 else y
         F = floor_frac * init / (1 + y) ** rem
         V = st["V"]
         x = 0.0 if V <= 0 else float(np.clip(m * (V - F) / V, 0, 1))

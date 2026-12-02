@@ -5,10 +5,11 @@ Conventions (fixées avant les tests) :
     (pas de look-ahead : le poids du mois t+1 n'utilise que des données <= fin du mois t) ;
   - coût de transaction : 0,15 % par côté (spread + commission eToro sur petits tickets) ;
   - conversion EUR<->USD : 0,50 % du montant net converti (dépôt, retrait, bascule USD<->EUR) ;
-  - impôt : PFU 30 % sur les plus-values nettes réalisées de l'année civile (PMP, gains calculés en EUR,
-    moins-values reportées sans limite — la loi limite à 10 ans), payé le 31/12 en vendant au prorata ;
-    revenus (dividendes US 32,2 % = 15 % retenue US non récupérable sur les PS + 17,2 % PS ; intérêts 30 %)
-    imposés au fil de l'eau et réinvestis nets ;
+  - impôt : PFU 31,4 % (2026) sur les plus-values nettes réalisées de l'année civile (PMP, gains calculés
+    en EUR, moins-values reportées sans limite — la loi limite à 10 ans), payé le 31/12 en vendant au prorata ;
+    supports capitalisants (CSPX/VWCE/XEON) : pas d'impôt annuel sur les revenus, seulement la retenue à la
+    source au niveau du fonds (15 % des dividendes US) et le TER ;
+  - conversion facturée selon la devise de COTATION (CSPX en USD : oui ; ligne cotée en EUR : non) ;
   - liquidation finale : vente totale, impôt sur les plus-values latentes, conversion USD->EUR.
 """
 import numpy as np
@@ -16,17 +17,22 @@ import pandas as pd
 
 TC = 0.0015
 FXC = 0.005
-TAX_CG = 0.30
+TAX_CG = 0.314  # PFU 2026 (12,8 % IR + 18,6 % PS), info vérifiée par l'agent implémentation
 
-# actif -> (colonne rendement, colonne revenu, devise, taux d'impôt sur revenu)
+# Supports réellement disponibles (agent implémentation) : CSPX (S&P 500 USD, capitalisant), VWCE (monde EUR,
+# capitalisant), XEON (monétaire EUR, capitalisant). Tous les supports sont modélisés CAPITALISANTS : aucun
+# impôt annuel en France, seule la retenue à la source au niveau du fonds (15 % sur dividendes US) réduit la
+# performance ; l'impôt (PFU) n'est dû qu'à la vente, sur la plus-value.
+# actif -> (col rendement, col revenu, exposition devise, devise de cotation, retenue fonds sur revenu, TER/an)
 ASSETS = {
-    "us": ("us", "us_inc", "USD", 0.322),
-    "mom": ("mom", "us_inc", "USD", 0.322),
-    "intl": ("intl", "intl_inc", "USD", 0.322),
-    "tb": ("rf", None, "USD", 0.30),       # T-bill USD (ETF type SGOV/BIL), tout est revenu
-    "ust": ("ust", "ust_inc", "USD", 0.30),
-    "eurc": ("eurc", None, "EUR", 0.30),   # monétaire EUR, tout est revenu
-    "bund": ("bund", "bund_inc", "EUR", 0.30),
+    "us": ("us", "us_inc", "USD", "USD", 0.15, 0.0007),      # CSPX
+    "us_eurlisted": ("us", "us_inc", "USD", "EUR", 0.15, 0.0007),  # même exposition, ligne cotée en EUR (SXR8)
+    "mom": ("mom", "us_inc", "USD", "USD", 0.15, 0.0030),
+    "intl": ("intl", "intl_inc", "USD", "USD", 0.10, 0.0020),
+    "tb": ("rf", None, "USD", "USD", 0.0, 0.0007),           # T-bills USD capitalisant (type IB01)
+    "ust": ("ust", "ust_inc", "USD", "USD", 0.0, 0.0007),
+    "eurc": ("eurc", None, "EUR", "EUR", 0.0, 0.0010),       # XEON
+    "bund": ("bund", "bund_inc", "EUR", "EUR", 0.0, 0.0009),
 }
 
 
@@ -34,7 +40,7 @@ def asset_arrays(p, names):
     """Rendement EUR total et revenu EUR (fraction de la valeur de début de mois) par actif."""
     R, I = {}, {}
     for a in names:
-        col, inc, cur, _ = ASSETS[a]
+        col, inc, cur, _l, _w, ter = ASSETS[a]
         r = p[col].values.astype(float)
         i = (p[inc].values.astype(float) if inc else r.copy())
         if cur == "USD":
@@ -44,6 +50,7 @@ def asset_arrays(p, names):
         else:
             R[a] = r
             I[a] = i
+        R[a] = R[a] - ter / 12
     return R, I
 
 
@@ -56,8 +63,8 @@ def simulate(p, names, weight_fn, init=1.0, contrib=0.0, band=0.0, rebal_months=
     rebal_months : si fourni (ensemble de numéros de mois), on ne trade qu'à ces mois (sauf apports)."""
     n = len(p)
     R, I = asset_arrays(p, names)
-    cur = {a: ASSETS[a][2] for a in names}
-    tinc = {a: ASSETS[a][3] for a in names}
+    cur = {a: ASSETS[a][3] for a in names}   # devise de cotation -> frais de conversion
+    tinc = {a: ASSETS[a][4] for a in names}  # retenue à la source au niveau du fonds
     vals = {a: 0.0 for a in names}
     basis = {a: 0.0 for a in names}
     year_gain = 0.0
@@ -134,7 +141,7 @@ def simulate(p, names, weight_fn, init=1.0, contrib=0.0, band=0.0, rebal_months=
             tx = tinc[a] * inc if (tax and inc > 0) else 0.0
             taxes_paid += tx
             vals[a] = v1 - tx
-            basis[a] += inc - tx  # revenu réinvesti
+            # fonds capitalisant : le revenu reste dans le prix, pas d'événement fiscal, PRU inchangé
         Vpost = sum(vals.values())
         # impôt annuel sur plus-values réalisées
         if tax and (months[t] == 12 or t == n - 1 and not liquidate):
