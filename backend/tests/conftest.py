@@ -69,6 +69,9 @@ def _isolate_universe_history(tmp_path_factory, monkeypatch):
         _ap, "_resolve_total_capital",
         lambda: (float(getattr(_cfg, "ACCOUNT_SIZE", _ap.DEFAULT_TOTAL_CAPITAL)), "config.ACCOUNT_SIZE"),
     )
+    # Support score : `market.duckdb` absent → repli yf.download par ticker
+    # (≈ 25 s de réseau par test). Résultat neutre, comme un échec de lecture.
+    monkeypatch.setattr(_ap, "_compute_support_for_ticker", lambda ticker, price: {})
     from modules import api_core
     monkeypatch.setattr(api_core, "API_TOKEN", "")
     monkeypatch.setattr(api_core, "ALLOW_UNAUTH", True)
