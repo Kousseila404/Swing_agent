@@ -289,3 +289,43 @@ Reste :
 - [x] API redémarrée, `POST /api/etoro/pretrade` actif (vérifié : RSP 500 $ → GO).
 - [ ] Bouton « Vérifier un ordre » dans l'UI (Phase 2, page « Aujourd'hui »).
 - [ ] Reprendre l'historique eToro dans le journal d'exécution (ex. clôture APH du 22/10).
+
+## 9. Plan d'exécution ADR-023 — séance du 2026-12-03 (approuvé en principe, « go » sur la liste)
+
+Snapshot de référence : 2026-12-02 21:24 UTC — compte 10 093 $, actions directes 2 746 $, cash 1 393 $.
+Part gérée ≈ 4 140 $ → cible RSP 70 % ≈ 2 900 $ ; MU conservée (rang momentum 4) ; ≈ 1 170 $ de cash
+attendent le satellite du 2027-01-04.
+
+**Étape A — clôtures (positions entières, `prepare-close` → go → `place-close`)**
+
+| Ticker | positionId | Valeur au 02/12 | P&L latent |
+|---|---|---|---|
+| INCY | 3417667688 | 302,55 $ | +52,55 |
+| PSX (4 lots) | 3549999615, 3579133262, 3607467795, 3637111596 | 300,89 $ | −15,43 |
+| FMX | 3550411382 | 290,22 $ | +10,22 |
+| DRH | 3550411241 | 255,16 $ | +35,16 |
+| CF | 3417442314 | 250,86 $ | −0,53 |
+| BNP.PA (Euronext) | 3550027592 | 240,02 $ | −59,98 |
+| NEM | 3501034464 | 225,77 $ | +25,77 |
+| EQT | 3417432709 | 217,98 $ | −32,02 |
+| CNC | 3550110495 | 211,75 $ | −8,25 |
+| HRTG | 3551180307 | 169,69 $ | −10,31 |
+| 0992.HK (HKEX, séance 01:30–08:00 UTC) | 3552179750 | 88,94 $ | −50,97 |
+| NUTX | 3551188694 | 69,10 $ | −10,90 |
+| ERO | 3551182025 | 38,44 $ | −21,56 |
+| *Résidus optionnels* KMAR.OL / SAGE CVR | 3416873333 / 3098056389 | 1,78 $ | — |
+
+Total ≈ 2 671 $ récupérés, P&L réalisé ≈ −86 $. Hors séance, eToro exécute la clôture à l'ouverture.
+
+**Étape B — achat cœur** (après rafraîchissement du snapshot et `etoro_pretrade RSP BUY montant`)
+- RSP (instrumentId 1078), ≈ 2 900 $ (70 % de la part gérée recalculée sur le snapshot post-ventes),
+  levier 1, ordre au marché en séance US, **SL catastrophe = 65 % du prix d'achat** (−35 %), pas de TP.
+
+**Après exécution**
+- Journaliser chaque fill (`python -m modules.my_portfolio_executions …`).
+- Écrire `backend/data/etoro/strategy_targets.json` (`{"weights": {"RSP": 0.70, "MU": …}, "cash_share": 1.0}`)
+  pour activer le critère d'écart de poids du monitor.
+- Mettre à jour `my_portfolio_data.py` / thèses (lignes clôturées → archivées).
+
+**2027-01-04** : rebalance satellite (30 titres, ≈ 1/30 de 30 % chacun), en ordonnant par `instrumentId`
+(attention `WELL` = crypto sur eToro ; Welltower à rechercher par nom).

@@ -172,3 +172,30 @@ définitivement ; rotation > 31 %/mois ou coûts > 60 bps/an → revue de
 l'implémentation ; écart de poids compte vs shadow > 10 % → gel (bug).
 Ce dispositif protège d'un échec, il ne prouvera pas d'edge (t = 2 demanderait
 ~25 ans pour 2 %/an). Rollback : `STRATEGY_MODE=basket`.
+
+## ADR-023 · 2026-12-02 — Le compte eToro RÉEL suit l'ADR-022 ; Alpaca gelé
+Contexte : audit complet du 2026-12-02 (`audits/2026-12-02-audit-complet.md`).
+Le portefeuille réel (14 actions choisies via TITAN, réfuté) ne suivait pas la
+stratégie décidée. Décision de l'utilisateur, après explication des limites
+(le cœur indiciel est le seul élément « vérifié » ; le satellite momentum n'a
+pas d'edge démontré, 0-2 %/an espérés au mieux) :
+
+- **Périmètre** : la part gérée par l'utilisateur sur eToro (actions directes
+  + cash du compte Trading). Le copy-trading n'est pas concerné.
+- **Règles** : celles de l'ADR-022, inchangées — 70 % RSP, 30 % satellite
+  momentum 12-1 (30 titres, 4/secteur, tampon rang ≤ 60), rebalance à la
+  1ʳᵉ séance du mois, régime SPY/MM200, stop catastrophe −35 % par ligne, pas
+  de TP, pas de sortie discrétionnaire.
+- **Mise en place en 2 temps** : séance du 2026-12-03 — clôture des 13 lignes
+  hors stratégie (MU, rang 4, conservée) et achat RSP ≈ 70 % ; satellite au
+  rebalance du 2027-01-04.
+- **Exécution** : chaque liste d'ordres passe par `modules/etoro_pretrade.py`
+  puis par le « go » explicite de l'utilisateur pour CETTE liste (connecteur
+  eToro, compte `real`). Aucun ordre automatique.
+- **Surveillance** : `modules/adr022_monitor.py` (quotidien, `run_titan.sh`
+  étape 6 + contrôle sentinel `adr022_criteria`) calcule les critères d'arrêt
+  de l'ADR-022 et alerte sur Telegram.
+- **Piège eToro** : certains symboles sont ambigus (`WELL` = crypto Moonwell,
+  pas Welltower) → toujours ordonner par `instrumentId` vérifié.
+- **Alpaca** : crons gelés (tracker, sync, auto-approve), code conservé,
+  `ALPACA_ENABLED=false`.
