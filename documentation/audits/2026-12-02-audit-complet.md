@@ -267,3 +267,25 @@ Reste à faire par l'utilisateur (refusé à Claude par le classifieur) :
 - Le processus `vite build --watch` ne reconstruisait plus depuis le 2026-11-20 : à relancer ou supprimer (le build est désormais manuel : `cd frontend && npm run build`).
 
 Suite : Phase 1 (garde-fou pré-trade eToro + journal d'exécution), puis décisions portefeuille (§6).
+
+## 8. Phase 1 — garde-fou eToro (2026-12-02)
+
+Fait :
+- [x] `backend/modules/etoro_pretrade.py` : verdict **GO / WARN / BLOCK** avant tout ordre eToro réel, sur la valeur totale du compte (copy + cash inclus). Règles : snapshot < 24 h (BLOCK), pas de levier ni de short (BLOCK), cash suffisant (BLOCK) et réserve ≥ 5 % (WARN), action individuelle > 5 % (WARN) / > 8 % (BLOCK), ETF indiciel large ≤ 70 %, secteur des actions directes > 10 % (WARN) / > 15 % (BLOCK), résultats dans ≤ 5 j (WARN), corrélation 1 an > 0,70 avec une ligne détenue (WARN), renfort d'une ligne au signal de vente déclenché ou sans thèse (WARN), vente ≤ valeur détenue (BLOCK). Contrôles réseau indisponibles → WARN « non vérifié », jamais GO silencieux. Aucun score TITAN utilisé.
+- [x] CLI : `cd backend && ./venv/bin/python -m modules.etoro_pretrade TICKER BUY|SELL MONTANT_USD`.
+- [x] Endpoint `POST /api/etoro/pretrade` `{ticker, side, amount_usd, leverage?}` (actif après redémarrage de l'API).
+- [x] Journal d'exécution : bug de perte de fill concurrent corrigé (un seul verrou) ; `Market_Open_At_Fill` NaN n'est plus compté « en séance » ; CLI `python -m modules.my_portfolio_executions TICKER BUY|SELL PARTS PRIX_NATIF ISO8601 --notes "..."`.
+- [x] Snapshot eToro rafraîchi via le connecteur le 2026-12-02 21:24 UTC (10 093 $ ; direct 27,1 % / copy 59,1 % / cash 13,8 %).
+- [x] Tests : 11 tests pré-trade + test de concurrence du journal ; 1515 tests verts ; ruff + mypy OK. `routers/etoro.py` ne renvoie plus le détail d'exception httpx au client.
+
+**Procédure d'un ordre réel (règle utilisateur : « go » explicite par ordre)** :
+1. Rafraîchir le snapshot (connecteur `get-my-portfolio-summary` → `python -m modules.etoro_sync --ingest fichier.json`, ou `/api/etoro/sync` si clés API).
+2. `python -m modules.etoro_pretrade …` → BLOCK = on n'envoie pas ; WARN = chaque avertissement présenté à l'utilisateur.
+3. `prepare-trade` / `prepare-close` (connecteur eToro, compte `real`) → présentation complète.
+4. « go » explicite de l'utilisateur pour CET ordre → `place-trade` / `place-close`.
+5. Journaliser le fill (`python -m modules.my_portfolio_executions …`), puis rafraîchir le snapshot.
+
+Reste :
+- [ ] `sudo systemctl restart swing-api` pour activer `POST /api/etoro/pretrade` (refusé à Claude par le classifieur cette fois).
+- [ ] Bouton « Vérifier un ordre » dans l'UI (Phase 2, page « Aujourd'hui »).
+- [ ] Reprendre l'historique eToro dans le journal d'exécution (ex. clôture APH du 22/10).

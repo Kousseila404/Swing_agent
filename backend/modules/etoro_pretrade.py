@@ -109,7 +109,7 @@ def _universe_sectors() -> dict[str, str]:
     except Exception:
         return {}
     if isinstance(tickers, dict):
-        return {t: r.get("sector") for t, r in tickers.items() if isinstance(r, dict) and r.get("sector")}
+        return {t: str(r["sector"]) for t, r in tickers.items() if isinstance(r, dict) and r.get("sector")}
     return {r["ticker"]: r["sector"] for r in tickers if isinstance(r, dict) and r.get("ticker") and r.get("sector")}
 
 
