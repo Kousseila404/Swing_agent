@@ -286,6 +286,6 @@ Fait :
 5. Journaliser le fill (`python -m modules.my_portfolio_executions …`), puis rafraîchir le snapshot.
 
 Reste :
-- [ ] `sudo systemctl restart swing-api` pour activer `POST /api/etoro/pretrade` (refusé à Claude par le classifieur cette fois).
+- [x] API redémarrée, `POST /api/etoro/pretrade` actif (vérifié : RSP 500 $ → GO).
 - [ ] Bouton « Vérifier un ordre » dans l'UI (Phase 2, page « Aujourd'hui »).
 - [ ] Reprendre l'historique eToro dans le journal d'exécution (ex. clôture APH du 22/10).
