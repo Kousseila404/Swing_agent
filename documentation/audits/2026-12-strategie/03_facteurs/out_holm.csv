@@ -1,0 +1,45 @@
+,p_brut,p_holm,signif_5pct_holm
+LS post-pub Europe Mom,0.0001,0.0044,True
+LS post-pub DevExUS Mom,0.0008,0.0344,True
+LS post-pub DevExUS HML,0.0072,0.3024,False
+LowVol vs mix post-2006 LowVar-quintile,0.0112,0.4584,False
+LS post-pub Europe HML,0.0445,1.0,False
+LO post-pub US LowBeta-grandes,0.0778,1.0,False
+LS post-pub US Mom,0.0845,1.0,False
+ETF USMV vs SPY,0.1094,1.0,False
+ETF SPLV vs SPY,0.1338,1.0,False
+LO post-pub DevExUS Value,0.1525,1.0,False
+ETF MVOL.L vs URTH,0.1811,1.0,False
+ETF XDEW.DE vs SXR8.DE,0.1882,1.0,False
+LS post-pub DevExUS RMW,0.1909,1.0,False
+LS post-pub Europe RMW,0.2832,1.0,False
+LO post-pub US LowVar-grandes,0.2918,1.0,False
+LS post-pub DevExUS CMA,0.3198,1.0,False
+LS post-pub US HML,0.3269,1.0,False
+ETF IQLT vs EFA,0.3627,1.0,False
+LO post-pub US Momentum,0.372,1.0,False
+LO post-pub Europe Value,0.3851,1.0,False
+LO post-pub US Value,0.4039,1.0,False
+LS post-pub US RMW,0.4179,1.0,False
+LO post-pub Europe Momentum,0.51,1.0,False
+ETF IS3R.DE vs EUNL.DE,0.534,1.0,False
+LO post-pub DevExUS Profitab.,0.5545,1.0,False
+LO post-pub US Profitab.,0.5609,1.0,False
+LowVol vs mix post-2006 LowVar-grandes,0.5932,1.0,False
+ETF EFAV vs EFA,0.6548,1.0,False
+ETF IMTM vs EFA,0.6674,1.0,False
+ETF QUAL vs SPY,0.7116,1.0,False
+LO post-pub US LowVar-quintile,0.7141,1.0,False
+LS post-pub Europe CMA,0.745,1.0,False
+LO post-pub US EW-grandes,0.7518,1.0,False
+ETF IS3S.DE vs EUNL.DE,0.7605,1.0,False
+ETF MTUM vs SPY,0.7657,1.0,False
+LO post-pub Europe Profitab.,0.7751,1.0,False
+LO post-pub DevExUS Momentum,0.7813,1.0,False
+ETF VLUE vs SPY,0.7845,1.0,False
+LS post-pub US LowVar,0.823,1.0,False
+LS post-pub US SMB,0.8638,1.0,False
+ETF RSP vs SPY,0.8915,1.0,False
+LowVol vs mix post-2006 LowBeta-grandes,0.9293,1.0,False
+ETF IS3Q.DE vs EUNL.DE,0.9583,1.0,False
+LS post-pub US CMA,0.9733,1.0,False
