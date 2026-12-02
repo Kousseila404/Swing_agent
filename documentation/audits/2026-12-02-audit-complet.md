@@ -262,7 +262,7 @@ Fait :
 - [x] Token API retiré du bundle JS (`client.js` sans repli `VITE_API_TOKEN`, variable retirée de `frontend/.env.production.local`), `API_TOKEN` régénéré dans `backend/.env`, frontend reconstruit (`dist/` vidé des anciens chunks).
 
 Reste à faire par l'utilisateur (refusé à Claude par le classifieur) :
-- [ ] `sudo systemctl restart swing-api` — **tant que ce n'est pas fait, l'API accepte encore l'ancien token et refuse le nouveau** (warm de `run_titan.sh` en 401).
+- [x] `sudo systemctl restart swing-api` — fait le 2026-12-02 (nouveau token 200, sans token 401).
 - [ ] Coller le nouveau token dans l'UI → Préférences (lecture : `grep ^API_TOKEN backend/.env`).
 - Le processus `vite build --watch` ne reconstruisait plus depuis le 2026-11-20 : à relancer ou supprimer (le build est désormais manuel : `cd frontend && npm run build`).
 
