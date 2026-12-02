@@ -16,7 +16,7 @@ UA = {"User-Agent": "Mozilla/5.0 (research script)"}
 FRED = {
     # change
     "DEXUSEU": "USD par EUR, quotidien, 1999+",
-    "DEXGEUS": "DEM par USD, quotidien, 1971-2001",
+    "CCUSSP01DEM650N": "USD par EUR synthétique (DEM×1,95583), fin de période, OCDE 1960+",
     # taux US (moyennes mensuelles, %)
     "TB3MS": "T-bill 3 mois US",
     "GS2": "Treasury 2 ans constant maturity (1976+)",
@@ -45,7 +45,7 @@ def main():
         raw = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}")
         open(out, "wb").write(raw)
         print("ok", sid, len(raw))
-    for name in ["F-F_Research_Data_Factors", "F-F_Developed_3_Factors"]:
+    for name in ["F-F_Research_Data_Factors", "Developed_3_Factors"]:
         out = os.path.join(DATA, f"ff_{name}.csv")
         if os.path.exists(out) and "--force" not in sys.argv:
             continue
