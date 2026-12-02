@@ -14,13 +14,19 @@ McLean-Pontiff) : value HML 1985 (Rosenberg-Reid-Lanstein), momentum 1993
 (Titman-Wei-Xie), taille SMB 1981 (Banz), faible variance 2006 (Ang-Hodrick-Xing-Zhang).
 Seconde coupure « vrai hors échantillon produit » : date de lancement de chaque ETF.
 
+**Précision reçue avant tout calcul (même jour)** : mariage ≈ fin 2028 avec une partie
+seulement du capital → deux poches. Ma question porte sur la **poche actions long terme**
+(horizon 5-10 ans et plus, taille = une partie seulement des ≈ 4 100 $ + 140 €/mois).
+Les critères C4/S3 ci-dessous sont donc évalués sur fenêtres glissantes de **5 et 10 ans**
+(3 ans gardé en sensibilité). Changement fait avant d'avoir vu un seul résultat.
+
 **Critères — tilt factorielle long-only (ETF) retenue seulement si TOUS :**
 - C1 : excès long-only vs marché capi, net du surcoût de mise en œuvre, t ≥ 2 sur la
   période post-publication US ;
 - C2 : même signe sur les marchés développés hors US / Europe 1990+ (réplication) ;
 - C3 : significatif après correction multiple (Holm, sur toutes les variantes consignées) ;
-- C4 : sur l'horizon du profil (fenêtres glissantes de 3 ans), probabilité de faire
-  moins bien que le marché < 40 % ;
+- C4 : sur l'horizon de la poche (fenêtres glissantes de 5 et 10 ans), probabilité de
+  faire moins bien que le marché < 40 % ;
 - C5 : n'aggrave ni le drawdown maximal ni la CVaR 5 % en EUR ;
 - C6 : historique réel de l'ETF depuis son lancement : estimation ponctuelle ≥ 0 vs
   l'indice capi correspondant.
@@ -30,7 +36,7 @@ Seconde coupure « vrai hors échantillon produit » : date de lancement de chaq
   réalistes, t ≥ 2 sur données sans biais de survivance (CRSP / Ken French) ;
 - S2 : coût total eToro de CE satellite (commission par ligne, change, spread, impôt)
   inférieur à la moitié de la prime post-publication estimée ;
-- S3 : sur 3 ans, probabilité de sous-performer le marché < 40 %.
+- S3 : sur 5 et 10 ans, probabilité de sous-performer le marché < 40 %.
 Sinon : satellite rejeté.
 
 **Critère — faible volatilité « pour tenir −25 % » :** pertinente seulement si le
