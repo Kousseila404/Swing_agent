@@ -4,9 +4,9 @@
 // POST renvoie {ok, ...} (pas de throw) pour que les call-sites mutants
 // puissent afficher res.detail sans try/catch.
 //
-// Token : localStorage.api_token (runtime, dev) prioritaire sur VITE_API_TOKEN
-// (build). Localstorage est XSS-visible — acceptable pour SPA interne
-// mono-user (cf memory reference_api_auth.md pour le trade-off).
+// Token : localStorage.api_token uniquement (saisi dans Préférences).
+// Audit 2026-12-02 (P1-1) : plus de repli VITE_API_TOKEN — il copiait le
+// token complet dans le bundle JS servi au navigateur.
 
 const BASE = '/api';
 
@@ -14,8 +14,8 @@ const _getToken = () => {
   try {
     const ls = typeof localStorage !== 'undefined' ? localStorage.getItem('api_token') : null;
     if (ls) return ls;
-  } catch { /* localStorage bloqué (Safari private, SSR…) → fallback env */ }
-  return (import.meta?.env?.VITE_API_TOKEN || '').toString();
+  } catch { /* localStorage bloqué (Safari private, SSR…) */ }
+  return '';
 };
 
 const _authHeaders = () => {
