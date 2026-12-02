@@ -75,3 +75,28 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def daily_dd():
+    """DD journaliers en EUR (pic→creux dans la fenêtre), EURUSD=X yfinance (USD par EUR)."""
+    fx = pd.read_csv(os.path.join(DATA, "etf_EURUSD=X.csv"), parse_dates=[0], index_col=0).iloc[:, 0]
+    rows = []
+    for t in sorted({p[0] for p in PAIRS} | {p[1] for p in PAIRS}):
+        ccy = next(p[2] for p in PAIRS if t in p[:2])
+        s = pd.read_csv(os.path.join(DATA, f"etf_{t}.csv"), parse_dates=[0], index_col=0).iloc[:, 0].dropna()
+        if ccy == "USD":
+            s = (s / fx.reindex(s.index).ffill()).dropna()
+        row = {"ticker": t}
+        for ep, (a, b) in {"2008": ("2007-06-01", "2009-12-31"), "2020": ("2020-01-01", "2020-12-31"),
+                           "2022": ("2022-01-01", "2022-12-31")}.items():
+            w = s.loc[a:b]
+            if len(w) > 100 and s.index[0] <= pd.Timestamp(a):
+                row[f"dd_jour_eur_{ep}"] = (w / w.cummax() - 1).min()
+        rows.append(row)
+    out = pd.DataFrame(rows).set_index("ticker")
+    out.round(3).to_csv(os.path.join(HERE, "out_etf_daily_dd.csv"))
+    print(out.round(3))
+
+
+if __name__ == "__main__" and "--daily" in sys.argv:
+    daily_dd()
