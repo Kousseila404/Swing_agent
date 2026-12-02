@@ -62,6 +62,13 @@ def _isolate_universe_history(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(_cfg, "TELEGRAM_CHAT_ID", "", raising=False)
     monkeypatch.setattr(_cfg, "BROKER_MODE", "paper", raising=False)
     monkeypatch.setattr(bgw, "_broker_instance", None)
+    # Equity du compte : jamais lue sur le broker pendant les tests (réseau,
+    # résultat dépendant du compte live) → repli déterministe ACCOUNT_SIZE.
+    from modules import auto_proposer as _ap
+    monkeypatch.setattr(
+        _ap, "_resolve_total_capital",
+        lambda: (float(getattr(_cfg, "ACCOUNT_SIZE", _ap.DEFAULT_TOTAL_CAPITAL)), "config.ACCOUNT_SIZE"),
+    )
     from modules import api_core
     monkeypatch.setattr(api_core, "API_TOKEN", "")
     monkeypatch.setattr(api_core, "ALLOW_UNAUTH", True)
