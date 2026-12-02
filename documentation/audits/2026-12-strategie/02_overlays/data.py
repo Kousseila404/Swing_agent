@@ -81,7 +81,7 @@ def build_monthly():
 
     # EUR/USD (USD pour 1 EUR) fin de mois
     usd_per_dem = _fred("CCUSSP01DEM650N"); usd_per_dem.index = usd_per_dem.index + pd.offsets.MonthEnd(0)
-    eurusd_old = usd_per_dem * DEM_PER_EUR
+    eurusd_old = usd_per_dem  # série OECD déjà exprimée en équivalent EUR (DEM / 1.95583)
     d = _fred("DEXUSEU")
     eurusd_new = me(d)
     eurusd = pd.concat([eurusd_old[eurusd_old.index < "1999-01-01"], eurusd_new])
