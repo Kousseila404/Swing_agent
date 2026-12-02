@@ -80,3 +80,20 @@ def test_alpaca_checks_na_when_alpaca_frozen(monkeypatch):
     for name in s._ALPACA_CHECKS:
         assert by_name[name].status == s.OK
         assert "gelé" in by_name[name].detail
+
+
+def test_adr022_criteria_check(monkeypatch, tmp_path):
+    from datetime import UTC, datetime
+
+    from modules import sentinel as s
+    monkeypatch.setattr(s, "DATA", tmp_path)
+    now = datetime(2026, 12, 2, 21, 0, tzinfo=UTC)
+    assert s.check_adr022_criteria(now).status == s.WARN  # jamais calculé
+    (tmp_path / "adr022_monitor.json").write_text(
+        '{"computed_at": "2026-12-02", "breaches": [], "satellite_cum": 0.01, "rsp_cum": 0.01, '
+        '"worst_rel_drawdown": 0.0, "excess_cum": 0.0}')
+    assert s.check_adr022_criteria(now).status == s.OK
+    (tmp_path / "adr022_monitor.json").write_text(
+        '{"computed_at": "2026-12-02", "breaches": [{"critere": "drawdown_relatif", "action": "ARRÊT", '
+        '"detail": "x"}]}')
+    assert s.check_adr022_criteria(now).status == s.CRIT

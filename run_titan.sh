@@ -321,6 +321,12 @@ if [[ $rc_hedge -ne 0 ]]; then
     echo "WARN: bear_hedge exit=$rc_hedge (vérifier macro_state.json + broker)"
 fi
 
+# ── 6. Critères d'arrêt ADR-022 (audit 2026-12-02) ──────────────
+#     Rejoue la règle 70 % RSP / 30 % momentum sur price_panel et alerte
+#     Telegram si un critère d'arrêt est atteint. Non bloquant.
+echo "── Step 6 : adr022_monitor (critères d'arrêt)"
+"$PYTHON" -m modules.adr022_monitor || echo "WARN: adr022_monitor exit=$? (non bloquant)"
+
 # ── Exit code synthétique ────────────────────────────────────────
 final_rc=0
 if [[ $rc_sched -ne 0 ]]; then

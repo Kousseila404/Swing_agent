@@ -136,15 +136,19 @@ def simulate(series: dict[str, tuple[list[str], list[float]]], sectors: dict[str
             new_w = {t: 1 / len(new) for t in new} if new else {}
             to = 0.5 * sum(abs(new_w.get(t, 0) - old_w.get(t, 0)) for t in set(old_w) | set(new_w))
             if held or new:
-                turnovers.append(to)
                 cost = 2 * to * COST_BPS / 10_000
-                costs += cost
                 sat_val *= 1 - cost
+                # Le déploiement initial (vide → panier) et les bascules de
+                # régime ne sont pas de la ROTATION : ils restent dans le
+                # rendement mais pas dans les critères rotation / coûts.
+                if held and new:
+                    turnovers.append(to)
+                    costs += cost
             held = new
         curve.append({"date": day, "satellite": round(sat_val, 5), "rsp": round(rsp_val, 5)})
         prev_day = day
     n_days = len(curve)
-    years = max(n_days / 252, 1 / 252)
+    years = max(n_days / 252, 21 / 252)  # au moins un mois : pas d'annualisation explosive
     return {
         "start": start, "last_date": curve[-1]["date"] if curve else None, "n_days": n_days,
         "satellite_cum": round(sat_val - 1, 4), "rsp_cum": round(rsp_val - 1, 4),
@@ -182,8 +186,8 @@ def evaluate(result: dict[str, Any], drift: dict[str, Any] | None, today: date) 
     if months >= 24 and result["excess_cum"] < 0:
         breaches.append({"critere": "exces_24m", "action": "100 % RSP définitivement",
                          "detail": f"excès {result['excess_cum']:+.1%} < 0 à 24 mois"})
-    if (result["avg_turnover_month"] or 0) > TURNOVER_MAX or result["costs_bps_per_year"] > COSTS_MAX_BPS_YR \
-            and result["n_rebalances"] >= 3:
+    if result["n_rebalances"] >= 3 and (
+            (result["avg_turnover_month"] or 0) > TURNOVER_MAX or result["costs_bps_per_year"] > COSTS_MAX_BPS_YR):
         breaches.append({"critere": "rotation_couts", "action": "revue de l'implémentation",
                          "detail": f"rotation {result['avg_turnover_month']} / coûts {result['costs_bps_per_year']} bps/an"})
     if drift and drift["max_gap_pts"] > WEIGHT_DRIFT_MAX_PTS:

@@ -303,6 +303,27 @@ def check_etoro_snapshot(now: datetime) -> Check:
     return Check("etoro_snapshot", OK, f"snapshot eToro âgé de {age} h", age)
 
 
+def check_adr022_criteria(now: datetime) -> Check:
+    """Critères d'arrêt ADR-022 calculés par modules/adr022_monitor (audit 2026-12-02)."""
+    out = _read_json(DATA / "adr022_monitor.json", None)
+    if not out:
+        return Check("adr022_criteria", WARN, "critères d'arrêt jamais calculés",
+                     None, "python -m modules.adr022_monitor")
+    try:
+        age_d = (now.date() - datetime.fromisoformat(str(out.get("computed_at"))).date()).days
+    except ValueError:
+        age_d = None
+    if out.get("breaches"):
+        crit = ", ".join(f"{b['critere']} → {b['action']}" for b in out["breaches"])
+        return Check("adr022_criteria", CRIT, f"critère d'arrêt atteint : {crit}", out["breaches"])
+    if age_d is None or age_d > 3:
+        return Check("adr022_criteria", WARN, f"critères d'arrêt non recalculés depuis {age_d} j", age_d,
+                     "vérifier l'étape adr022_monitor de run_titan.sh")
+    return Check("adr022_criteria", OK,
+                 f"satellite {out.get('satellite_cum', 0):+.2%} vs RSP {out.get('rsp_cum', 0):+.2%} "
+                 f"(DD relatif {out.get('worst_rel_drawdown', 0):.2%})", out.get("excess_cum"))
+
+
 def check_log_errors(now: datetime) -> Check:
     cutoff = (now - timedelta(hours=24)).strftime("%Y-%m-%d %H:%M")
     counts: dict[str, int] = {}
@@ -363,7 +384,7 @@ def run_checks() -> Report:
         ("proposals_flow", (now,)), ("pipeline_daily", (now,)), ("api_alive", ()),
         ("oom_kills", ()), ("tracker_heartbeat", (now, market_open)), ("deployment", ()),
         ("equity_sanity", ()), ("universe_fresh", (now,)), ("log_errors", (now,)),
-        ("host_resources", ()), ("unjournaled_orders", ()), ("etoro_snapshot", (now,)),
+        ("host_resources", ()), ("unjournaled_orders", ()), ("etoro_snapshot", (now,)), ("adr022_criteria", (now,)),
     ):
         if not alpaca_on and name in _ALPACA_CHECKS:
             checks.append(Check(name, OK, "N/A — compte Alpaca gelé (audit 2026-12-02, ALPACA_ENABLED=false)"))
