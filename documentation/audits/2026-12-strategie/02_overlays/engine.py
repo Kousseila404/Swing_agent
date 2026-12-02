@@ -136,7 +136,6 @@ def simulate(p, names, weight_fn, init=1.0, contrib=0.0, band=0.0, rebal_months=
             vals[a] = v1 - tx
             basis[a] += inc - tx  # revenu réinvesti
         Vpost = sum(vals.values())
-        twr[t] = Vpost / Vprev - 1 if Vprev > 0 else np.nan
         # impôt annuel sur plus-values réalisées
         if tax and (months[t] == 12 or t == n - 1 and not liquidate):
             net = year_gain - carry
@@ -154,6 +153,8 @@ def simulate(p, names, weight_fn, init=1.0, contrib=0.0, band=0.0, rebal_months=
                 carry = -net
             year_gain = 0.0
         if t == n - 1:
+            V_last = sum(vals.values())
+            twr[t] = V_last / Vprev - 1 if Vprev > 0 else np.nan
             break
         V = sum(vals.values())
         hwm = max(hwm + contrib, V + contrib)
@@ -174,6 +175,8 @@ def simulate(p, names, weight_fn, init=1.0, contrib=0.0, band=0.0, rebal_months=
         elif allowed and dev > band:
             trade_to(target, 0.0)
         V_series[t] = sum(vals.values())
+        # rendement pondéré dans le temps, NET d'impôt réalisé et de coûts du mois, hors apport
+        twr[t] = (V_series[t] - contrib) / Vprev - 1 if Vprev > 0 else np.nan
     V_series[n - 1] = sum(vals.values())
     final_gross = V_series[n - 1]
     final_net = final_gross
