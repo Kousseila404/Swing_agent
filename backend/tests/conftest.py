@@ -43,6 +43,11 @@ def _isolate_universe_history(tmp_path_factory, monkeypatch):
     monkeypatch.delenv("ETORO_USER_KEY", raising=False)
     from modules import broker_gateway as bgw
     monkeypatch.setattr(bgw, "UNJOURNALED_PATH", etoro_dir / "unjournaled_orders.jsonl")
+    from modules import etoro_pretrade as ept
+    monkeypatch.setattr(ept, "_SECTOR_CACHE", etoro_dir / "sector_cache.json")
+    from modules import my_portfolio_executions as mpe
+    monkeypatch.setattr(mpe, "CSV_PATH", etoro_dir / "my_portfolio_executions.csv")
+    monkeypatch.setattr(mpe, "CSV_LOCK_PATH", etoro_dir / "my_portfolio_executions.csv.lock")
     # Le profil de scoring de prod (backend/.env) ne doit pas changer les
     # attentes des tests : composite historique par défaut (V15 testé à part).
     from modules.sector_metrics import _scoring

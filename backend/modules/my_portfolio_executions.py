@@ -181,16 +181,21 @@ def _save_executions(df: pd.DataFrame) -> None:
     """Écrit dans un `.tmp` puis renomme atomiquement — même garantie que
     `evaluation.save_journal` (pas de corruption si le processus est
     interrompu, pas d'écrasement concurrent d'un autre POST)."""
-    tmp_path = CSV_PATH.with_suffix(".tmp")
     with FileLock(str(CSV_LOCK_PATH), timeout=10):
-        CSV_PATH.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            df.to_csv(tmp_path, index=False)
-            tmp_path.replace(CSV_PATH)
-        except Exception as exc:
-            logger.error(f"[my_portfolio_executions] Écriture échouée : {exc}")
-            tmp_path.unlink(missing_ok=True)
-            raise
+        _save_unlocked(df)
+
+
+def _save_unlocked(df: pd.DataFrame) -> None:
+    """Écriture atomique ; l'appelant DOIT tenir `CSV_LOCK_PATH`."""
+    tmp_path = CSV_PATH.with_suffix(".tmp")
+    CSV_PATH.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        df.to_csv(tmp_path, index=False)
+        tmp_path.replace(CSV_PATH)
+    except Exception as exc:
+        logger.error(f"[my_portfolio_executions] Écriture échouée : {exc}")
+        tmp_path.unlink(missing_ok=True)
+        raise
 
 
 def log_execution(
@@ -203,10 +208,12 @@ def log_execution(
 ) -> dict[str, Any]:
     """Calcule les champs dérivés d'un fill et l'ajoute au journal (append)."""
     row = compute_execution(ticker, direction, shares, fill_price_native, executed_at, notes)
+    # Audit 2026-12-02 (P1-14) : lecture + ajout + écriture sous UN SEUL
+    # verrou — avant, deux POST simultanés pouvaient perdre un fill.
     with FileLock(str(CSV_LOCK_PATH), timeout=10):
         df = pd.read_csv(CSV_PATH, dtype={"Ticker": str}) if CSV_PATH.exists() else _empty_df()
-    df = pd.concat([df, pd.DataFrame([row])], ignore_index=True)
-    _save_executions(df)
+        df = pd.concat([df, pd.DataFrame([row])], ignore_index=True)
+        _save_unlocked(df)
     return row
 
 
@@ -227,7 +234,10 @@ def get_summary(df: pd.DataFrame) -> dict[str, Any]:
         }
 
     slippage = pd.to_numeric(df["Slippage_Usd"], errors="coerce")
-    market_open = df["Market_Open_At_Fill"].astype(bool)
+    # NaN (valeur inconnue relue du CSV) ≠ « en séance » (audit 2026-12-02 P2).
+    market_open = df["Market_Open_At_Fill"].map(
+        lambda v: str(v).strip().lower() in ("true", "1", "1.0")
+    )
     n_fills = len(df)
     n_outside = int((~market_open).sum())
 
@@ -250,3 +260,30 @@ def get_summary(df: pd.DataFrame) -> dict[str, Any]:
         "pct_fills_outside_market": round(100.0 * n_outside / n_fills, 1),
         "worst_executions": worst_executions,
     }
+
+
+def main(argv: list[str] | None = None) -> int:
+    """CLI — journalise un fill eToro réel juste après son exécution.
+
+    Exemple : python -m modules.my_portfolio_executions EQT BUY 4.16 52.40 \
+              2026-12-03T15:31:00+00:00 --notes "renfort, pretrade WARN accepté"
+    """
+    import argparse
+    import json
+
+    ap = argparse.ArgumentParser(description="Ajoute un fill au journal d'exécution my_portfolio")
+    ap.add_argument("ticker")
+    ap.add_argument("direction", choices=["BUY", "SELL"])
+    ap.add_argument("shares", type=float)
+    ap.add_argument("fill_price_native", type=float)
+    ap.add_argument("executed_at", help="ISO 8601 avec fuseau, ex. 2026-12-03T15:31:00+00:00")
+    ap.add_argument("--notes", default="")
+    args = ap.parse_args(argv)
+    row = log_execution(args.ticker.upper(), args.direction, args.shares, args.fill_price_native,
+                        datetime.fromisoformat(args.executed_at), args.notes)
+    print(json.dumps(row, indent=2, ensure_ascii=False, default=str))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

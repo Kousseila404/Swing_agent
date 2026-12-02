@@ -187,3 +187,25 @@ class TestSummary:
         summary = mpe.get_summary(df)
         assert summary["n_fills_outside_market"] == 1
         assert summary["pct_fills_outside_market"] == pytest.approx(50.0)
+
+
+def test_log_execution_concurrent_appends_keep_every_fill(monkeypatch):
+    """Audit 2026-12-02 P1-14 : deux journalisations simultanées ne perdent rien."""
+    import threading
+    from datetime import UTC, datetime
+
+    from modules import my_portfolio_executions as mpe
+
+    monkeypatch.setattr(mpe, "compute_execution", lambda t, d, s, p, at, notes="": {
+        "Date": "2026-12-02", "Ticker": t, "Direction": d, "Shares": s, "Fill_Price_Native": p,
+        "Currency": "USD", "Executed_At": at.isoformat(), "Primary_Exchange": "US",
+        "Market_Open_At_Fill": True, "Reference_Price_USD": None, "Reference_Price_Resolution": None,
+        "Slippage_Bps": None, "Slippage_Usd": None, "Notes": notes,
+    })
+    at = datetime(2026, 12, 2, 15, 0, tzinfo=UTC)
+    threads = [threading.Thread(target=mpe.log_execution, args=(f"T{i}", "BUY", 1.0, 10.0, at)) for i in range(8)]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    assert len(mpe.load_executions()) == 8
