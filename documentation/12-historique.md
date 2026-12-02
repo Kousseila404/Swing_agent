@@ -37,7 +37,7 @@ sont le déploiement continu).
   UTC (ouverture), brackets DAY → stops perdus le soir même.
 
 ## 2026-09-17 — Audit intégral et refonte (une journée)
-- Matin : audit complet (`documentation/audits/2026-09-17-audit-integral.md`) :
+- Matin : audit complet (rapport supprimé, git 3277ae1) :
   4 bugs P0, cron en mauvais fuseau, cash drag 80 %, compte −1 % vs SPY +7,5 %
   vs panier +18 %.
 - Après-midi : Lots 1→6 livrés — brackets GTC + ré-armement (6 stops posés
@@ -65,18 +65,18 @@ sont le déploiement continu).
 - 11-06 : audit des pertes — proposer mort depuis le 09-18 (`KeyError`),
   SL/TS évalués sur des prix hors séance, aucun edge hors échantillon.
 - 11-18 : architecture d'agents (sentinel de résultats + triage IA, 5 agents
-  `sq-*`) ; audit intégral 11 agents (`audits/2026-11-18-audit-integral.md`) :
+  `sq-*`) ; audit intégral 11 agents (rapport supprimé, git 3277ae1) :
   IC TITAN live négatif, OOM `_SNAP_CACHE`, insider faux, copy-trading invisible.
 - 11-20 après-midi : les 11 premiers P0 corrigés (OOM, warm hors API,
   insider, WFO sans bootstrap, prix shadow, lock fundamentals, sizing 10 k$,
   killswitch borné, CI, requirements, bannière 401).
-- 11-20 soir (`audits/2026-11-20-audit-boost.md`) :
+- 11-20 soir (rapport supprimé, git 3277ae1) :
   - argent réel eToro visible (`etoro_sync`, carte Cockpit, ADR-019) ;
   - toutes les lectures `/api/*` authentifiées (ADR-020) ;
   - chaîne d'ordres P1-1/3/4/5/6 (séance, univers partiel, double achat,
     ordre non journalisé, killswitch fail-closed) ; sentinel +2 contrôles ;
   - TITAN V15 (value + filtre qualité) déployé puis **retiré** le soir même ;
-  - recherche 6 agents (`audits/2026-11-20-recherche-scoring.md`) : aucun
+  - recherche 6 agents (rapport supprimé, git 3277ae1) : aucun
     score de sélection n'a d'edge démontré après biais de survivance
     (+5,5 à +6,6 pts/an) ; bugs momentum 8M-1M, dividende ×100, seuil Risk ;
   - compte paper passé en **cœur-satellite** : 70 % RSP + 30 % momentum

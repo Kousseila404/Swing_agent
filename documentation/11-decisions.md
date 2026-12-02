@@ -141,13 +141,13 @@ positif et stable. Décision : profil `v15_value_quality` (composite = moyenne
 des percentiles intra-secteur EV/EBITDA, P/E fwd, P/B ; plafonné à 40 si
 Quality ou Piotroski < 20ᵉ pct), panier top-30 / 4 par secteur / sortie rang
 50. Construction fixée a priori, mesurée en walk-forward et dans le harnais
-officiel (détails : audits/2026-11-20-titan-v15.md). Critères d'arrêt écrits
+officiel (détails : audit supprimé le 2026-12-02, voir git 3277ae1). Critères d'arrêt écrits
 d'avance ; rollback = env. Conséquence : le panier paper tourne
 progressivement (10/14 lignes sortiront via la rotation) ; la règle manuelle
 « TITAN ≥ 80 » change de sens.
 
 ## ADR-022 · 2026-11-20 — Compte paper : 70 % RSP + 30 % satellite momentum 12-1
-Contexte : recherche multi-agents (audits/2026-11-20-recherche-scoring.md) —
+Contexte : recherche multi-agents (rapport supprimé le 2026-12-02, voir git 3277ae1) —
 aucun score de sélection n'a d'edge démontré après biais de survivance ; V15
 réfuté (−1,9 à −2,9 %/an sur 15 ans PIT) ; momentum 12-1 seul candidat
 plausible (0-2 %/an). Décision (utilisateur, sur recommandation du validateur) :

@@ -1,6 +1,6 @@
 """Stratégie cœur-satellite du compte paper (ADR-022, 2026-11-20).
 
-Recherche 2026-11-20 (documentation/audits/2026-11-20-recherche-scoring.md) :
+Recherche 2026-11-20 (rapport supprimé le 2026-12-02, voir git 3277ae1) :
 aucun score de sélection n'a d'edge démontré sur 15 ans une fois le biais de
 survivance retiré ; le momentum 12-1 est le seul candidat plausible
 (0 à 2 %/an). D'où, sur recommandation du validateur statistique :
