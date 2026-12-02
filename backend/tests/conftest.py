@@ -54,6 +54,14 @@ def _isolate_universe_history(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(_aa, "STRATEGY_MODE", "basket")
     # Les tests ne doivent jamais dépendre du VRAI API_TOKEN de backend/.env :
     # auth ouverte par défaut, chaque test d'auth fixe son propre token.
+    # Audit 2026-12-02 (P0-9) — config.py charge le .env de prod : sans ce
+    # filet, des tests envoyaient de vrais messages Telegram et interrogeaient
+    # le compte Alpaca live. Telegram coupé, broker forcé sur PaperBroker
+    # (journal déjà isolé ci-dessous) ; un test qui a besoin d'Alpaca le mocke.
+    monkeypatch.setattr(_cfg, "TELEGRAM_BOT_TOKEN", "", raising=False)
+    monkeypatch.setattr(_cfg, "TELEGRAM_CHAT_ID", "", raising=False)
+    monkeypatch.setattr(_cfg, "BROKER_MODE", "paper", raising=False)
+    monkeypatch.setattr(bgw, "_broker_instance", None)
     from modules import api_core
     monkeypatch.setattr(api_core, "API_TOKEN", "")
     monkeypatch.setattr(api_core, "ALLOW_UNAUTH", True)

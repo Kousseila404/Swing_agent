@@ -14,7 +14,7 @@ MAILTO=""
 
 # Tracker positions (SL/TS/time-exit + ré-armement stops broker) — toutes les
 # 2 min, 12:00→22:59 UTC lun-ven (couvre pré-ouverture → post-clôture, été/hiver).
-*/2 12-22 * * 1-5 /home/swing/swingquant/backend/venv/bin/python /home/swing/swingquant/backend/tracker.py >> /home/swing/swingquant/backend/logs/tracker.log 2>&1
+# [ALPACA GELÉ 2026-12-02] */2 12-22 * * 1-5 /home/swing/swingquant/backend/venv/bin/python /home/swing/swingquant/backend/tracker.py >> /home/swing/swingquant/backend/logs/tracker.log 2>&1
 
 # Rotation des logs — quotidienne 03:00 UTC (avant : hebdo, 5 Mo ≈ 4 j de preuves)
 0 3 * * * logrotate -s /home/swing/swingquant/backend/logs/.logrotate.state /home/swing/swingquant/backend/logs/logrotate.conf
@@ -27,7 +27,7 @@ MAILTO=""
 
 # Alpaca sync (fills bracket, partial fills, expiries) — toutes les 15 min
 # 13:00→21:59 UTC lun-ven (toute la séance, été/hiver, + post-clôture).
-*/15 13-21 * * 1-5 /home/swing/swingquant/backend/venv/bin/python /home/swing/swingquant/backend/main.py --alpaca-sync >> /home/swing/swingquant/backend/logs/alpaca_sync.log 2>&1
+# [ALPACA GELÉ 2026-12-02] */15 13-21 * * 1-5 /home/swing/swingquant/backend/venv/bin/python /home/swing/swingquant/backend/main.py --alpaca-sync >> /home/swing/swingquant/backend/logs/alpaca_sync.log 2>&1
 
 # Monitor positions LT — 21:35 UTC lun-ven (17:35 EDT / 16:35 EST : toujours post-clôture)
 35 21 * * 1-5 cd /home/swing/swingquant/backend && ./venv/bin/python -m scripts.run_monitor_alerts >> logs/monitor.log 2>&1
@@ -40,7 +40,7 @@ MAILTO=""
 
 # Auto-approbation propositions — toutes les 30 min, 15:00→19:59 UTC lun-ven
 # (11:00–15:30 EDT / 10:00–14:30 EST) : jamais dans l'enchère d'ouverture.
-*/30 15-19 * * 1-5 cd /home/swing/swingquant/backend && ./venv/bin/python main.py --auto-approve-proposals >> logs/auto_approve.log 2>&1
+# [ALPACA GELÉ 2026-12-02] */30 15-19 * * 1-5 cd /home/swing/swingquant/backend && ./venv/bin/python main.py --auto-approve-proposals >> logs/auto_approve.log 2>&1
 
 # Commandes Telegram entrantes (/status, /approve, /reject, /pause, /resume) — 2 min, 12-22h UTC
 */2 12-22 * * * cd /home/swing/swingquant/backend && ./venv/bin/python -m modules.telegram_inbox >> logs/telegram_inbox.log 2>&1
