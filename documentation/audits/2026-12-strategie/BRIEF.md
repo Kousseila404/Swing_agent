@@ -9,6 +9,12 @@ la table, y compris « ADR-022 était bon » ou « un seul ETF suffit ». Ordres
 - Capital concerné : ≈ 4 100 $ (actions directes + cash Trading), + **140 € / mois** d'apports.
 - **Objectif : financer un mariage dans « quelques années »** (date exacte inconnue :
   tester 2, 3, 4 et 5 ans). L'argent sert à une dépense datée, en EUROS.
+- **PRÉCISION (2026-12-02, plus tard)** : mariage dans **≈ 2 ans (fin 2028)** ; l'utilisateur
+  n'utilisera **PAS tout le capital** pour le mariage. Conséquence : raisonner en
+  **deux poches** — une poche « mariage » à horizon 2 ans (montant inconnu : tester 25 %,
+  50 % et 75 % du capital projeté à 2 ans) et une poche « long terme » pour le reste
+  (horizon 5-10 ans et plus). Le cas de base est 2 ans ; les horizons 3-5 ans restent en
+  analyse de sensibilité.
 - Objectif de rendement : « faire fructifier, globalement comme le marché ».
 - **Drawdown maximal supportable : −25 %** (au-delà, risque de vente panique).
 - Fiscalité : résident fiscal France, **compte-titres ordinaire** (pas de PEA, pas
