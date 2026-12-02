@@ -246,3 +246,24 @@ SL/sortie EQT ; structure globale (copy / cash / direct / RSP).
 - **Décisions de portefeuille (utilisateur)** : niveau du TP NEM (actuel 1 042,69 $ = typo, cours 108,59 $) ; sortie ou SL EQT ; Lenovo / ERO / MU / BNP ; structure globale (59 % copy, 24 % cash, 0 RSP) ; résidus KMAR.OL / SAGE CVR ; dérive PSX.
 - **À fournir par l'utilisateur** : clés `ETORO_API_KEY` / `ETORO_USER_KEY` dans `backend/.env` (ou acter l'ingestion via connecteur : `python -m modules.etoro_sync --ingest fichier.json`).
 - **Prochaine étape technique suggérée** : Phase 0 (§4), puis garde-fou pré-trade eToro (Phase 1).
+
+## 7. Avancement Phase 0 (2026-12-02, session Sonnet)
+
+Décisions utilisateur actées :
+- **Ordres eToro réels par Claude** : autorisés, **un « go » explicite par ordre** après présentation complète (ticker, sens, montant, SL/TP, poids après ordre, secteur, earnings proches). Jamais à l'initiative de Claude, d'un cron, d'une alerte ou d'un agent.
+- **Alpaca gelé**, code conservé.
+
+Fait :
+- [x] Crons Alpaca commentés (`# [ALPACA GELÉ 2026-12-02]`) dans `deploy/crontab.txt` + crontab réinstallée : tracker, `--alpaca-sync`, `--auto-approve-proposals`. Réactivation : retirer le préfixe puis `crontab deploy/crontab.txt`. Sauvegarde de l'ancienne crontab : scratchpad de session (`crontab.before`).
+- [x] `BEAR_HEDGE_ENABLED=False` ; `STRATEGY_MODE` par défaut `core_satellite` (`config.py`).
+- [x] Tests isolés du réseau (`tests/conftest.py`) : Telegram coupé, broker forcé paper, equity et support score stubés. 1502 tests verts, 190 s → 48 s.
+- [x] `config.ALPACA_ENABLED` (défaut false) : le sentinel passe en N/A proposals_flow / tracker_heartbeat / deployment / equity_sanity / unjournaled_orders. Seule alerte restante : `etoro_snapshot` (vraie). Test ajouté.
+- [x] Export de calibration retiré de git (`.gitignore`) et désactivé dans `run_titan.sh` ; `git gc` : `.git` 1,6 Go → 39 Mo.
+- [x] Token API retiré du bundle JS (`client.js` sans repli `VITE_API_TOKEN`, variable retirée de `frontend/.env.production.local`), `API_TOKEN` régénéré dans `backend/.env`, frontend reconstruit (`dist/` vidé des anciens chunks).
+
+Reste à faire par l'utilisateur (refusé à Claude par le classifieur) :
+- [ ] `sudo systemctl restart swing-api` — **tant que ce n'est pas fait, l'API accepte encore l'ancien token et refuse le nouveau** (warm de `run_titan.sh` en 401).
+- [ ] Coller le nouveau token dans l'UI → Préférences (lecture : `grep ^API_TOKEN backend/.env`).
+- Le processus `vite build --watch` ne reconstruisait plus depuis le 2026-11-20 : à relancer ou supprimer (le build est désormais manuel : `cd frontend && npm run build`).
+
+Suite : Phase 1 (garde-fou pré-trade eToro + journal d'exécution), puis décisions portefeuille (§6).
