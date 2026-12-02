@@ -13,7 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sim_lib as L  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-C0 = 3760.0
+C0 = 4980.0      # 4 100 $ (≈ 3 760 €) + 1 220 € de cash EUR
+USD_PART = 3760.0
 MONTHLY = 140.0
 N = 10000
 SEED = 20261202
@@ -79,7 +80,7 @@ def main():
                         runs.append((f"{int(e*100)}/{d}", L.const_weights(T, e, d), "none", "EUR"))
                         runs.append((f"{int(e*100)}/{d}", L.const_weights(T, e, d), "ann", "USD"))
             for name, w, mode, cost in runs:
-                r = L.simulate(Rh, idx, w, contrib, C0, mode=mode, cost=cost)
+                r = L.simulate(Rh, idx, w, contrib, C0, mode=mode, cost=cost, usd_part=USD_PART)
                 s = L.summarize(r, C0, contrib)
                 s.update(H=H, method=mname, alloc=name, mode=mode, cost=cost,
                          e_moy=float(w[:, L.IX["EQ"]].mean()), n_paths=idx.shape[0])

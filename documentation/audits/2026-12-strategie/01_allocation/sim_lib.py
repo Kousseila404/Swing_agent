@@ -26,8 +26,8 @@ TAXABLE = np.array([1, 1, 1, 1, 1, 0], dtype=float)
 ETORO = TAXABLE.copy()  # tout sauf le livret A est sur eToro
 C_FWD = 0.025   # taux monétaire EUR prospectif (Euribor 3 m = 2,63 % en oct. 2026)
 LIVA = 0.017    # livret A depuis le 2026-08-01, net (exonéré)
-PFU = 0.30
-CONV = 0.0075   # conversion EUR<->USD eToro (compte EUR -> actif USD), hors remise Club
+PFU = 0.314  # PFU 2026 (12,8 % IR + 18,6 % prélèvements sociaux)
+CONV = 0.006    # conversion EUR<->USD eToro (vérifié par l'agent implémentation, 2026-12-02)
 
 
 def load_hist(equity="eq_us"):
@@ -96,7 +96,7 @@ def _alloc(amount, V, w, mode):
 
 
 def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=None,
-             checkpoints=(), cost="EUR", tax_rate=PFU):
+             checkpoints=(), cost="EUR", tax_rate=PFU, usd_part=None):
     """Rh (Th, A) rendements ; idx (N, T) indices de mois ; weights (T, A) cibles par mois ;
     contrib (T,) apports au début de chaque mois (EUR) ; C0 capital initial (EUR, déjà en USD
     sur eToro au départ). withdrawal = (mois, montant net d'impôt).
@@ -145,9 +145,11 @@ def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=No
         return proceeds.sum(1) - conv - tax_final - taxes, tax_final + prepaid + taxes
 
     # capital initial (déjà en USD) : conversion USD->EUR si ETF EUR ; livret toujours converti
-    init_conv = CONV if cost == "EUR" else 0.0
+    # usd_part = part de C0 détenue en USD sur eToro (le reste est déjà en EUR)
+    fu = 1.0 if usd_part is None else usd_part / C0
+    init_conv = CONV * (fu if cost == "EUR" else 1 - fu)
     a0 = C0 * weights[0]
-    eff0 = a0 * (1 - SPREAD) * np.where(ETORO > 0, 1 - init_conv, 1 - CONV)
+    eff0 = a0 * (1 - SPREAD) * np.where(ETORO > 0, 1 - init_conv, 1 - CONV * fu)
     V += eff0[None, :]
     B += a0[None, :]
 
