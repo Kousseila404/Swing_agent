@@ -1,4 +1,35 @@
-# 04 · Exécution et broker (Alpaca)
+# 04 · Exécution et broker
+
+## Compte réel eToro — procédure d'un ordre (depuis le 2026-12-02)
+
+Aucun ordre eToro n'est passé par l'application ni par un cron. Claude passe
+les ordres via le **connecteur eToro** (compte `real`), uniquement après un
+« go » explicite de l'utilisateur (pour un ordre, ou pour une liste complète
+présentée en détail ; tout ordre BLOCK ou modifié repasse par lui).
+
+1. **Rafraîchir le snapshot** : connecteur `get-my-portfolio-summary` →
+   `python -m modules.etoro_sync --ingest fichier.json` (ou
+   `POST /api/etoro/sync` si `ETORO_API_KEY`/`ETORO_USER_KEY` sont configurées).
+2. **Garde-fou** : `cd backend && ./venv/bin/python -m modules.etoro_pretrade TICKER BUY|SELL MONTANT_USD`
+   (ou `POST /api/etoro/pretrade`). BLOCK = on n'envoie pas ; chaque WARN est
+   montré à l'utilisateur. Règles : [05-risque.md](05-risque.md#garde-fou-pré-trade-etoro).
+3. **Préparer** : `prepare-trade` (ouverture) / `prepare-close` (clôture) —
+   le connecteur valide éligibilité, cotation, coûts et solde.
+4. **Go** de l'utilisateur → `place-trade` / `place-close`.
+5. **Journaliser** : `python -m modules.my_portfolio_executions TICKER BUY|SELL PARTS PRIX_NATIF 2026-12-03T15:31:00+00:00 --notes "..."`
+   (`data/my_portfolio_executions.csv`), puis rafraîchir le snapshot.
+
+Points d'attention : ordonner par `instrumentId` vérifié
+(`get-instruments-overview`) — `WELL` = crypto Moonwell ; les titres hors US
+(BNP.PA, 0992.HK) ne s'exécutent que pendant leur propre séance ; levier
+toujours 1.
+
+---
+
+# Paper Alpaca (gelé depuis le 2026-12-02)
+
+> Les sections ci-dessous décrivent la chaîne Alpaca, conservée mais à
+> l'arrêt (crons commentés, `ALPACA_ENABLED=false`).
 
 Module : `backend/modules/broker_gateway.py` (`AlpacaBroker`). `PaperBroker`
 (CSV seul) reste disponible via `BROKER_MODE=paper`.

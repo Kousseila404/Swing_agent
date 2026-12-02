@@ -7,9 +7,9 @@ autonome ; le numéro donne l'ordre de lecture recommandé.
 | Fichier | Contenu |
 |---|---|
 | [01-architecture.md](01-architecture.md) | Vue d'ensemble : processus, modules, flux de données, topologie de déploiement |
-| [02-strategie.md](02-strategie.md) | La stratégie « basket » : sélection, sizing, rotation, rebalance, stops — et les preuves |
+| [02-strategie.md](02-strategie.md) | La stratégie cœur-satellite (70 % RSP / 30 % momentum 12-1), son périmètre eToro et ses critères d'arrêt |
 | [03-scoring.md](03-scoring.md) | Le score TITAN : piliers, profils de poids, Scoring Lab, shadow portfolios, ce qui est prouvé ou non |
-| [04-execution-broker.md](04-execution-broker.md) | Alpaca : brackets GTC, entrées limites, gate de spread, sweep, ré-armement des stops, réconciliation |
+| [04-execution-broker.md](04-execution-broker.md) | Procédure d'ordre eToro réel (garde-fou, go, journal) ; Alpaca gelé : brackets GTC, entrées limites, gate de spread, sweep, ré-armement des stops, réconciliation |
 | [05-risque.md](05-risque.md) | Stops catastrophe, trailing, killswitch (freeze), circuit breaker, stop de portefeuille, régime macro |
 | [06-operations.md](06-operations.md) | Crons (UTC), run_titan.sh, déploiement, sync git, runbook incidents, Telegram |
 | [07-donnees.md](07-donnees.md) | Fichiers de données, schéma du journal, snapshots, caches, providers |

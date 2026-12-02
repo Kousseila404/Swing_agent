@@ -76,7 +76,7 @@ Après modification d'une valeur lue par l'API, `make redeploy`. Les crons relis
 
 | Constante / module | Variable d'env | Défaut | Note |
 |---|---|---|---|
-| `config.STRATEGY_MODE` | `STRATEGY_MODE` | `basket` | `basket` \| `legacy` \| **`core_satellite`** (ADR-022, valeur prod au 2026-11-20) |
+| `config.STRATEGY_MODE` | `STRATEGY_MODE` | `core_satellite` (était `basket` avant 2026-12-02) | `basket` \| `legacy` \| **`core_satellite`** (ADR-022, valeur prod au 2026-11-20) |
 | `config.BASKET_MAX_PER_SECTOR` | `BASKET_MAX_PER_SECTOR` | `0` | plafond par secteur dans `compute_ranks` (0 = off) |
 | `_scoring.ACTIVE_WEIGHT_PROFILE` | `TITAN_WEIGHT_PROFILE` | `v14_1` | prod : `equal_7` (info/UI seulement en cœur-satellite) ; `v15_value_quality` disponible mais **réfuté** |
 | `auto_approve.RISK_MIN_BASKET` | `AUTO_APPROVE_RISK_MIN_BASKET` | `10` | plancher « Bilan » en mode basket (pilier Risk = solidité du bilan) |
@@ -85,3 +85,14 @@ Après modification d'une valeur lue par l'API, `make redeploy`. Les crons relis
 | `core_satellite.*` | — | — | paramètres **figés 24 mois** dans le module (ADR-022), pas d'env volontairement |
 | `price_panel.DEFAULT_DAYS` | — | `420` | 2 ans de clôtures (momentum 12-1) |
 | `_momentum.MOMENTUM_FETCH_DAYS` | — | `400` | période yfinance « 2y » ; fenêtre exacte 252 + 21 séances |
+
+## Ajouts 2026-12-02
+
+| Constante / module | Variable d'env | Défaut | Note |
+|---|---|---|---|
+| `config.ALPACA_ENABLED` | `ALPACA_ENABLED` | `false` | Alpaca gelé ; le sentinel passe en N/A ses contrôles paper |
+| `config.BEAR_HEDGE_ENABLED` | — | `False` | hors ADR-022 |
+| `etoro_pretrade.*` | — | voir [05-risque.md](05-risque.md) | limites du garde-fou eToro (constantes du module) |
+| `adr022_monitor.START` | — | `2026-11-20` | début du suivi des critères d'arrêt ; sortie `data/adr022_monitor.json` |
+| `adr022_monitor.TARGETS_PATH` | — | `data/etoro/strategy_targets.json` | cibles réelles eToro (active le critère d'écart de poids) |
+| `API_TOKEN` | `API_TOKEN` | — | **régénéré le 2026-12-02** ; `VITE_API_TOKEN` supprimé du build frontend |

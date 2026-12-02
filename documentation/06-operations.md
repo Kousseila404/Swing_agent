@@ -8,7 +8,7 @@ Fichier de référence : `deploy/crontab.txt` ; installer avec
 | Heure UTC | Tâche | Commande |
 |---|---|---|
 | toutes les 1 min | sync git (commit + push + pull ff-only) | `scripts/git_auto_sync.sh` |
-| */2, 12–22 h, lun–ven | tracker positions | `backend/tracker.py` |
+| ~~*/2, 12–22 h, lun–ven~~ | ~~tracker positions~~ — **gelé 2026-12-02** (Alpaca) | `backend/tracker.py` |
 | */2, 12–22 h | commandes Telegram | `python -m modules.telegram_inbox` |
 | 03:00 | rotation des logs (daily, 30 j) | `logrotate` |
 | 05:00 / 05:30 lun | Mon Portefeuille : earnings / risque | `main.py --refresh-my-portfolio-earnings` / `--recompute-portfolio-risk` |
@@ -17,9 +17,13 @@ Fichier de référence : `deploy/crontab.txt` ; installer avec
 | 06:30 | backup journal | `scripts/backup_journal.sh` |
 | 07:30 lun–ven | digest Telegram | `main.py --daily-digest` |
 | 13:00 lun–ven | health check Telegram | `main.py --health-check` |
-| */15, 13–21 h, lun–ven | sync Alpaca (filet) | `main.py --alpaca-sync` |
-| */30, 15–19 h, lun–ven | **rotation · rebalance · achats** | `main.py --auto-approve-proposals` |
+| ~~*/15, 13–21 h, lun–ven~~ | ~~sync Alpaca~~ — **gelé 2026-12-02** | `main.py --alpaca-sync` |
+| ~~*/30, 15–19 h, lun–ven~~ | ~~rotation · rebalance · achats~~ — **gelé 2026-12-02** | `main.py --auto-approve-proposals` |
 | 21:35 lun–ven | monitor LT post-clôture | `scripts.run_monitor_alerts` |
+
+Les lignes gelées sont commentées `# [ALPACA GELÉ 2026-12-02]` dans
+`deploy/crontab.txt` (réactivation : retirer le préfixe puis
+`crontab deploy/crontab.txt`).
 
 ## `run_titan.sh` (06:00 UTC), étapes
 
@@ -27,16 +31,25 @@ Fichier de référence : `deploy/crontab.txt` ; installer avec
 1. `universe_scheduler --budget 100 --min-age-days 7` (fondamentaux, rotation hebdo) ; `insider_enrich` (SEC, 15 min max) ; `finnhub_enrich` (45 min max) ;
 2. warm `/api/portfolio/recommendations` ;
 3. `universe_history` (snapshot du jour), export calibration, `wfo_monitor` (le 1er), `metrics_agent`, `price_target_snapshot`, **`shadow_portfolios`**, **`portfolio_stop`**, `scoring_lab` (dimanche ou si absent), warm `/api/performance/benchmark` ;
-4. `POST /api/proposals/refresh` (propositions du jour) ; `bear_hedge`.
+4. `POST /api/proposals/refresh` (propositions du jour) ; `bear_hedge` (no-op : `BEAR_HEDGE_ENABLED=False` depuis 2026-12-02) ;
+6. **`adr022_monitor`** (critères d'arrêt, alerte Telegram si atteint).
+
+Depuis le 2026-12-02, l'étape « export calibration » est désactivée
+(look-ahead + 16 Mo recommités par jour dans git).
 
 Logs : `logs/titan_daily.log` (racine), `backend/logs/*.log` (un par cron,
 rotation quotidienne, 30 jours).
 
 ## Déploiement
 
-- Prod = `swing-api.service` (systemd, `uvicorn --reload`). **Tout commit sur
-  `main` est un déploiement** : le sync git tire toutes les minutes et
-  uvicorn recharge. Ne jamais pousser une suite rouge.
+- Prod = `swing-api.service` (systemd, **sans `--reload`**, constaté le
+  2026-12-02). Les crons exécutent le code de HEAD dès qu'il est écrit ; l'API
+  garde la version de son dernier démarrage → après un changement backend :
+  `sudo systemctl restart swing-api` (sudo sans mot de passe sur le VPS).
+  Ne jamais pousser une suite rouge.
+- Frontend : `cd frontend && npm run build` (le `vite build --watch` ne
+  reconstruisait plus depuis le 2026-11-20). Le token API n'est plus inclus
+  dans le bundle : il se saisit dans Préférences (localStorage).
 - Changement de `.env` (profil de scoring, budgets) : `make redeploy`
   (restart systemd, sudo). Les crons lisent `.env` à chaque exécution.
 - Frontend : `vite build --watch` tourne en continu ; `dist/` est servi par
@@ -78,3 +91,19 @@ rebalance, killswitch), digest 07:30, health check. Entrant (`/status`,
 `/approve T`, `/reject T`, `/pause`, `/resume`, `/help`) : seul le chat
 `TELEGRAM_CHAT_ID` est écouté ; les approbations passent par les mêmes gates
 que l'interface ; aucune vente directe par Telegram.
+
+## Accès depuis le téléphone (Remote Control Claude Code)
+
+Pour piloter une session Claude Code du VPS depuis l'app Claude (onglet
+**Code**), sans exposer de port :
+
+```
+tmux new -s claude                       # la session survit à la déconnexion SSH
+cd ~/swingquant && claude --continue --remote-control
+# Ctrl+B puis D pour se détacher ; tmux attach -t claude pour revenir
+```
+
+Ou `/remote-control` dans une session ouverte. Prérequis : connexion
+claude.ai (pas de clé API). Le processus doit rester en vie ; après ~10 min
+de coupure réseau, relancer avec `--continue`. Doc :
+https://code.claude.com/docs/en/remote-control.md

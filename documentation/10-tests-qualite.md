@@ -1,8 +1,11 @@
 # 10 · Tests et qualité
 
-## Chiffres (2026-09-17, soir)
+## Chiffres (2026-12-02)
 
-- Backend : **1 428 tests** pytest (`backend/tests/`), ~70 s ; couverture ≈ 65 %
+- Backend : **1 522 tests** pytest, ~50 s, **sans aucun appel réseau** depuis
+  le 2026-12-02 (`conftest.py` coupe Telegram, force le broker paper, stube
+  l'equity et le support score — avant : vrais messages Telegram et appels
+  Alpaca live, 190 s). Couverture `modules/` ≈ 65 %
   (seuil CI 60 %). mypy : 0 erreur sur 137 fichiers (strict sur
   `modules/portfolio`). ruff : 0.
 - Frontend : 58 tests Vitest, ESLint bloquant, build Vite.

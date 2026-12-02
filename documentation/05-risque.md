@@ -1,5 +1,40 @@
 # 05 · Gestion du risque
 
+## Garde-fou pré-trade eToro
+
+`backend/modules/etoro_pretrade.py` (2026-12-02). Poids calculés sur la
+valeur **totale** du compte Trading (copy + cash inclus), depuis le dernier
+snapshot `etoro_sync`. Aucun score TITAN.
+
+| Règle | WARN | BLOCK |
+|---|---|---|
+| fraîcheur du snapshot | — | > 24 h |
+| levier / vente à découvert | — | toujours |
+| cash après achat | réserve < 5 % du compte | cash insuffisant |
+| une action individuelle | > 5 % du compte | > 8 % |
+| ETF indiciel large (`ETF_BROAD` : RSP, SPY, VOO…) | — | > 70 % |
+| secteur (actions directes) | > 10 % | > 15 % |
+| résultats trimestriels | dans ≤ 5 jours | — |
+| corrélation 1 an avec une ligne détenue | > 0,70 | — |
+| thèse | renfort d'une ligne au signal de vente déclenché, ou pas de thèse | — |
+| montant | — | < 10 $ (minimum eToro) |
+| vente | — | aucune position, ou montant > valeur détenue |
+
+Un contrôle réseau indisponible (secteur, résultats, corrélation) donne
+WARN « non vérifié », jamais GO.
+
+## Stratégie cœur-satellite
+
+Stop catastrophe −35 % par ligne ; pas de TP ni de trailing ; critères
+d'arrêt du satellite calculés chaque jour par `adr022_monitor`
+(voir [02-strategie.md](02-strategie.md)).
+
+---
+
+# Paper Alpaca (gelé depuis le 2026-12-02)
+
+> Les sections ci-dessous concernent la chaîne Alpaca, à l'arrêt.
+
 Cinq couches, de la ligne au portefeuille. Toutes sont paramétrées dans
 `backend/config.py` (voir 15-configuration).
 

@@ -1,95 +1,79 @@
-# 02 · Stratégie « basket »
+# 02 · Stratégie « cœur-satellite » (ADR-022 / ADR-023)
+
+> Remplace la stratégie « basket TITAN top-20 » (2026-09-17 → 2026-11-20),
+> retirée parce que le score TITAN n'a aucun edge démontré (voir
+> [11-decisions.md](11-decisions.md) ADR-021/022 et [12-historique.md](12-historique.md)).
+> L'ancienne version de ce fichier reste dans l'historique git.
 
 ## En une phrase
 
-Détenir en permanence les 20 meilleures actions de l'univers selon le score
-TITAN (profil `equal_7`), à poids égaux, rotation quand un titre sort du
-top-40 pendant 5 jours, rebalance mensuel des poids, stops catastrophe à
-−35 % et trailing stop à partir de +15 %.
+**70 % dans un ETF indiciel (RSP, S&P 500 équipondéré) + 30 % répartis sur
+30 actions choisies par une règle fixe (momentum 12-1)**, revue une fois par
+mois, sans take-profit ni sortie discrétionnaire.
 
-## Pourquoi cette stratégie (et pas le stock-picking à seuil 80)
+## Où elle s'applique
 
-L'audit du 2026-09-17 a montré que le compte paper faisait −1 % sur la fenêtre
-live alors qu'un panier top-20 rebalancé faisait +18 % (V14.1) et que
-l'univers équipondéré faisait +14 %. La perte ne venait pas du scoring mais
-de l'exécution : 80 % du capital en cash (règle d'achat TITAN ≥ 80 trop
-rare, budgets 2/run · 5/semaine), gagnants coupés à +3 % par un trailing trop
-serré, achats à l'ouverture, et surtout aucun stop chez le broker (brackets
-`DAY`).
-
-Le Scoring Lab (fenêtre live 28/04 → 17/09/2026, 21 semaines, rebalance
-hebdo, 10 bps) donne, à taille réelle de panier :
-
-| Variante | Rendement | Hit | Max DD | Sharpe hebdo ann. |
-|---|---|---|---|---|
-| Composite V14.1 top-20 | +18,1 % | 62 % | −4,7 % | 2,9 |
-| Univers équipondéré | +13,9 % | 76 % | −6,3 % | — |
-| **equal_7 top-20 (retenu)** | **+34,3 %** | **76 %** | **−5,1 %** | **4,0** |
-| equal_8 top-20 | +33,6 % | 81 % | −4,4 % | 4,3 |
-| momentum_tilt top-15 | +42,7 % | 67 % | −8,5 % | 3,1 |
-| Momentum seul top-20 | +57,8 % | 48 % | −20,3 % | — |
-
-`equal_7` est retenu parce qu'il n'a **aucun paramètre ajusté** à la fenêtre
-(poids égaux, exclusion des deux piliers à IC négatif mesurés en juin) et
-qu'il domine V14.1 sur tous les axes. Les variantes concentrées (top-5,
-momentum seul) rapportent plus mais avec des drawdowns doubles et une
-dépendance à 2–3 valeurs mémoire/IA : ce n'est pas répétable.
-
-**Limite assumée** : 21 semaines en bull market. Le forward-test shadow
-(03-scoring) tranche à 3 mois.
-
-## Règles, dans l'ordre d'exécution quotidien
-
-1. **06:00 UTC — sélection.** `auto_proposer.plan_proposals` : gates système
-   (killswitch, circuit breaker, régime BULL, fraîcheur univers/macro, cash,
-   slots libres), puis `PortfolioManager` avec `weighting_method="equal"`,
-   `max_holdings=20`, caps secteur 30 % / nom 10 % / ADTV, vol-target
-   seulement si VIX ≥ 25. Filtres : montant ≥ 2 500 $, earnings à plus de
-   7 jours, corrélation moyenne du panier < 0,55. Chaque proposition porte
-   SL/TP (plancher −35 %, TP +100 %), buy_signal, support, prix cible.
-2. **15:00–19:59 UTC, toutes les 30 min — `auto_approve`.**
-   - *Rotation* (`basket_rotation`) : rang courant > 40 pendant 5 jours
-     consécutifs → vente au marché (`Close_Reason=ROTATION`), sauf décision LT
-     ADD_ON, max 3 par passage, jamais sous killswitch.
-   - *Rebalance* (`basket_rebalance`, premier passage du mois) : lignes dont le
-     poids s'écarte de 1/N de plus de 2 points → ordres ≥ 300 $, ventes
-     d'abord.
-   - *Achats* : propositions pending triées par rang ; qualifie si rang ≤ 20,
-     verdict ∉ {FALLING_KNIFE, CHEAP_JUNK, EARNINGS_BLACKOUT, NO_DATA}, pilier
-     Risk ≥ 40, pas déjà détenu, secteur non sur-exposé. Budgets 4/passage,
-     20/semaine. L'ordre passe par le même endpoint que l'interface.
-3. **Toutes les 2 min — `tracker`.** Voir 04 et 05 : fills, stops broker,
-   trailing, time-exit (60 j sauf thèse intacte), killswitch, circuit breaker,
-   décision LT.
-
-## Paramètres
-
-| Paramètre | Valeur | Où |
+| Compte | Depuis | Exécution |
 |---|---|---|
-| `STRATEGY_MODE` | `basket` | `.env` / config |
-| `TITAN_WEIGHT_PROFILE` | `equal_7` | `.env` |
-| `BASKET_TOP_N` | 20 | config |
-| `BASKET_EXIT_RANK` / `BASKET_EXIT_CONFIRM_DAYS` | 40 / 5 | config |
-| `REBALANCE_BAND_PTS` / `REBALANCE_MIN_TRADE_USD` | 2 / 300 | config |
-| `AUTO_APPROVE_MAX_PER_RUN` / `_PER_WEEK` | 4 / 20 | env (défauts basket) |
-| `VOL_TARGET_VIX_MIN` | 25 | auto_proposer |
-| `DEFAULT_MIN_PROPOSAL_USD` | 2 500 $ | auto_proposer |
+| **eToro réel** — part gérée par l'utilisateur (actions directes + cash du compte Trading ; le copy-trading n'est pas concerné) | 2026-12-03 (ADR-023) | manuelle assistée : Claude prépare, garde-fou `etoro_pretrade`, « go » explicite de l'utilisateur, connecteur eToro |
+| Paper Alpaca | 2026-11-20 → **gelé le 2026-12-02** | automatique (`core_satellite.run_monthly`), crons commentés |
 
-Mode `legacy` (`STRATEGY_MODE=legacy`) : 15 lignes, HRP, règle TITAN ≥ 80 /
-override, budgets 2/5 — conservé pour comparaison, non recommandé.
+## Pourquoi celle-ci
+
+- La recherche du 2026-11-20 (15 ans de données point-in-time) a montré
+  qu'**aucun score de sélection** (TITAN V14/V15, value, qualité…) ne bat
+  l'indice une fois le biais de survivance retiré.
+- Le **cœur indiciel** est l'élément le mieux établi : il donne le rendement
+  du marché, à bas coût, très diversifié.
+- Le **momentum 12-1** est le seul facteur resté plausible (documenté dans la
+  littérature depuis 1993) mais **sans edge démontré** : 0 à 2 %/an espérés au
+  mieux, t = 2 demanderait ~25 ans. Il est donc limité à 30 % et encadré par
+  des critères d'arrêt écrits d'avance.
+- L'utilisateur a validé ce cadre le 2026-12-02 en connaissant ces limites.
+
+## Règles (paramètres figés 24 mois, `backend/modules/core_satellite.py`)
+
+1. **Cœur** : RSP = 70 % de la part gérée.
+2. **Satellite** : 30 % à parts égales sur 30 titres de l'univers
+   (`universe.json`, ~500 titres US).
+   - score = rendement de t−252 à t−21 séances (12 mois en sautant le dernier),
+     clôtures ajustées (`price_panel`) ;
+   - z-score **intra-secteur**, 4 titres max par secteur ;
+   - **zone tampon** : un titre détenu reste tant que son rang ≤ 60.
+3. **Rebalance mensuel** à la 1ʳᵉ séance ouverte du mois, en séance US.
+4. **Régime** : si SPY < sa moyenne mobile 200 jours au rebalance, le
+   satellite passe en RSP (100 % RSP) jusqu'au rebalance suivant en régime haussier.
+5. **Protection** : un stop catastrophe −35 % par ligne chez le broker ;
+   **pas de TP**, pas de trailing, pas de sortie sur score ou sur thèse.
+6. **Pas de levier, pas de vente à découvert.**
+
+## Critères d'arrêt (calculés chaque jour par `adr022_monitor`)
+
+| Critère (satellite net de coûts vs RSP) | Action |
+|---|---|
+| drawdown relatif < −20 % | arrêt du satellite et revue |
+| excès cumulé < −8 pts à 12 mois | 100 % RSP |
+| excès cumulé < 0 à 24 mois | 100 % RSP définitivement |
+| rotation > 31 %/mois ou coûts > 60 bps/an | revue de l'implémentation |
+| écart de poids compte vs cible > 10 pts | gel : bug d'exécution à corriger |
+
+Alerte Telegram + contrôle sentinel `adr022_criteria` (CRIT si atteint).
+
+## Mise en place sur eToro (ADR-023)
+
+- **2026-12-03** : clôture des 13 lignes historiques choisies via TITAN
+  (seule MU, rang momentum 4, est conservée) puis achat de RSP ≈ 70 %.
+  Plan détaillé : [audits/2026-12-02-audit-complet.md](audits/2026-12-02-audit-complet.md) §9.
+- **2027-01-04** : premier rebalance satellite (≈ 30 × 40 $).
+- Ordres toujours passés par `instrumentId` vérifié : certains symboles sont
+  ambigus sur eToro (`WELL` = crypto Moonwell, pas Welltower).
 
 ## Ce que la stratégie ne fait pas
 
-- Pas de short, pas de levier, pas d'options. Le hedge baissier (`bear_hedge`,
-  ETF SH à 10 % du book en BEAR confirmé 3 jours) est indépendant.
-- Pas d'achat en régime BEAR/CRASH (gate régime), pas d'achat pendant un
-  killswitch ou une pause du circuit breaker.
-- Pas de re-pondération automatique du score : tout changement de profil
-  passe par le Scoring Lab, le shadow et une décision humaine (11-decisions).
-
-## Passage en réel
-
-`LIVE_CAPITAL_FRACTION` (défaut 0,10) réduit le capital déployé quand
-`ALPACA_BASE_URL` est l'URL live. Procédure recommandée : 2 mois de paper avec
-journal fiable → réel à 10 % → comparaison paper vs réel dans le Cockpit
-(slippage réel via `Slippage_Bps`) → montée par paliers.
+- Elle ne promet pas de battre le marché : le cœur suit le marché, le
+  satellite est un pari limité et surveillé.
+- Elle ne réagit pas aux nouvelles, aux résultats ou aux scores TITAN : ces
+  signaux restent affichés dans certaines pages historiques mais **ne
+  pilotent aucune décision** (nettoyage UI prévu, audit §4 Phase 3).
+- Elle ne gère pas le copy-trading (59 % du compte au 2026-12-02), qui
+  reste une décision séparée de l'utilisateur.

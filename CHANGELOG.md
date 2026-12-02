@@ -7,6 +7,38 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## 2026-12-02 — Audit 10 agents, recentrage eToro (ADR-023)
+
+#### Added
+- `modules/etoro_pretrade.py` + `POST /api/etoro/pretrade` : garde-fou
+  GO/WARN/BLOCK avant tout ordre eToro réel (poids ligne/secteur, cash,
+  levier, résultats, corrélation, thèse, fraîcheur du snapshot).
+- `modules/adr022_monitor.py` : critères d'arrêt ADR-022 calculés chaque jour
+  (run_titan étape 6), alerte Telegram, contrôle sentinel `adr022_criteria`.
+- CLI `python -m modules.my_portfolio_executions` pour journaliser un fill.
+- `config.ALPACA_ENABLED` (défaut false).
+- ADR-023 ; audit `documentation/audits/2026-12-02-audit-complet.md`.
+
+#### Changed
+- Crons Alpaca gelés (tracker, alpaca-sync, auto-approve) ; `BEAR_HEDGE_ENABLED=False` ;
+  `STRATEGY_MODE` par défaut `core_satellite`.
+- Sentinel : contrôles propres à Alpaca en N/A quand Alpaca est gelé.
+- `run_titan.sh` : export de calibration désactivé ; fichier retiré de git.
+- Token API régénéré, plus inclus dans le bundle frontend.
+- Documentation : 02-strategie réécrit (cœur-satellite), procédure d'ordre
+  eToro (04), garde-fou (05), opérations/Remote Control (06), config (15).
+
+#### Fixed
+- Tests : plus aucun appel réseau (Telegram, Alpaca, yfinance) — 190 s → 48 s.
+- Journal d'exécution : un fill ne peut plus être perdu entre deux écritures
+  simultanées ; `Market_Open_At_Fill` inconnu n'est plus compté « en séance ».
+- `routers/etoro.py` ne renvoie plus le détail d'exception au client.
+
+#### Removed
+- Anciens rapports d'audit et scripts de recherche (récupérables : git `3277ae1`).
+
+---
+
 ## [Unreleased] — améliorations « plus puissant » + dossier documentation (2026-09-17, nuit)
 
 #### Added

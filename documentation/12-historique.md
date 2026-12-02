@@ -97,3 +97,40 @@ sont le déploiement continu).
   (100 % RSP, régime baissier) ; le WARN sentinel « deployment 38 % » doit
   disparaître ensuite.
 - Suite : 1 502 tests verts, ruff/mypy/eslint propres.
+
+## 2026-12-02 — Audit 10 agents, recentrage sur eToro (argent réel)
+- Audit complet par 10 agents en lecture seule (ops, quant, code, architecture,
+  sécurité, données, frontend, tests/CI, portefeuille eToro, risque) :
+  [audits/2026-12-02-audit-complet.md](audits/2026-12-02-audit-complet.md).
+  Verdict : socle technique sain, mais le système n'avait pas suivi l'ADR-022
+  (UI/alertes encore TITAN, critères d'arrêt non mesurés, compte réel sans
+  garde-fou). Prix cible « calibré IC 0,127 » réfuté (OOS +0,027) et export de
+  calibration contaminé par du look-ahead.
+- Anciens audits (05-07, 08-16, 09-17, 11-18, 11-20) supprimés du dépôt pour
+  ne garder que ce rapport ; consultables dans git (`3277ae1`).
+- **Décisions de l'utilisateur** : Alpaca mis de côté (crons gelés) ; on ne
+  travaille qu'avec eToro ; Claude peut passer des ordres réels via le
+  connecteur après un « go » explicite (par ordre ou par liste complète).
+- **Phase 0** : bear hedge coupé ; `STRATEGY_MODE` par défaut
+  `core_satellite` ; tests isolés du réseau (190 s → 48 s) ; sentinel sans
+  faux CRIT Alpaca (`ALPACA_ENABLED`) ; export 16 Mo retiré de git
+  (`.git` 1,6 Go → 39 Mo) ; token API retiré du bundle JS et régénéré.
+- **Phase 1** : garde-fou `etoro_pretrade` (GO/WARN/BLOCK, CLI + endpoint) ;
+  journal d'exécution sans perte concurrente + CLI ; critères d'arrêt
+  automatisés (`adr022_monitor`, run_titan étape 6, check sentinel).
+- **ADR-023** : le compte eToro réel suit l'ADR-022 (70 % RSP / 30 % momentum)
+  sur la part gérée par l'utilisateur, copy-trading exclu. Mise en place en
+  2 temps : 13 clôtures + RSP le 2026-12-03, satellite le 2027-01-04.
+
+## État au 2026-12-02 22:00 UTC
+- eToro réel : 10 093 $ — copy-trading 59,1 % (4 traders), actions directes
+  27,1 % (14 lignes + 2 résidus), cash 13,8 % ; + 1 220 € sur le compte Cash.
+  Snapshot rafraîchi via le connecteur à 21:24 UTC. **Aucun ordre passé.**
+- Paper Alpaca : gelé (23 positions CORE_SATELLITE en l'état, stops GTC −35 %).
+- Sentinel : OK (seule surveillance réelle : eToro + critères ADR-022).
+- 1 522 tests verts, ruff/mypy/eslint/vitest propres.
+- **Prochaine étape** : séance US du 2026-12-03 (après 14:30 UTC) — exécuter
+  le plan §9 de l'audit (possible depuis le téléphone via Remote Control,
+  voir [06-operations.md](06-operations.md)).
+- **Reste côté utilisateur** : clés API eToro (sinon ingestion via le
+  connecteur) ; décision sur la structure copy-trading / cash EUR.
