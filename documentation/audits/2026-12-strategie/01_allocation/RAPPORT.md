@@ -43,3 +43,36 @@ médiane de plus de 1 pt de rendement annualisé. Sinon : « rien ne bat le simp
 **Critère défensif** : un défensif obligataire (OCT/OMT/MIX) n'est préféré au LIVA que si sa
 médiane nette d'impôt dépasse celle du LIVA d'au moins 0,5 pt/an à part actions égale sans
 dégrader (a)/(b).
+
+### 1 bis. Addendum pré-enregistré (2026-12-02, après la précision « mariage ≈ 2 ans, pas tout le capital », AVANT tout calcul)
+
+Cas de base désormais : **deux poches**. Montant mariage W fixé d'avance en euros comme une
+fraction f ∈ {25, 50, 75 %} du capital projeté à 2 ans **à rendement nul**
+(3 760 + 24 × 140 = 7 120 €) → **W = 1 780 €, 3 560 €, 5 340 €** (dépense fin 2028 = mois 24).
+
+Stratégies comparées (mêmes trajectoires aléatoires, appariées) :
+
+| Code | Description |
+|---|---|
+| S1 « séparé » | Poche mariage sur LIVA (livret A 1,7 %), dotée de la valeur actualisée de W prélevée sur le capital initial, complétée si besoin par une part fixe des apports mensuels ; le reste (capital + apports restants) va à la poche long terme (LT) investie à `e_LT` actions / MIX. |
+| S1-eq | Variante : poche mariage elle-même à 20 % actions / 80 % LIVA (mêmes dotations). |
+| S2 « unique fixe » | Un seul portefeuille à exposition actions agrégée identique à S1 au départ ; au mois 24 on vend au prorata de quoi encaisser W **net du PFU** ; puis il continue à `e_LT`. |
+| S3 « unique glide » | Un seul portefeuille, actions à e_LT × (1 − f) jusqu'au mois 24 (cible annuelle), retrait de W net d'impôt, puis remonte à e_LT. |
+
+`e_LT` ∈ {40, 60, 80, 100 %}. Mesures : P(manque au mariage : net disponible < W), manque moyen
+dans les 5 % pires cas, richesse totale nette à 5 et 10 ans (médiane, CVaR 5 %), impôts payés,
+drawdown max de la poche LT et du total.
+
+**Critère poche mariage (avant calcul)** : la poche mariage doit avoir P(perte vs versé) ≤ 10 %
+et CVaR 5 % ≥ −5 % à 2 ans (dépense datée non reportable).
+**Critère poche LT** : critères (a) et (b) du §1 évalués à 5 et 10 ans ; part actions LT
+recommandée = la plus grande valeur satisfaisant (a) et (b) à 10 ans.
+**Critère séparé vs unique** : S1 est préféré si P(manque au mariage) est plus faible d'au moins
+2 pts à richesse totale médiane à 10 ans au moins égale (tolérance −1 %) ; sinon le plus simple
+(un portefeuille) l'emporte.
+
+**Variantes d'hypothèses ajoutées avant calcul** (sensibilité, pas d'optimisation) :
+M1-edm = M1 avec prime actions recentrée à +4 %/an au-dessus du monétaire (l'historique US
+1976-2026 est exceptionnellement favorable) ; M1-bdm = M1 avec excès obligataires recentrés à
++0,5 %/an (OMT) et +0,2 %/an (OCT) (la baisse séculaire des taux 1981-2020 gonfle l'historique).
+Horizons 3-5 ans du §1 conservés en sensibilité pour un portefeuille à objectif unique.
