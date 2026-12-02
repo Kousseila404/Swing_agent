@@ -70,3 +70,6 @@ backups/
 
 # Sentinel (runtime)
 backend/data/sentinel/
+
+# Audit 2026-12-02 : export de calibration (16 Mo, réécrit chaque jour) — hors git
+backend/data/calibration/universe_history_export.jsonl.gz

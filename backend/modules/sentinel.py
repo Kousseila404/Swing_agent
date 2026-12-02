@@ -345,17 +345,29 @@ def check_host_resources() -> Check:
 
 # ─── orchestration ────────────────────────────────────────────────────
 
+# Contrôles qui n'ont de sens que si le compte paper Alpaca tourne
+# (proposer, tracker, déploiement du panier, equity broker, ordres broker).
+_ALPACA_CHECKS = frozenset({
+    "proposals_flow", "tracker_heartbeat", "deployment", "equity_sanity", "unjournaled_orders",
+})
+
+
 def run_checks() -> Report:
     now = _now()
     market_open = _market_open()
     checks: list[Check] = []
     g = globals()
+    import config
+    alpaca_on = bool(getattr(config, "ALPACA_ENABLED", True))
     for name, args in (
         ("proposals_flow", (now,)), ("pipeline_daily", (now,)), ("api_alive", ()),
         ("oom_kills", ()), ("tracker_heartbeat", (now, market_open)), ("deployment", ()),
         ("equity_sanity", ()), ("universe_fresh", (now,)), ("log_errors", (now,)),
         ("host_resources", ()), ("unjournaled_orders", ()), ("etoro_snapshot", (now,)),
     ):
+        if not alpaca_on and name in _ALPACA_CHECKS:
+            checks.append(Check(name, OK, "N/A — compte Alpaca gelé (audit 2026-12-02, ALPACA_ENABLED=false)"))
+            continue
         try:
             checks.append(g[f"check_{name}"](*args))
         except Exception as exc:  # un check cassé ne doit jamais masquer les autres

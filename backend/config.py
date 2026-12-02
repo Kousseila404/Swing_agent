@@ -53,6 +53,10 @@ ENABLE_AI_ANALYSIS = True   # Active les verdicts IA dans les alertes Telegram
 # BROKER_MODE : "paper"  → PaperBroker (CSV, zéro risque, défaut)
 #               "alpaca" → AlpacaBroker (ordres réels Alpaca Markets)
 BROKER_MODE       = os.getenv("BROKER_MODE", "paper")
+# Audit 2026-12-02 : Alpaca mis de côté, on ne travaille qu'avec eToro (argent réel).
+# Crons Alpaca commentés dans deploy/crontab.txt ; le sentinel ignore les
+# contrôles propres au compte paper tant que ce flag est faux.
+ALPACA_ENABLED    = os.getenv("ALPACA_ENABLED", "false").strip().lower() in ("1", "true", "yes")
 ALPACA_API_KEY    = os.getenv("ALPACA_API_KEY")
 ALPACA_SECRET_KEY = os.getenv("ALPACA_SECRET_KEY")
 # Paper  : https://paper-api.alpaca.markets

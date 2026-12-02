@@ -62,3 +62,21 @@ def test_broken_check_does_not_hide_others(monkeypatch):
     r = s.run_checks()
     names = {c.name for c in r.checks}
     assert {"api_alive", "oom_kills", "host_resources", "proposals_flow"} <= names
+
+
+def test_alpaca_checks_na_when_alpaca_frozen(monkeypatch):
+    """Audit 2026-12-02 : Alpaca gelé → plus de faux CRIT proposer/tracker."""
+    import config
+    from modules import sentinel as s
+    monkeypatch.setattr(config, "ALPACA_ENABLED", False)
+
+    def boom(*a, **k):
+        raise AssertionError("check Alpaca appelé alors qu'Alpaca est gelé")
+
+    for name in s._ALPACA_CHECKS:
+        monkeypatch.setattr(s, f"check_{name}", boom)
+    r = s.run_checks()
+    by_name = {c.name: c for c in r.checks}
+    for name in s._ALPACA_CHECKS:
+        assert by_name[name].status == s.OK
+        assert "gelé" in by_name[name].detail

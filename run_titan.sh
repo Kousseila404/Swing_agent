@@ -169,12 +169,12 @@ fi
 #     data/calibration/universe_history_export.jsonl.gz, suivi par git,
 #     synchronisé par git_auto_sync.sh comme le reste du repo.
 #     Réécriture complète à chaque run (peu coûteux, ~500 tickers × Njours).
-echo "── Step 3a/4 : price_target_calibration_export"
-"$PYTHON" -m modules.price_target_calibration_export
-rc_calib_export=$?
-if [[ $rc_calib_export -ne 0 ]]; then
-    echo "WARN: price_target_calibration_export exit=$rc_calib_export (non bloquant)"
-fi
+#     DÉSACTIVÉ 2026-12-02 (audit §3 P0-5 / P1-8) : la routine cloud est
+#     arrêtée, l'export contient de l'historique rétro-rempli (look-ahead)
+#     et son recommit quotidien (16 Mo) faisait gonfler .git de ~6 Go/an.
+#     Fichier retiré du suivi git (.gitignore). Relance manuelle possible :
+#       "$PYTHON" -m modules.price_target_calibration_export
+echo "── Step 3a/4 : price_target_calibration_export — désactivé (audit 2026-12-02)"
 
 # ── 3b. WFO monitor mensuel (1er du mois uniquement) ─────────────
 #     Audit S1.3 — calibration walk-forward des poids piliers TITAN sur
