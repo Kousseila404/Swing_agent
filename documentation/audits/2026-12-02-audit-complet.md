@@ -167,3 +167,82 @@ SL/sortie EQT ; structure globale (copy / cash / direct / RSP).
 **Phase 4 — nettoyage**
 - Archiver la chaîne propositions, les couches mortes du tracker et Alpaca si gelé (ADR-023).
 - Pre-commit dans l'auto-sync ; docs (`02-strategie`, README, CHANGELOG) à jour.
+
+## 5. Annexes détaillées (pour reprise par une autre session)
+
+### 5.1 Ce qui est sain (ne pas casser)
+- 1502 tests verts (143–190 s), couverture `modules/` 64,9 % (seuil 60 %), ruff OK, mypy OK (avec cible), eslint OK, vitest 58/58.
+- Auth : toutes les routes mutantes ont `require_auth` ; `_ReadAuthMiddleware` sur tous les GET `/api/*` sauf `/api/market_status`, `/api/data_health` (`api.py:232-262`) ; `hmac.compare_digest` (`api_core.py:105,118,148`) ; 503 si `API_TOKEN` absent.
+- uvicorn sur 127.0.0.1:8000 derrière nginx HTTPS ; CORS liste explicite (`api.py:165-185`) ; `.env` en 600, gitignoré ; aucun secret réel dans `git log -p`.
+- `etoro_sync.py` : uniquement des GET ; aucun chemin d'ordre eToro dans le code ; le triage IA n'a pas les outils eToro.
+- Pas d'injection SQL/shell trouvée ; tickers validés `isalnum` pour les chemins de cache.
+- Idempotence : `client_order_id` déterministe par jour (`broker_gateway.py:85-92`) ; `_record_unjournaled_order` durable.
+- `price_panel` : prix ajustés (`auto_adjust=True`), RSP 507 points sans trou > 6 j ; FX live fail-closed (`routers/my_portfolio.py:195-198`) ; HKD converti en `1/rate`, `rate<=0` rejeté.
+- OOM corrigé : `backtest.py:670-707` une entrée, ≤ 120 snapshots (≈ 530 Mo max < MemoryMax 2 Gio).
+- Fournisseurs : yfinance quasi exclusif (507/508), FMP désactivé, Polygon unitaire, Finnhub 508/508 ; 0 erreur 429 récente.
+
+### 5.2 Risque & exécution (détails)
+| Limite | Paper Alpaca | Réel eToro |
+|---|---|---|
+| Position | `MAX_POSITION_PCT=0.18` (`risk.py:25,93`) | aucune |
+| Secteur | `SAT_MAX_PER_SECTOR=4` noms (`core_satellite.py:45`), pas en $ | aucune |
+| Corrélation | seuil 0,55 avant proposition (`auto_proposer.py:905-949`), fail-open si erreur ou < 4 titres | aucune |
+| Drawdown | circuit breaker −8/−12/−16 % (`config.py:165-169`), `portfolio_stop` −15 %/60 j gèle les entrées (06h, données veille), killswitch 6 %/jour | aucune |
+| Levier | aucune | aucune |
+
+- Stops paper : catastrophe −35 % (`CATASTROPHE_SL=0.65`, `core_satellite.py:52`), TP bracket 3× inoffensif. TS config actuelle 15 % activation / 30 % lock (`config.py:113-117`).
+- Journal paper : 15 WIN +5,3 % moy. vs 7 LOSS −16,7 % (sans frais). Clôtures : 10 CORE_SATELLITE_REBAL, 6 TRAILING_STOP, 3 SL_HIT, 2 ROTATION, 1 TIMEOUT.
+- Coûts : limite ask×1,003, gate spread 0,5 % (`config.py:199-201`), `MIN_TRADE_USD=250`, `REBALANCE_MIN_TRADE_USD=300`. Pas de contrôle ordre/ADTV.
+- `proposals.json` : 100 entrées (83 expirées, 17 exécutées), aucune en attente, dernière OXY 20/11 ; toutes `expires_at=9999-12-31`.
+- Ré-armement des stops : identifiants non idempotents `{ticker}-STOP` (`broker_gateway.py:1007-1014`).
+- Le « générateur d'ordres de rééquilibrage My Portfolio » est `routers/my_portfolio.py:_rebalance_order`.
+
+### 5.3 Quant (détails)
+- Prix cible : IC live PIT 3 paires 60 j non chevauchantes (2026-04-22→10-19) : −0,036 / +0,220 / −0,105 ; consensus −0,004. Gate `price_target_calibration.py:59-61` : test 15 j pour horizon 60 j, sans purge/embargo ; `min_folds=3` atteint par 4 folds non indépendants. Survivorship l.156-163, prix seul l.177, grille 11 configs l.325. Usage : badge et propositions (`auto_proposer.py:1016,1062-1066`).
+- WFO : runs oct./nov. (IC 0,04) contaminés par le rétro-remplissage ; déc. (33 snapshots) IC −0,087. `scoring_lab.py:37` filtre bien `LIVE_START`.
+- Momentum 12-1 : formule correcte t−273→t−21 (`core_satellite.py:83`) ; régime juste (SPY < MM200 le 23/11, > le 01/12). Shadow `cs_momentum_12_1` +10,3 % vs RSP +5,4 % sur 12 j : non interprétable.
+- Critères d'arrêt ADR-022 à calculer : drawdown relatif vs RSP, excès cumulé 12/24 mois, rotation, coûts annualisés, écart de poids compte vs shadow (> 10 % → gel).
+- `backtest.py:239` `slippage_bps=0` par défaut ; benchmark SPY dividendes inclus (`:471`) vs stratégie prix seul.
+- Univers = `universe.json` (508), pas le S&P 500 PIT. `delisted` ne démarre que le 2026-04-22.
+
+### 5.4 Données & stockage (chiffres)
+- Disque 23/38 Go (64 %). `backend/data` 195 Mo (7 752 JSON, 587 gz, 2 DuckDB) ; `.universe_history` 118 Mo (469 snapshots, +250 Ko/j) ; `sec_cache` 29 Mo ; `.universe_backups_quantamental` 19 Mo ; `.git` 1,6 Go (5 332 objets en vrac).
+- Sauts > 40 % à vérifier vs splits : MRNA +177 % (2026-08-19), CNC −40 %, FISV −44 %.
+- `price_panel.py:61-72` fusion sans reset de base d'ajustement ; prix d'ordre sans contrôle de fraîcheur (`core_satellite.py:258`).
+- SEC EDGAR : 6 tickers `cik_unknown`.
+
+### 5.5 Tests & CI (chiffres)
+- Couverture critique : `tracker/cycle.py` 35,6 %, `portfolio_stop.py` 38,1 % (l.34-61 jamais testées), `basket_rotation` 49 %, `broker_gateway` 57,8 % (sweep l.1166-1252, 1673-1750), `sentinel` 59,8 %, `killswitch` 67,6 % (l.332-382), `core_satellite` 71,9 % (`build_plan` l.233-262), `etoro_sync` 81 % ; `alpaca_*.py` exclus.
+- `test_my_portfolio_executions*.py` n'isolent pas `CSV_PATH`.
+- `gh` non installé ; `ERR fetch failed` (access rights) 25/11 et 01/12 dans `logs/git_auto_pull.log`.
+- Doc `10-tests-qualite.md` annonce 1 428 tests / 70 s (obsolète).
+
+### 5.6 Frontend (détails)
+- Pages (`App.jsx:36-44`, `nav.js:11-41`) : Cockpit, Propositions (1 450 LOC, vide), Portfolio & Journal (Alpaca), Univers (2 019 LOC, 70 mentions TITAN), Scoring Lab, Mon Portefeuille (« 10 positions » vs 14), Préférences.
+- Bundle : index 223 kB (71 gzip), recharts 322 kB chargé au 1er écran du Cockpit, modale 70 kB, CSS 77 kB.
+- Spec OpenAPI committé : 72 routes vs 76 réelles (manquent `/api/core_satellite`, `/api/etoro/overview|snapshot|sync`).
+- A11y : 9 `<div onClick>` non focusables ; `TradingViewWidget.jsx` injecte un script tiers.
+- **Refonte cible (4 pages)** : 1) *Aujourd'hui* — valeur eToro, P&L jour/total, cash, fraîcheur + bouton synchro, liste unique « actions à décider » (thèses déclenchées, dérives, earnings < 7 j, stops copy, écarts de réconciliation), « rien à faire » explicite ; 2) *Mon Portefeuille* — 14 lignes + traders copiés, poids réel/cible/dérive/P&L/thèse/secteur, concentration, journal d'exécution, sans score ; 3) *Performance* — courbe eToro (historiser `etoro/history` chaque jour) vs RSP/SPY + drawdown ; 4) *Système & Réglages*. Option : Labo hors navigation avec bandeau « expérimental ».
+
+### 5.7 Architecture (inventaire)
+- Backend : 36 k LOC `modules/` (85 fichiers + 4 packages), 6,1 k `routers/` (26 routers, 82 endpoints), 22,6 k tests (106 fichiers). Frontend 18,4 k LOC (`api/types.ts` 4 764 lignes, non importé).
+- Gros fichiers : `broker_gateway.py` 1 787 (AlpacaBroker l.427-1758, PaperBroker l.241 inutilisé), `sector_metrics/_scoring.py` 1 619, `auto_proposer.py` 1 172, `backtest.py` 1 112, `routers/proposals.py` 1 046, `tracker/evaluation.py` 1 040.
+- Orphelins/morts : `auto_approve` après l.232-241 ; `auto_proposer`, `buy_signal` 448, `support_score` 299, `signal_qualification` 349, `basket_rotation` 229, `basket_rebalance` 179, `portfolio/` 2 065 ; `lt_exit_policy` 599, `fundamentals_levels` 294, `thesis_stop` 285, `data_confidence` 316 (tracker exclut CORE_SATELLITE, `evaluation.py:358`) ; `titan_alerts` 218, `price_alerts` 365 ; `price_target*` 951 ; `wfo_*` 879 ; `universe_history_bootstrap` 358, `simfin_bootstrap` 351, `backfill_entry_scores` 261 ; endpoints `/api/etoro/snapshot`, `/api/portfolio/recommendations`, `/api/proposals/veto-history` non appelés.
+- Dépendance à préserver : `core_satellite.py:287` importe `basket_rotation._tag_close_reason`.
+- `sector_metrics` (2 617 LOC) importé par 35 fichiers dont 10 routers ; `universe.json` lu en direct par 12 modules.
+
+### 5.8 Sécurité (détails non listés en §3)
+- `swing.htpasswd` un seul compte ; fail2ban : botsearch, bad-request, recidive seulement.
+- `universe.py:333` `--force` accepte toute chaîne (valider `^[A-Z0-9.\-]{1,12}$`).
+- ufw non vérifié (sudo) ; visibilité du repo GitHub non vérifiée.
+
+## 6. État de la session et décisions en attente (reprise)
+
+- **Fait le 2026-12-02** : audit (lecture seule) ; ce rapport ; suppression des anciens audits (commit `3dab5e6`, restauration possible depuis `3277ae1`). **Aucun correctif de code appliqué.**
+- **Décision utilisateur** : Alpaca mis de côté, travail sur eToro seul avec l'argent réel.
+- **Connecteur eToro** : scope `etoro-public:trade.real:write` présent (vérifié via `get-my-profile-and-scopes`) → Claude peut techniquement passer des ordres réels (`prepare-trade` puis `place-trade`, `prepare-close` puis `place-close`).
+- **Règle proposée, à valider par l'utilisateur** : chaque ordre réel est préparé et présenté (ticker, sens, montant, SL/TP, poids après ordre, secteur, earnings proches) puis exécuté uniquement après un « go » explicite pour cet ordre précis ; jamais d'ordre à l'initiative de Claude, d'un cron, d'une alerte ou d'un agent. Remplace l'ancienne règle mémoire « jamais d'ordre eToro par l'app ».
+- **À valider** : désactiver proprement les crons Alpaca (tracker */2, `--alpaca-sync` */15, `--auto-approve-proposals` qui lance `core_satellite.run_monthly`, bear hedge dans `run_titan.sh:316`) en gardant le code.
+- **Décisions de portefeuille (utilisateur)** : niveau du TP NEM (actuel 1 042,69 $ = typo, cours 108,59 $) ; sortie ou SL EQT ; Lenovo / ERO / MU / BNP ; structure globale (59 % copy, 24 % cash, 0 RSP) ; résidus KMAR.OL / SAGE CVR ; dérive PSX.
+- **À fournir par l'utilisateur** : clés `ETORO_API_KEY` / `ETORO_USER_KEY` dans `backend/.env` (ou acter l'ingestion via connecteur : `python -m modules.etoro_sync --ingest fichier.json`).
+- **Prochaine étape technique suggérée** : Phase 0 (§4), puis garde-fou pré-trade eToro (Phase 1).
