@@ -239,3 +239,11 @@ Conséquences : ADR-022 reste la règle du seul compte paper Alpaca (gelé) ;
 `adr022_monitor` ne concerne plus le compte réel. Obligations déclaratives :
 deux 3916, 2074, 2047. À refaire avant le 31/12 : le calcul d'impôt incluant
 les clôtures du copy-trading.
+
+**ADR-024 — exécution et amendement (2026-12-03)** : 16 positions directes
+clôturées en séance (net réalisé ≈ −50 $ ; 0992.HK et KMAR.OL en attente
+d'ouverture ; SAGE CVR, valeur nulle, laissée). Amendement décidé par
+l'utilisateur : le coussin de 20 % reste en **cash USD rémunéré 3 %** sur le
+compte Trading (pas de frais d'achat/vente, le dollar tend à monter face à
+l'euro lors des krachs) ; XEON reste le support des apports en EUR pour le
+mariage. Achat de VWCE (≈ 80 %) prévu à la séance Xetra suivante.
