@@ -173,7 +173,7 @@ l'implémentation ; écart de poids compte vs shadow > 10 % → gel (bug).
 Ce dispositif protège d'un échec, il ne prouvera pas d'edge (t = 2 demanderait
 ~25 ans pour 2 %/an). Rollback : `STRATEGY_MODE=basket`.
 
-## ADR-023 · 2026-12-02 — Le compte eToro RÉEL suit l'ADR-022 ; Alpaca gelé
+## ADR-023 · 2026-12-02 — Le compte eToro RÉEL suit l'ADR-022 ; Alpaca gelé — **REMPLACÉ par ADR-024 avant exécution** (aucun ordre passé ; RSP = CFD sur ce compte)
 Contexte : audit complet du 2026-12-02 (`audits/2026-12-02-audit-complet.md`).
 Le portefeuille réel (14 actions choisies via TITAN, réfuté) ne suivait pas la
 stratégie décidée. Décision de l'utilisateur, après explication des limites
@@ -199,3 +199,43 @@ pas d'edge démontré, 0-2 %/an espérés au mieux) :
   pas Welltower) → toujours ordonner par `instrumentId` vérifié.
 - **Alpaca** : crons gelés (tracker, sync, auto-approve), code conservé,
   `ALPACA_ENABLED=false`.
+
+## ADR-024 · 2026-12-03 — Compte eToro réel : 80 % VWCE / 20 % XEON + réserve mariage par les apports
+Contexte : recherche multi-agents du 2026-12-02/03 (`audits/2026-12-strategie/`,
+6 rapports : allocation, contrôle du risque, facteurs, implémentation eToro,
+validation statistique, revue pré-trade). Profil donné par l'utilisateur :
+compte-titres France (PFU 31,4 % en 2026), ≈ 4 100 $ + ≈ 1 220 € de cash EUR,
+140 €/mois, mariage dans ≈ 2 ans pour un montant inconnu (peut-être nul),
+−25 % maximum sur l'argent du mariage, −40/−50 % acceptés sur le reste (option B).
+
+Constats (verdicts du validateur, `05_validation/RAPPORT.md`) :
+- ROBUSTE : aucune règle de timing ne bat une allocation statique de même
+  volatilité après impôt (11 règles, Holm) ; satellite de 30 titres tué par les
+  frais (1,6-16,6 %/an à cette taille) ; aucun tilt factoriel réalisable
+  démontré ; ETF US (RSP, SPY…) = **CFD** sur ce compte UE → ADR-022/023
+  inapplicables ; 0 % actions pour l'argent du mariage.
+- PLAUSIBLE : monde (VWCE) plutôt que S&P 500 seul (a priori de diversification).
+- FRAGILE / choix de l'utilisateur : la part de 80 % d'actions. Historique EUR
+  brut 1990-2026 : 7,6 %/an, pire baisse −43 à −46 % (fin de mois ; ≈ 4-5 pts de
+  plus en quotidien), ≈ 1 chance sur 2 de voir −25 % sur 10 ans. Confirmée par
+  l'utilisateur le 2026-12-03 après présentation de 60/70/80/100.
+
+Décision (utilisateur) :
+- **Périmètre** : actions directes + cash du compte eToro réel. Copy-trading exclu.
+- Clôturer toutes les actions directes **la même année civile** (impôt ≈ 3 €).
+- Capital : **80 % VWCE.DE (id 15672, ISIN IE00BK5BQT80) / 20 % XEON.DE (id 10559)**,
+  ETF UCITS réels, capitalisants, cotés en EUR ; dollars convertis en EUR en une
+  seule opération (≈ 0,6 %).
+- **Apports de 140 €/mois en XEON jusqu'à fin 2028** (réserve mariage
+  progressive) ; rééquilibrage uniquement par les apports, jamais par la vente.
+- Aucun stop, aucun TP, aucune règle de timing, aucun satellite.
+- **Revue en décembre 2027** (besoin mariage) ; après le mariage, les apports
+  repartent vers 80/20.
+- Exécution : liste ordonnée de `06_risk_gate/RAPPORT.md` §7, fenêtre
+  14:45-16:15 UTC (NY + Xetra ouverts), **« go » explicite de l'utilisateur pour
+  chaque ordre**, ordres par `instrumentId` vérifié, relecture des positions avant.
+
+Conséquences : ADR-022 reste la règle du seul compte paper Alpaca (gelé) ;
+`adr022_monitor` ne concerne plus le compte réel. Obligations déclaratives :
+deux 3916, 2074, 2047. À refaire avant le 31/12 : le calcul d'impôt incluant
+les clôtures du copy-trading.
