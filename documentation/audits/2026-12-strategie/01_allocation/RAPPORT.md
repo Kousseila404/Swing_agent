@@ -169,3 +169,12 @@ M1-edm / M1-bdm.
 - Nombre total de configurations : ≈ 700. Aucune n'est « sélectionnée » sur la performance :
   les critères (a)/(b) sont des contraintes de risque fixées d'avance, pas des maximisations
   de rendement ; il n'y a donc pas de correction de tests multiples au sens d'un test d'edge.
+
+### 1 quater. Décision utilisateur (2026-12-03, avant exécution de `run_pockets.py`)
+
+Livret A et LEP écartés par l'utilisateur : **la poche mariage reste sur eToro, en monétaire
+EUR (XEON, ≈ 0,10 %/an, PFU sur la plus-value à la sortie)**. Dans §1 bis, « LIVA » est donc
+remplacé par MON pour S1, S1-eq et S2 ; LIVA n'est conservé qu'en comparaison (S1-LIVA).
+Dotation de la poche mariage calculée à 1,5 %/an net (XEON ≈ 2,4 % brut × (1 − 30 %) ≈ 1,7 %,
+moins une marge). La variante M1-LEP est supprimée. Le critère « défensif » du §1 (LIVA vs
+obligations) devient informatif.

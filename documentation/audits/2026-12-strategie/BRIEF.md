@@ -15,6 +15,10 @@ la table, y compris « ADR-022 était bon » ou « un seul ETF suffit ». Ordres
   50 % et 75 % du capital projeté à 2 ans) et une poche « long terme » pour le reste
   (horizon 5-10 ans et plus). Le cas de base est 2 ans ; les horizons 3-5 ans restent en
   analyse de sensibilité.
+- **2026-12-03** : l'utilisateur écarte le LEP et le Livret A → tout reste sur eToro
+  (poche mariage = monétaire EUR XEON). PFU 2026 = 31,4 %.
+- **2026-12-03, choix « B »** : la limite −25 % ne s'applique qu'à la poche mariage ; la poche
+  long terme accepte −40 à −50 % pour viser le rendement du marché.
 - Objectif de rendement : « faire fructifier, globalement comme le marché ».
 - **Drawdown maximal supportable : −25 %** (au-delà, risque de vente panique).
 - Fiscalité : résident fiscal France, **compte-titres ordinaire** (pas de PEA, pas

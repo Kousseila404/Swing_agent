@@ -24,6 +24,8 @@ SEED = 20261203
 FRACS = [0.25, 0.50, 0.75]
 PROJ = C0 + TW * MONTHLY             # capital projeté à rendement nul = 8 340 €
 E_LT = [0.4, 0.6, 0.8, 1.0]
+SAFE = "MON"         # décision utilisateur 2026-12-03 : poche mariage sur eToro en XEON (LIVA = comparaison)
+DOT_RATE = 0.015
 
 
 def dotation(W, rate):
@@ -68,7 +70,6 @@ def main():
         "M4": dict(method="M4"),
         "M1-USD": dict(method="M1", L=12, cost="USD"),
         "M1-pfu314": dict(method="M1", L=12, tax=L.PFU_2026),
-        "M1-LEP": dict(method="M1", L=12, liva=0.025),
     }
     rows, wrows = [], []
     for vname, vp in variants.items():
@@ -84,13 +85,15 @@ def main():
         kw = dict(cost=cost, tax_rate=tax)
         for f in FRACS:
             W = f * PROJ
-            x0, mw = dotation(W, liva)
+            # dotation calculée à 1,5 %/an net (XEON ≈ 2,4 % brut − PFU ≈ 1,7 % net, marge de prudence)
+            x0, mw = dotation(W, DOT_RATE)
             usd_w = max(0.0, x0 - EUR_CASH)
             contrib_w = np.full(TW, mw)
             # --- poche mariage seule (grille e ∈ {0, 20, 40} % actions / livret)
             wed = {}
-            for e in [0.0, 0.2, 0.4]:
-                r = L.simulate(Rh, idx24, weights_block(TW, {"EQ": e, "LIVA": 1 - e}), contrib_w, x0,
+            for e in [0.0, 0.2, 0.4, "LIVA"]:
+                parts = {"LIVA": 1.0} if e == "LIVA" else {"EQ": e, SAFE: 1 - e}
+                r = L.simulate(Rh, idx24, weights_block(TW, parts), contrib_w, x0,
                                usd_part=usd_w, cost="EUR", tax_rate=tax)
                 wed[e] = r["final"]
                 inv = x0 + contrib_w.sum()
@@ -101,7 +104,7 @@ def main():
                               "median_€": float(np.median(r["final"])),
                               "manque_CVaR5_€": float(-cvar_low(np.minimum(r["final"] - W, 0))),
                               "MDD_p5_%": float(np.percentile(r["mdd"], 5) * 100)})
-                if vname not in ("M1", "M3", "M4") and e > 0:
+                if vname not in ("M1", "M3", "M4") and e == 0.0:
                     break
             for e_lt in E_LT:
                 # --- S1 : séparé (poche mariage livret ; variante S1-eq : 20 % actions)
@@ -120,7 +123,7 @@ def main():
                             "LT_CVaR5_10a_%": cvar_low(r_lt["final"] / inv120 - 1) * 100,
                             "LT_P_perte_10a": float((r_lt["final"] < inv120).mean()),
                             "LT_med_10a_%": float(np.median(r_lt["final"] / inv120 - 1) * 100)}
-                for sname, pocket in [("S1", wed[0.0]), ("S1-eq", wed.get(0.2))]:
+                for sname, pocket in [("S1", wed[0.0]), ("S1-eq", wed.get(0.2)), ("S1-LIVA", wed.get("LIVA"))]:
                     if pocket is None:
                         continue
                     surplus = pocket - W
@@ -137,7 +140,7 @@ def main():
                                      impots_med=float(np.median(r_lt["taxes"])), **lt_stats))
                 # --- S2 unique (même composition initiale que S1) ; S3 unique glide (e_LT×(1-f), MIX)
                 w_pre_s2 = weights_block(1, {"EQ": e_lt * (C0 - x0) / C0, "MIX": (1 - e_lt) * (C0 - x0) / C0,
-                                             "LIVA": x0 / C0})[0]
+                                             SAFE: x0 / C0})[0]
                 w_pre_s3 = weights_block(1, {"EQ": e_lt * (1 - f), "MIX": 1 - e_lt * (1 - f)})[0]
                 w_post = weights_block(1, {"EQ": e_lt, "MIX": 1 - e_lt})[0]
                 contrib = np.full(T, MONTHLY)
