@@ -172,7 +172,7 @@ def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=No
 
     # capital initial (déjà en USD) : conversion USD->EUR si ETF EUR ; livret toujours converti
     # usd_part = part de C0 détenue en USD sur eToro (le reste est déjà en EUR)
-    fu = 1.0 if usd_part is None else usd_part / C0
+    fu = 1.0 if usd_part is None else (usd_part / C0 if C0 > 0 else 0.0)
     init_conv = CONV * (fu if cost == "EUR" else 1 - fu)
     a0 = C0 * weights[0]
     eff0 = a0 * (1 - SPREAD) * np.where(ETORO > 0, 1 - init_conv, 1 - CONV * fu)
