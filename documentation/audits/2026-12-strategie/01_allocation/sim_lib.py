@@ -199,10 +199,11 @@ def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=No
             wd_net = np.zeros(N)
             for mk in masks:
                 need = np.maximum(W - wd_net, 0.0)
+                need = np.where(need > 0.01, need, 0.0)  # résidu numérique du point fixe
                 net, tax_incr = sell_for_net(mk, need)
                 wd_net += net
                 prepaid += tax_incr
-            eq_sold = V[:, IX["EQ"]] < v_eq_before - 1e-9
+            eq_sold = V[:, IX["EQ"]] < v_eq_before - 0.5  # au moins 0,50 € d'actions vendues
             wd_eq_loss = eq_under & eq_sold
         w = weights[m]
         if (m > 0 and m % 12 == 0) or m in rebal_at:
