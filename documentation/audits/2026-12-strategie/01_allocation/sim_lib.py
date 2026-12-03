@@ -97,7 +97,8 @@ def _alloc(amount, V, w, mode):
 
 
 def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=None,
-             checkpoints=(), cost="EUR", tax_rate=PFU, usd_part=None, record=False):
+             checkpoints=(), cost="EUR", tax_rate=PFU, usd_part=None, record=False,
+             contrib_w=None, rebal_at=(), ann_from=0):
     """Rh (Th, A) rendements ; idx (N, T) indices de mois ; weights (T, A) cibles par mois ;
     contrib (T,) apports au début de chaque mois (EUR) ; C0 capital initial (EUR, déjà en USD
     sur eToro au départ). withdrawal = (mois, montant net d'impôt).
@@ -120,6 +121,7 @@ def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=No
     peak = np.ones(N)
     mdd = np.zeros(N)
     wd_net = np.full(N, np.nan)
+    wd_eq_loss = np.zeros(N, dtype=bool)
     cps = {}
     w_prev = weights[0]
     if record:  # valeurs avant/après rendement de chaque mois (agrégation de poches)
@@ -148,6 +150,26 @@ def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=No
         conv = conv_out * (proceeds * ETORO[None, :]).sum(1)
         return proceeds.sum(1) - conv - tax_final - taxes, tax_final + prepaid + taxes
 
+    def sell_for_net(mk, need):
+        """Vend au prorata, sur les actifs du masque, de quoi encaisser `need` net d'impôt."""
+        Vm = V * mk[None, :]
+        Vt = Vm.sum(1)
+        Gt = ((Vm - B * mk[None, :]) * TAXABLE[None, :]).sum(1)
+        net_per_s = Vt - (Vm * spread[None, :]).sum(1)
+        base = Y + carry
+        ok = net_per_s > 1e-9
+        s_ = np.where(ok, need / np.where(ok, net_per_s, 1.0), 0.0)
+        s_ = np.minimum(s_, 1.0)
+        for _ in range(30):  # point fixe sur l'impôt incrémental
+            ti = tax_rate * (np.maximum(base + s_ * Gt, 0) - np.maximum(base, 0))
+            s_new = np.minimum(np.where(ok, (need + ti) / np.where(ok, net_per_s, 1.0), 0.0), 1.0)
+            if np.allclose(s_new, s_, atol=1e-10):
+                break
+            s_ = s_new
+        ti = tax_rate * (np.maximum(base + s_ * Gt, 0) - np.maximum(base, 0))
+        gross = sell(Vm * s_[:, None])
+        return gross - ti, ti
+
     # capital initial (déjà en USD) : conversion USD->EUR si ETF EUR ; livret toujours converti
     # usd_part = part de C0 détenue en USD sur eToro (le reste est déjà en EUR)
     fu = 1.0 if usd_part is None else usd_part / C0
@@ -166,29 +188,26 @@ def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=No
             carry = np.minimum(tot, 0.0)
             Y[:] = 0.0
         if withdrawal is not None and m == withdrawal[0]:
-            W = withdrawal[1]
-            Vt = V.sum(1)
-            Gt = ((V - B) * TAXABLE[None, :]).sum(1)  # plus-value latente totale
-            # vente au prorata d'une fraction s : net(s) = s*Vt*(1-sp) - tax_incr(s)
-            spv = (V * spread[None, :]).sum(1)
-            base = Y + carry
-            net_per_s = Vt - spv
-            s = W / np.maximum(net_per_s, 1e-9)
-            for _ in range(30):  # point fixe sur l'impôt incrémental
-                tax_incr = tax_rate * (np.maximum(base + s * Gt, 0) - np.maximum(base, 0))
-                s_new = np.minimum((W + tax_incr) / np.maximum(net_per_s, 1e-9), 1.0)
-                if np.allclose(s_new, s, atol=1e-10):
-                    break
-                s = s_new
-            s = np.minimum(s, 1.0)
-            tax_incr = tax_rate * (np.maximum(base + s * Gt, 0) - np.maximum(base, 0))
-            gross = sell(V * s[:, None])
-            wd_net = gross - tax_incr
-            prepaid += tax_incr
+            W = np.full(N, float(withdrawal[1]))
+            safe_first = len(withdrawal) > 2 and withdrawal[2] == "safe_first"
+            eq_under = V[:, IX["EQ"]] < B[:, IX["EQ"]]
+            v_eq_before = V[:, IX["EQ"]].copy()
+            if safe_first:
+                masks = [np.eye(A)[IX["MON"]], 1 - np.eye(A)[IX["MON"]]]
+            else:
+                masks = [np.ones(A)]
+            wd_net = np.zeros(N)
+            for mk in masks:
+                need = np.maximum(W - wd_net, 0.0)
+                net, tax_incr = sell_for_net(mk, need)
+                wd_net += net
+                prepaid += tax_incr
+            eq_sold = V[:, IX["EQ"]] < v_eq_before - 1e-9
+            wd_eq_loss = eq_under & eq_sold
         w = weights[m]
-        if m > 0 and m % 12 == 0:
-            changed = not np.allclose(w, w_prev)
-            if mode == "ann" or changed:
+        if (m > 0 and m % 12 == 0) or m in rebal_at:
+            changed = (not np.allclose(w, w_prev)) or m in rebal_at
+            if (mode == "ann" and m >= ann_from) or changed:
                 Vt = V.sum(1)
                 dev = np.abs(V / np.maximum(Vt, 1e-9)[:, None] - w[None, :]).max(1)
                 do = (dev > band) | changed
@@ -203,7 +222,10 @@ def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=No
             w_prev = w
         c = contrib[m]
         if c > 0:
-            buy(_alloc(np.full(N, c), V, w, mode), conv_in)
+            if contrib_w is not None and m < contrib_w[1]:
+                buy(np.full(N, c)[:, None] * contrib_w[0][None, :], conv_in)
+            else:
+                buy(_alloc(np.full(N, c), V, w, mode), conv_in)
         Vb = V.sum(1)
         V *= (1 + Rh[idx[:, m]]) * (1 - TER / 12)[None, :]
         Va = V.sum(1)
@@ -219,7 +241,7 @@ def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=No
     final, tax_total = liquidation_value()
     invested = C0 + contrib.sum()
     return {"final": final, "invested": invested, "taxes": tax_total, "mdd": mdd,
-            "wd_net": wd_net, "cps": cps,
+            "wd_net": wd_net, "wd_eq_loss": wd_eq_loss, "cps": cps,
             "rec": (rec_b, rec_a) if record else None}
 
 
