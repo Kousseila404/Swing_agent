@@ -35,7 +35,7 @@ def part_A():
             dd_by = {f"DD_{a}": pct(max_dd(r.loc[a:b].dropna())) for a, b in
                      [("1972", "1982"), ("2000", "2003"), ("2007", "2009"), ("2020", "2020"), ("2022", "2022")]}
             rows.append({"sûr": safe, "w_actions": round(w, 1), "CAGR_liq": pct(st["CAGR_liq"], 2),
-                         "vol": pct(st["vol"]), "maxDD": pct(st["maxDD"]), "worst12m": pct(st["worst12m"]),
+                         "vol": pct(st["vol"]), "maxDD": pct(st["maxDD"]), "maxDD_mtm": pct(st["maxDD_mtm"]), "worst12m": pct(st["worst12m"]),
                          "CVaR5_m": pct(st["CVaR5_m"], 2), **dd_by})
     df = pd.DataFrame(rows)
     df.to_csv(os.path.join(OUT, "A_static_frontier.csv"), index=False)
@@ -55,7 +55,7 @@ def rolling_paths(builders, months, contrib, starts_from=START, step=1):
             res = simulate(p, names, fb(p, s), init=1.0, contrib=contrib, **kw)
             invested = 1.0 + contrib * (months - 1)
             out[k].append({"start": idx[i], "mult": res["final_net"] / invested,
-                           "dd": max_dd(res["twr"].dropna()), "taxes": res["taxes"] / invested})
+                           "dd": max_dd(res["twr"].dropna()), "dd_mtm": max_dd(res["twr_mtm"].dropna()), "taxes": res["taxes"] / invested})
     return {k: pd.DataFrame(v) for k, v in out.items() if v}
 
 
@@ -66,8 +66,8 @@ def summarize(d, horizon_m):
         rows.append({"stratégie": k, "n_fenêtres": len(df), "médiane": pct(m.median() - 1),
                      "moyenne": pct(m.mean() - 1), "p5": pct(m.quantile(0.05) - 1), "p1": pct(m.quantile(0.01) - 1),
                      "pire": pct(m.min() - 1), "P(perte)": pct((m < 1).mean()), "P(<-10%)": pct((m < 0.9).mean()),
-                     "P(DD<-25%)": pct((df["dd"] < -0.25).mean()), "DD_médian": pct(df["dd"].median()),
-                     "DD_pire": pct(df["dd"].min()), "impôt/investi": pct(df["taxes"].mean(), 2)})
+                     "P(DD<-25%)": pct((df["dd"] < -0.25).mean()), "P(DDaff<-25%)": pct((df["dd_mtm"] < -0.25).mean()), "DD_médian": pct(df["dd"].median()),
+                     "DD_pire": pct(df["dd"].min()), "DDaff_pire": pct(df["dd_mtm"].min()), "impôt/investi": pct(df["taxes"].mean(), 2)})
     return pd.DataFrame(rows)
 
 
@@ -168,7 +168,7 @@ def part_E():
             bh = stats(simulate(p, ["us"], lambda t, st_: {"us": 1.0}, **kw))
             rows.append({"hyp": label, "code": code, "CAGR_liq": pct(st["CAGR_liq"], 2), "ref": pct(sr["CAGR_liq"], 2),
                          "écart": pct(st["CAGR_liq"] - sr["CAGR_liq"], 2), "BH": pct(bh["CAGR_liq"], 2),
-                         "maxDD": pct(st["maxDD"]), "DD_ref": pct(sr["maxDD"])})
+                         "maxDD": pct(st["maxDD"]), "DD_ref": pct(sr["maxDD"]), "DDaff": pct(st["maxDD_mtm"]), "DDaff_ref": pct(sr["maxDD_mtm"])})
     df = pd.DataFrame(rows)
     df.to_csv(os.path.join(OUT, "E_costs_tax.csv"), index=False)
     print(df.pivot(index="code", columns="hyp", values="écart").to_string())

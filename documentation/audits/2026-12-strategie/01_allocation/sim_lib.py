@@ -26,7 +26,8 @@ TAXABLE = np.array([1, 1, 1, 1, 1, 0], dtype=float)
 ETORO = TAXABLE.copy()  # tout sauf le livret A est sur eToro
 C_FWD = 0.025   # taux monétaire EUR prospectif (Euribor 3 m = 2,63 % en oct. 2026)
 LIVA = 0.017    # livret A depuis le 2026-08-01, net (exonéré)
-PFU = 0.314  # PFU 2026 (12,8 % IR + 18,6 % prélèvements sociaux)
+PFU = 0.30   # base pré-enregistrée ; variante 31,4 % (PFU 2026, CSG relevée) via tax_rate
+PFU_2026 = 0.314
 CONV = 0.006    # conversion EUR<->USD eToro (vérifié par l'agent implémentation, 2026-12-02)
 
 
@@ -253,6 +254,7 @@ def summarize(res, C0, contrib, withdrawal=None):
         "MDD_med_%": float(np.median(mdd) * 100),
         "MDD_p5_%": float(np.percentile(mdd, 5) * 100),
         "P_MDD<-25": float((mdd <= -0.25).mean()),
+        "P_MDD<-20": float((mdd <= -0.20).mean()),  # proxy d'un -25 % quotidien (cf. daily_vs_monthly_dd.py)
         "impots_med_€": float(np.median(res["taxes"])),
         "final_med_€": float(np.median(fin)),
     }

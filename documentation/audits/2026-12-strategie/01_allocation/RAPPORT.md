@@ -76,3 +76,18 @@ M1-edm = M1 avec prime actions recentrée à +4 %/an au-dessus du monétaire (l'
 1976-2026 est exceptionnellement favorable) ; M1-bdm = M1 avec excès obligataires recentrés à
 +0,5 %/an (OMT) et +0,2 %/an (OCT) (la baisse séculaire des taux 1981-2020 gonfle l'historique).
 Horizons 3-5 ans du §1 conservés en sensibilité pour un portefeuille à objectif unique.
+
+### 1 ter. Corrections d'entrées (2026-12-03, AVANT lecture des résultats ; règles inchangées)
+
+Informations vérifiées transmises par l'agent implémentation, intégrées comme **entrées**
+(les règles et critères ci-dessus ne changent pas) :
+- capital = 4 100 $ (≈ 3 760 €) **+ 1 220 € de cash EUR** → C0 = 4 980 € (seule la part USD
+  subit une conversion) ; d'où, par la règle f × capital projeté à rendement nul
+  (4 980 + 24 × 140 = 8 340 €) : **W = 2 085 €, 4 170 €, 6 255 €** ;
+- conversion eToro = **0,6 %** (au lieu de 0,75 %) ; ETF US = CFD sur ce compte → seuls des
+  ETF UCITS réels sont modélisés (C-EUR ≈ VWCE/XEON cotés en EUR, C-USD ≈ CSPX/VWRA) ;
+- cash EUR chez eToro rapporte 0 % → le « monétaire » MON = ETF XEON, pas le cash eToro ;
+- PFU 2026 = 31,4 % → **variante** M1-pfu314 (la base pré-enregistrée reste 30 %) ;
+  LEP 2,5 % → variante M1-LEP pour la poche mariage (si éligible).
+- Ajout d'une mesure informative : P(drawdown fin de mois ≤ −20 %), proxy d'un −25 %
+  quotidien (le drawdown quotidien affiché par eToro est plus profond, cf. §6).

@@ -48,6 +48,7 @@ def main():
         "M1-edm": dict(method="M1", L=12, eq="eq_us", eq_premium=0.04),
         "M1-bdm": dict(method="M1", L=12, eq="eq_us", bond_premium={"OCT": 0.002, "OMT": 0.005}),
         "M1-dev": dict(method="M1", L=12, eq="eq_dev"),
+        "M1-pfu314": dict(method="M1", L=12, eq="eq_us", tax=L.PFU_2026),
     }
     for H in HORIZONS:
         T = 12 * H
@@ -80,7 +81,8 @@ def main():
                         runs.append((f"{int(e*100)}/{d}", L.const_weights(T, e, d), "none", "EUR"))
                         runs.append((f"{int(e*100)}/{d}", L.const_weights(T, e, d), "ann", "USD"))
             for name, w, mode, cost in runs:
-                r = L.simulate(Rh, idx, w, contrib, C0, mode=mode, cost=cost, usd_part=USD_PART)
+                r = L.simulate(Rh, idx, w, contrib, C0, mode=mode, cost=cost, usd_part=USD_PART,
+                               tax_rate=mp.get("tax", L.PFU))
                 s = L.summarize(r, C0, contrib)
                 s.update(H=H, method=mname, alloc=name, mode=mode, cost=cost,
                          e_moy=float(w[:, L.IX["EQ"]].mean()), n_paths=idx.shape[0])

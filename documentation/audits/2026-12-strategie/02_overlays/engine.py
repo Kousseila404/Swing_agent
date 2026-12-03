@@ -75,6 +75,8 @@ def simulate(p, names, weight_fn, init=1.0, contrib=0.0, band=0.0, rebal_months=
     sold_gain_events = 0
     V_series = np.empty(n)
     twr = np.full(n, np.nan)
+    twr_mtm = np.full(n, np.nan)
+    L_series = np.empty(n)
     hwm = init
     months = p.index.month.values
     years = p.index.year.values
@@ -120,6 +122,14 @@ def simulate(p, names, weight_fn, init=1.0, contrib=0.0, band=0.0, rebal_months=
             vals[a] += b
             basis[a] += b
 
+    def liq_value():
+        """Valeur si tout était vendu maintenant : impôt latent (PFU) + frais de vente + conversion USD->EUR."""
+        V = sum(vals.values())
+        g = sum(vals[a] - basis[a] for a in names) + year_gain - carry
+        lt = TAX_CG * max(0.0, g) if tax else 0.0
+        usd = sum(vals[a] for a in names if cur[a] == "USD")
+        return V - lt - tc * V - fxc * usd
+
     def weights_now():
         V = sum(vals.values())
         return {a: (vals[a] / V if V > 0 else 0.0) for a in names}
@@ -128,10 +138,12 @@ def simulate(p, names, weight_fn, init=1.0, contrib=0.0, band=0.0, rebal_months=
     w0 = weight_fn(0, state)
     trade_to(w0, init)
     V_series[0] = sum(vals.values())
+    L_series[0] = liq_value()
     hwm = V_series[0]
     weights_hist.append(w0)
     for t in range(1, n):
         Vprev = sum(vals.values())
+        Lprev = L_series[t - 1]
         for a in names:
             v0 = vals[a]
             if v0 == 0:
@@ -161,7 +173,9 @@ def simulate(p, names, weight_fn, init=1.0, contrib=0.0, band=0.0, rebal_months=
             year_gain = 0.0
         if t == n - 1:
             V_last = sum(vals.values())
-            twr[t] = V_last / Vprev - 1 if Vprev > 0 else np.nan
+            twr_mtm[t] = V_last / Vprev - 1 if Vprev > 0 else np.nan
+            L_series[t] = liq_value()
+            twr[t] = L_series[t] / Lprev - 1 if Lprev > 0 else np.nan
             break
         V = sum(vals.values())
         hwm = max(hwm + contrib, V + contrib)
@@ -183,7 +197,9 @@ def simulate(p, names, weight_fn, init=1.0, contrib=0.0, band=0.0, rebal_months=
             trade_to(target, 0.0)
         V_series[t] = sum(vals.values())
         # rendement pondéré dans le temps, NET d'impôt réalisé et de coûts du mois, hors apport
-        twr[t] = (V_series[t] - contrib) / Vprev - 1 if Vprev > 0 else np.nan
+        twr_mtm[t] = (V_series[t] - contrib) / Vprev - 1 if Vprev > 0 else np.nan
+        L_series[t] = liq_value()
+        twr[t] = (L_series[t] - contrib) / Lprev - 1 if Lprev > 0 else np.nan
     V_series[n - 1] = sum(vals.values())
     final_gross = V_series[n - 1]
     final_net = final_gross
@@ -197,7 +213,11 @@ def simulate(p, names, weight_fn, init=1.0, contrib=0.0, band=0.0, rebal_months=
         costs_paid += liq_cost
     return {
         "V": pd.Series(V_series, index=p.index),
+        # twr = rendement mensuel de la VALEUR LIQUIDATIVE APRÈS IMPÔT LATENT (mesure principale : ce que
+        # l'investisseur toucherait s'il vendait) ; twr_mtm = valeur de marché brute de l'impôt latent
         "twr": pd.Series(twr, index=p.index),
+        "twr_mtm": pd.Series(twr_mtm, index=p.index),
+        "L": pd.Series(L_series, index=p.index),
         "final_net": final_net,
         "final_gross": final_gross,
         "taxes": taxes_paid,
@@ -217,14 +237,16 @@ def max_dd(r):
 def stats(res, invested=1.0):
     r = res["twr"].dropna()
     yrs = len(r) / 12
-    cagr_gross = (1 + r).prod() ** (1 / yrs) - 1
+    rm = res["twr_mtm"].dropna()
+    cagr_gross = (1 + rm).prod() ** (1 / yrs) - 1
     cagr_net = (res["final_net"] / invested) ** (1 / yrs) - 1 if res["final_net"] > 0 else -1
     q = r.quantile(0.05)
     roll12 = (1 + r).rolling(12).apply(np.prod, raw=True) - 1
     return {
         "CAGR_liq": cagr_net,            # après liquidation finale (impôt + conversion)
-        "CAGR_mtm": cagr_gross,          # rendement pondéré dans le temps, impôt courant payé
-        "vol": r.std() * np.sqrt(12),
+        "CAGR_mtm": cagr_gross,          # valeur de marché, impôt latent non déduit
+        "maxDD_mtm": max_dd(rm),
+        "vol": r.std() * np.sqrt(12),  # vol / DD / CVaR sur la valeur liquidative après impôt latent
         "maxDD": max_dd(r),
         "CVaR5_m": r[r <= q].mean(),
         "worst12m": roll12.min(),
