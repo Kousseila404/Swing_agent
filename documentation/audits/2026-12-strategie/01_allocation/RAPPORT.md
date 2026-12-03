@@ -91,3 +91,81 @@ Informations vérifiées transmises par l'agent implémentation, intégrées com
   LEP 2,5 % → variante M1-LEP pour la poche mariage (si éligible).
 - Ajout d'une mesure informative : P(drawdown fin de mois ≤ −20 %), proxy d'un −25 %
   quotidien (le drawdown quotidien affiché par eToro est plus profond, cf. §6).
+
+## 2. Données et méthode
+
+### Séries (mensuelles, en EUR, point de vue d'un investisseur français)
+
+Scripts : `fetch_data.py` (téléchargement vers le cache partagé
+`…/scratchpad/strategie_data/`), `build_data.py` (construction), `sim_lib.py` (moteur),
+`run_grid.py` (grille §1), `run_pockets.py` (deux poches §1 bis), `daily_vs_monthly_dd.py`
+(calibration du drawdown), `analyze.py` (tables). Résultats : `results_grid.csv`,
+`results_pockets.csv`, `results_wedding_pocket.csv`.
+
+| Actif | Source | Période | Rdt géo. annuel EUR | Vol. |
+|---|---|---|---|---|
+| Actions US (EQ) | CRSP marché total = Fama-French Mkt-RF + RF (sans biais de survivance), USD → EUR non couvert | 1976-07 → 2026-09 | 11,2 % | 17,5 % |
+| Actions monde développé (variante) | Fama-French Developed Mkt-RF + RF, USD → EUR | 1990-07 → 2026-09 | — | — |
+| Monétaire EUR (MON ≈ XEON) | OCDE taux 3 mois Allemagne (FIBOR puis Euribor), taux du mois t-1 / 12 | 1976+ | 3,8 % | 0,9 % |
+| Oblig. 2 ans couvertes EUR (OCT) | Obligation au pair UST 2 ans (FRED GS2) réévaluée chaque mois, + couverture : − T-bill 3 m + Euribor 3 m | 1976-07+ | 4,6 % | 2,6 % |
+| Oblig. 5 ans couvertes EUR (OMT) | idem avec GS5 | 1976-07+ | 5,2 % | 4,8 % |
+| Or | datahub gold-prices (LBMA, mensuel), USD → EUR | 1976+ | 6,4 % | 17,1 % |
+| Livret A (LIVA) | constant 1,7 % net (taux au 2026-08-01), exonéré, hors eToro | — | 1,7 % | 0 |
+| EUR/USD | OCDE CCUSSP01DEM650N (DEM × 1,95583, fin de période) jusqu'en 1998, puis FRED DEXUSEU (dernier cours du mois) | 1960+ | | |
+
+Raccord EUR/USD contrôlé sur le recouvrement 1999-2023 : écart médian 0,26 % entre les deux
+sources. Corrélations mensuelles 1976-2026 : actions/oblig. 5 ans −0,05, actions/or +0,15.
+Échantillon commun de base : **1976-07 → 2026-09, 603 mois** (inclut 1987, 2000-02, 2008,
+2011, 2020, 2022). Remarque : l'historique 1976-2026 est exceptionnellement favorable aux actions
+US (11,2 %/an en EUR) et aux obligations (baisse séculaire des taux 1981-2020) → variantes
+M1-edm / M1-bdm.
+
+### Simulation
+
+- **M1 (base)** : block bootstrap stationnaire (Politis-Romano, bloc moyen 12 mois, circulaire),
+  10 000 trajectoires, mois tirés **conjointement** pour tous les actifs (corrélations et
+  régimes conservés, aucune normalité supposée). On rééchantillonne les **excès de rendement
+  sur le monétaire EUR historique** puis on ajoute un monétaire prospectif de 2,5 %/an
+  (Euribor 3 m = 2,63 % en oct. 2026), pour ne pas importer les taux à 8-10 % des années 1980.
+- M2 : bloc moyen 24 mois. M3 : rendements bruts historiques (taux du passé). M4 : **fenêtres
+  historiques réelles glissantes**, un départ par mois (≈ 580 fenêtres à 2 ans, 484 à 10 ans ;
+  fortement chevauchantes → ≈ 25 fenêtres indépendantes à 2 ans, 5 à 10 ans).
+- M1-edm : prime actions recentrée à +4 %/an au-dessus du monétaire (au lieu de ≈ +7 %
+  historique). M1-bdm : excès obligataires recentrés à +0,2 %/an (OCT) / +0,5 %/an (OMT).
+  M1-dev : actions monde développé (1990+). M1-pfu314 : PFU 31,4 %.
+- **Flux** : C0 = 4 980 € au mois 0 (dont 3 760 € en USD), 140 € au début de chaque mois.
+- **Coûts (C-EUR, base)** : ETF UCITS cotés en EUR achetés depuis le compte EUR (0 commission,
+  0 conversion) ; spread 0,10 %/ordre actions et obligations, 0,05 % monétaire, 0,15 % or ;
+  frais courants 0,20 %/an actions (VWCE 0,19-0,22 %, CSPX 0,07 % : hypothèse prudente),
+  0,20 % obligations couvertes, 0,10 % monétaire, 0,15 % or ; conversion 0,6 % unique sur la
+  part USD du capital initial. **C-USD** : ETF en USD, conversion 0,6 % sur chaque apport et
+  au retrait final.
+- **Fiscalité CTO** : ETF de capitalisation (aucun impôt avant la vente) ; prix moyen pondéré
+  par ligne ; PFU 30 % (variante 31,4 %) sur les plus-values nettes réalisées par période de
+  12 mois, report des moins-values ; impôt de la liquidation finale déduit ; livret A exonéré.
+  Les impôts des rebalancements sont payés « de l'extérieur » et retranchés de la richesse
+  finale (approximation : leur coût d'opportunité est ignoré).
+- **Rebalancement R-ann (base)** : chaque apport va aux poches sous-pondérées ; revue tous les
+  12 mois, vente/achat vers la cible si une poche s'écarte de plus de 5 pts. **R-none** : apports
+  au poids cible, jamais de vente.
+- **Mesures** : résultat final net d'impôt / somme versée − 1 (médiane, quantile 5 %, CVaR 5 %
+  = moyenne des 5 % pires), probabilité de finir sous la somme versée, TRI annualisé (TRI de
+  l'investisseur, flux réels), drawdown maximal de l'indice de performance (TWR, **fins de
+  mois**), P(drawdown ≤ −25 %) et P(≤ −20 %).
+
+### Liste exhaustive des variantes simulées
+
+- Grille §1 : 26 allocations (e ∈ {0,20,40,60,80,100} × D ∈ {MON,OCT,OMT,MIX,LIVA}, 100 % commun)
+  + 2 avec or + 3 glide paths = 31 sous M1 / C-EUR / R-ann ; + 11 allocations (MIX, LIVA) en
+  R-none et 11 en C-USD ; + 11 allocations (MIX, LIVA) sous chacune des méthodes M2, M3, M4,
+  M1-edm, M1-bdm, M1-dev, M1-pfu314 ; × 4 horizons → **532 simulations** (cf. `results_grid.csv`).
+- Deux poches §1 bis : 3 montants W × 4 e_LT × 4 stratégies (S1, S1-eq, S2, S3) sous M1, M3, M4
+  et 3 stratégies (S1, S2, S3) sous M1-edm, M1-USD, M1-pfu314, M1-LEP ; poche mariage seule :
+  e ∈ {0, 20, 40} sous M1/M3/M4, e = 0 sous les autres (cf. `results_pockets.csv`,
+  `results_wedding_pocket.csv`).
+- Aucune variante n'a été retirée ni ajoutée après lecture des résultats. La première exécution
+  de la grille (C0 = 3 760 €, conversion 0,75 %) a été remplacée par celle-ci suite aux
+  corrections d'entrées du §1 ter ; elle n'a pas été analysée (fichier hors dépôt).
+- Nombre total de configurations : ≈ 700. Aucune n'est « sélectionnée » sur la performance :
+  les critères (a)/(b) sont des contraintes de risque fixées d'avance, pas des maximisations
+  de rendement ; il n'y a donc pas de correction de tests multiples au sens d'un test d'edge.
