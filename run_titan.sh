@@ -324,8 +324,11 @@ fi
 # ── 6. Critères d'arrêt ADR-022 (audit 2026-12-02) ──────────────
 #     Rejoue la règle 70 % RSP / 30 % momentum sur price_panel et alerte
 #     Telegram si un critère d'arrêt est atteint. Non bloquant.
-echo "── Step 6 : adr022_monitor (critères d'arrêt)"
-"$PYTHON" -m modules.adr022_monitor || echo "WARN: adr022_monitor exit=$? (non bloquant)"
+#     DÉSACTIVÉ le 2026-12-03 (ADR-024) : le compte réel ne suit plus
+#     l'ADR-022 et le paper Alpaca est gelé → alertes sans objet.
+#     Réactiver avec le paper Alpaca si besoin.
+echo "── Step 6 : adr022_monitor — désactivé (ADR-024)"
+# "$PYTHON" -m modules.adr022_monitor || echo "WARN: adr022_monitor exit=$? (non bloquant)"
 
 # ── Exit code synthétique ────────────────────────────────────────
 final_rc=0

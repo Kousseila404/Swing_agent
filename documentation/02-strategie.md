@@ -1,79 +1,79 @@
-# 02 · Stratégie « cœur-satellite » (ADR-022 / ADR-023)
+# 02 · Stratégie : ETF monde + coussin (ADR-024)
 
-> Remplace la stratégie « basket TITAN top-20 » (2026-09-17 → 2026-11-20),
-> retirée parce que le score TITAN n'a aucun edge démontré (voir
-> [11-decisions.md](11-decisions.md) ADR-021/022 et [12-historique.md](12-historique.md)).
+> Remplace la stratégie « cœur-satellite » ADR-022/023 (RSP + momentum), abandonnée
+> le 2026-12-03 avant exécution : sur un compte eToro européen, RSP et tous les ETF
+> américains sont des **CFD**, et un satellite de 30 titres coûte plus en frais que
+> sa prime espérée. Recherche complète : [audits/2026-12-strategie/](audits/2026-12-strategie/)
+> (6 rapports). Décision : [11-decisions.md](11-decisions.md) ADR-024.
 > L'ancienne version de ce fichier reste dans l'historique git.
 
 ## En une phrase
 
-**70 % dans un ETF indiciel (RSP, S&P 500 équipondéré) + 30 % répartis sur
-30 actions choisies par une règle fixe (momentum 12-1)**, revue une fois par
-mois, sans take-profit ni sortie discrétionnaire.
+**80 % dans un seul ETF actions monde (VWCE) + 20 % de coussin en cash**, sans
+timing, sans stop, sans sélection d'actions ; les apports mensuels constituent
+la réserve du mariage.
 
 ## Où elle s'applique
 
 | Compte | Depuis | Exécution |
 |---|---|---|
-| **eToro réel** — part gérée par l'utilisateur (actions directes + cash du compte Trading ; le copy-trading n'est pas concerné) | 2026-12-03 (ADR-023) | manuelle assistée : Claude prépare, garde-fou `etoro_pretrade`, « go » explicite de l'utilisateur, connecteur eToro |
-| Paper Alpaca | 2026-11-20 → **gelé le 2026-12-02** | automatique (`core_satellite.run_monthly`), crons commentés |
+| **eToro réel** — part gérée par l'utilisateur (actions directes + cash). Le copy-trading n'est pas concerné. | 2026-12-03 (ADR-024) | manuelle assistée : Claude prépare via le connecteur eToro, « go » explicite de l'utilisateur pour chaque ordre |
+| Paper Alpaca | gelé depuis le 2026-12-02 | reste sur ADR-022 (code conservé, crons commentés) |
 
-## Pourquoi celle-ci
+## Profil qui a fixé ces choix
 
-- La recherche du 2026-11-20 (15 ans de données point-in-time) a montré
-  qu'**aucun score de sélection** (TITAN V14/V15, value, qualité…) ne bat
-  l'indice une fois le biais de survivance retiré.
-- Le **cœur indiciel** est l'élément le mieux établi : il donne le rendement
-  du marché, à bas coût, très diversifié.
-- Le **momentum 12-1** est le seul facteur resté plausible (documenté dans la
-  littérature depuis 1993) mais **sans edge démontré** : 0 à 2 %/an espérés au
-  mieux, t = 2 demanderait ~25 ans. Il est donc limité à 30 % et encadré par
-  des critères d'arrêt écrits d'avance.
-- L'utilisateur a validé ce cadre le 2026-12-02 en connaissant ces limites.
+- Compte-titres ordinaire, résident fiscal France → **PFU 31,4 %** (2026) à chaque vente en plus-value.
+- ≈ 4 100 $ + ≈ 1 220 € au départ, **140 €/mois** d'apports.
+- Mariage dans ≈ 2 ans (fin 2028), montant inconnu, peut-être nul.
+- Baisse acceptée : −25 % maximum sur l'argent du mariage ; **−40 à −50 %** sur le reste (option « B »).
+- LEP et Livret A écartés par l'utilisateur : tout reste sur eToro.
 
-## Règles (paramètres figés 24 mois, `backend/modules/core_satellite.py`)
+## Règles
 
-1. **Cœur** : RSP = 70 % de la part gérée.
-2. **Satellite** : 30 % à parts égales sur 30 titres de l'univers
-   (`universe.json`, ~500 titres US).
-   - score = rendement de t−252 à t−21 séances (12 mois en sautant le dernier),
-     clôtures ajustées (`price_panel`) ;
-   - z-score **intra-secteur**, 4 titres max par secteur ;
-   - **zone tampon** : un titre détenu reste tant que son rang ≤ 60.
-3. **Rebalance mensuel** à la 1ʳᵉ séance ouverte du mois, en séance US.
-4. **Régime** : si SPY < sa moyenne mobile 200 jours au rebalance, le
-   satellite passe en RSP (100 % RSP) jusqu'au rebalance suivant en régime haussier.
-5. **Protection** : un stop catastrophe −35 % par ligne chez le broker ;
-   **pas de TP**, pas de trailing, pas de sortie sur score ou sur thèse.
-6. **Pas de levier, pas de vente à découvert.**
+| Poche | Support | Rôle |
+|---|---|---|
+| **Actions ≈ 80 %** | **VWCE.DE** (instrumentId 15672, ISIN IE00BK5BQT80) — Vanguard FTSE All-World, UCITS, capitalisant, coté en EUR sur Xetra, frais ≈ 0,2 %/an | rendement du marché mondial |
+| **Coussin ≈ 20 %** | **cash USD rémunéré 3 %** sur le compte Trading (amendement du 2026-12-03) | amortir les krachs (le dollar tend à monter face à l'euro dans les crises), sans frais d'achat ni de vente |
+| **Réserve mariage** | **XEON.DE** (instrumentId 10559) — monétaire EUR, achetée en euros avec les apports de 140 €/mois jusqu'à fin 2028 | argent qui ne doit pas baisser, en euros |
 
-## Critères d'arrêt (calculés chaque jour par `adr022_monitor`)
+1. **Aucune vente pour rééquilibrer** : on oriente les apports vers la poche
+   en retard (une vente en plus-value déclenche le PFU).
+2. **Aucun stop, aucun take-profit, aucune règle de timing** (moyennes
+   mobiles, momentum, régime…), **aucun satellite ni tilt factoriel**.
+3. Ordres en euros payés depuis le solde EUR quand c'est possible : aucune
+   conversion. Achat d'un ETF en EUR depuis le solde USD : ≈ 0,15 % de frais.
+4. Ordres toujours passés par `instrumentId` vérifié : certains symboles sont
+   ambigus sur eToro (`WELL` = crypto Moonwell, pas Welltower).
+5. **Revue en décembre 2027** (besoin réel pour le mariage) ; après le mariage,
+   les apports repartent vers 80/20.
 
-| Critère (satellite net de coûts vs RSP) | Action |
+## Pourquoi celle-ci (verdicts du validateur statistique)
+
+| Conclusion | Verdict |
 |---|---|
-| drawdown relatif < −20 % | arrêt du satellite et revue |
-| excès cumulé < −8 pts à 12 mois | 100 % RSP |
-| excès cumulé < 0 à 24 mois | 100 % RSP définitivement |
-| rotation > 31 %/mois ou coûts > 60 bps/an | revue de l'implémentation |
-| écart de poids compte vs cible > 10 pts | gel : bug d'exécution à corriger |
-
-Alerte Telegram + contrôle sentinel `adr022_criteria` (CRIT si atteint).
-
-## Mise en place sur eToro (ADR-023)
-
-- **2026-12-03** : clôture des 13 lignes historiques choisies via TITAN
-  (seule MU, rang momentum 4, est conservée) puis achat de RSP ≈ 70 %.
-  Plan détaillé : [audits/2026-12-02-audit-complet.md](audits/2026-12-02-audit-complet.md) §9.
-- **2027-01-04** : premier rebalance satellite (≈ 30 × 40 $).
-- Ordres toujours passés par `instrumentId` vérifié : certains symboles sont
-  ambigus sur eToro (`WELL` = crypto Moonwell, pas Welltower).
+| Aucune règle de timing ne bat une allocation fixe de même risque après impôt (11 règles testées sur 1972-2025, correction de Holm) | ROBUSTE |
+| Satellite de 30 titres : frais de 1,6 à 16,6 %/an à cette taille | ROBUSTE |
+| Aucun tilt factoriel réalisable n'a de prime démontrée après publication | ROBUSTE |
+| ETF US = CFD sur ce compte → ADR-022/023 inapplicables | ROBUSTE |
+| 0 % d'actions pour l'argent du mariage | ROBUSTE |
+| Monde (VWCE) plutôt que S&P 500 seul | PLAUSIBLE (a priori de diversification) |
+| **80 %** d'actions | **choix de l'utilisateur**, jugé FRAGILE : historique EUR 1990-2026 ≈ 7,6 %/an brut, pire baisse −43 à −46 % (fin de mois), ≈ 1 chance sur 2 de voir −25 % sur 10 ans |
 
 ## Ce que la stratégie ne fait pas
 
-- Elle ne promet pas de battre le marché : le cœur suit le marché, le
-  satellite est un pari limité et surveillé.
-- Elle ne réagit pas aux nouvelles, aux résultats ou aux scores TITAN : ces
-  signaux restent affichés dans certaines pages historiques mais **ne
-  pilotent aucune décision** (nettoyage UI prévu, audit §4 Phase 3).
-- Elle ne gère pas le copy-trading (59 % du compte au 2026-12-02), qui
-  reste une décision séparée de l'utilisateur.
+- Elle ne cherche pas à battre le marché : elle le suit, à bas coût.
+- Elle ne protège pas contre une baisse de −40 à −50 % de la poche actions :
+  **le seul « stop » est de ne pas vendre** pendant la baisse.
+- Elle ne réagit pas aux nouvelles, aux résultats ni aux scores TITAN : ces
+  signaux restent affichés dans certaines pages mais **ne pilotent aucune
+  décision**.
+- Elle ne gère pas le copy-trading (≈ 59 % du compte au 2026-12-02), qui reste
+  une décision séparée de l'utilisateur et n'est pas couvert par les chiffres
+  de risque ci-dessus.
+
+## Fiscalité (rappel)
+
+- ETF capitalisants : pas d'impôt tant qu'on ne vend pas.
+- Chaque année : formulaires **3916** (un par compte à l'étranger : eToro Chypre
+  et compte EUR Malte), **2074** (plus/moins-values), **2047** (revenus étrangers).
+- eToro ne fournit pas de récapitulatif fiscal : conserver les relevés.

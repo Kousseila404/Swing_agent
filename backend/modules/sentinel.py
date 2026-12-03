@@ -370,6 +370,8 @@ def check_host_resources() -> Check:
 # (proposer, tracker, déploiement du panier, equity broker, ordres broker).
 _ALPACA_CHECKS = frozenset({
     "proposals_flow", "tracker_heartbeat", "deployment", "equity_sanity", "unjournaled_orders",
+    # ADR-024 (2026-12-03) : ADR-022 ne régit plus que le compte paper Alpaca.
+    "adr022_criteria",
 })
 
 
