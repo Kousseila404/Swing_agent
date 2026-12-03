@@ -103,20 +103,40 @@ if os.path.exists(p):
                  "median_€", "manque_CVaR5_€", "MDD_p5_%"],
              {"f": "{:.2f}", "W": "{:.0f}", "e_mariage": "{:.1f}", "x0": "{:.0f}", "m_w": "{:.0f}",
               "median_€": "{:.0f}", "manque_CVaR5_€": "{:.0f}"}))
-    print("\n## P2 séparé vs unique (M1)")
+    print("\n## P2 séparé vs unique")
     for v in P.variant.unique():
-        d = P[P.variant == v].copy()
-        d["P_manque"] *= 100
-        d["P_MDD25"] *= 100
-        d["P_MDD20"] *= 100
+        d = P[(P.variant == v) & P.e_LT.isin([0.6, 0.8, 1.0])].copy()
+        for c in ["P_manque", "TOT_P_MDD25_24", "TOT_P_MDD20_24"]:
+            d[c] *= 100
         print(f"\n**{v}**\n")
-        print(md(d, ["f", "e_LT", "strat", "P_manque", "manque_CVaR5", "tot60_med", "tot120_med",
-                     "tot120_CVaR5", "MDD_p5", "P_MDD25", "P_MDD20", "impots_med"],
+        print(md(d, ["f", "e_LT", "strat", "P_manque", "manque_CVaR5", "TOT_P_MDD25_24", "TOT_P_MDD20_24",
+                     "TOT_MDD24_p5", "tot60_med", "tot120_med", "tot120_CVaR5", "impots_med"],
                  {"f": "{:.2f}", "e_LT": "{:.1f}", "manque_CVaR5": "{:.0f}", "tot60_med": "{:.0f}",
                   "tot120_med": "{:.0f}", "tot120_CVaR5": "{:.0f}", "impots_med": "{:.0f}"}))
-    print("\n## P3 poche LT seule (S1, f=0.5)")
+    print("\n## P3 poche LT seule (S1, f=0.5), reste en XEON")
     d = P[(P.strat == "S1") & (P.f == 0.5)].copy()
-    for c in ["LT_P_MDD25_5a", "LT_P_MDD25_10a", "LT_P_MDD20_5a", "LT_P_MDD20_10a", "LT_P_perte_10a"]:
+    for c in ["LT_P_perte_5a", "LT_P_perte_10a", "LT_P_MDD25", "LT_P_MDD40", "LT_P_MDD50"]:
         d[c] *= 100
-    print(md(d, ["variant", "e_LT", "LT_P_MDD25_5a", "LT_P_MDD25_10a", "LT_P_MDD20_10a", "LT_MDD_p5_10a_%",
-                 "LT_CVaR5_5a_%", "LT_CVaR5_10a_%", "LT_P_perte_10a", "LT_med_10a_%"], {"e_LT": "{:.1f}"}))
+    print(md(d, ["variant", "e_LT", "LT_P_perte_5a", "LT_P_perte_10a", "LT_med_5a_%", "LT_med_10a_%",
+                 "LT_CVaR5_5a_%", "LT_CVaR5_10a_%", "LT_TRI_med_10a_%", "LT_MDD_med_%", "LT_MDD_p5_%",
+                 "LT_P_MDD25", "LT_P_MDD40", "LT_P_MDD50"], {"e_LT": "{:.1f}"}))
+
+p = os.path.join(HERE, "results_regret.csv")
+if os.path.exists(p):
+    R = pd.read_csv(p)
+    print("\n## R1 regret (montant du mariage inconnu)")
+    for v in R.variant.unique():
+        for e in R.e_LT.unique():
+            d = R[(R.variant == v) & (R.e_LT == e)].copy()
+            d["besoin"] = (d.besoin * 100).astype(int).astype(str) + " %"
+            for c in ["P_manque", "P_vente_actions_en_perte", "TOT_P_MDD25_24", "P_MDD25_10a"]:
+                d[c] *= 100
+            print(f"\n**{v}, poche LT = {int(e*100)} % actions**\n")
+            print(md(d, ["strat", "besoin", "P_manque", "P_vente_actions_en_perte", "TOT_P_MDD25_24",
+                         "TOT_MDD24_p5", "tot60_med", "tot120_med", "tot120_CVaR5", "regret_med",
+                         "regret_cvar", "impots_med"],
+                     {c: "{:.0f}" for c in ["tot60_med", "tot120_med", "tot120_CVaR5", "regret_med",
+                                            "regret_cvar", "impots_med"]}))
+            s = d.groupby("strat")[["regret_med", "regret_cvar"]].max().reset_index()
+            print("\nregret maximal sur les 4 besoins :\n")
+            print(md(s, ["strat", "regret_med", "regret_cvar"], {"regret_med": "{:.0f}", "regret_cvar": "{:.0f}"}))
