@@ -92,6 +92,32 @@ Informations vérifiées transmises par l'agent implémentation, intégrées com
 - Ajout d'une mesure informative : P(drawdown fin de mois ≤ −20 %), proxy d'un −25 %
   quotidien (le drawdown quotidien affiché par eToro est plus profond, cf. §6).
 
+### 1 quater. Décision utilisateur (2026-12-03, avant exécution de `run_pockets.py`)
+
+Livret A et LEP écartés par l'utilisateur : **la poche mariage reste sur eToro, en monétaire
+EUR (XEON, ≈ 0,10 %/an, PFU sur la plus-value à la sortie)**. Dans §1 bis, « LIVA » est donc
+remplacé par MON pour S1, S1-eq et S2 ; LIVA n'est conservé qu'en comparaison (S1-LIVA).
+Dotation de la poche mariage calculée à 1,5 %/an net (XEON ≈ 2,4 % brut × (1 − 30 %) ≈ 1,7 %,
+moins une marge). La variante M1-LEP est supprimée. Le critère « défensif » du §1 (LIVA vs
+obligations) devient informatif.
+
+### 1 quinquies. Décisions utilisateur suivantes (2026-12-03) et analyses ajoutées
+
+Ajoutées **après** lecture de la grille §1 mais **avant** tout résultat deux-poches :
+- **option B** : la limite −25 % ne s'applique plus à la poche long terme (baisses de −40 à
+  −50 % acceptées) ; elle reste valable pour la poche mariage et, si possible, pour le total
+  jusqu'au mariage → mesure ajoutée : drawdown du total (mariage + LT) sur les 24 premiers mois ;
+  poche LT comparée à 80 % et 100 % actions (VWCE ; reste XEON) ; défensif LT = XEON au lieu de
+  MIX (décision utilisateur, §1 quater).
+- **montant du mariage inconnu, peut-être nul** → `run_regret.py` : 5 stratégies fixées
+  d'avance (A tout LT ; B « progressif » = capital en LT, 140 €/mois vers XEON jusqu'à fin
+  2028 ; C25/C50 = poche XEON dotée aujourd'hui pour 25/50 % ; D = tout XEON jusqu'à fin 2028)
+  × besoin réel {0, 25, 50, 75 %}. Le mariage est payé en vendant XEON d'abord. Règle de choix
+  (**non pré-enregistrée** : formulée en rédigeant le §5, après lecture des résultats ; les
+  5 stratégies, elles, ont été fixées avant calcul) : **regret maximal** sur les 4 besoins
+  (écart de richesse médiane à 10 ans avec la meilleure stratégie du même scénario), sous
+  contrainte P(drawdown total ≤ −25 % avant le mariage) ≤ 5 %, qui reprend le seuil du critère (a).
+
 ## 2. Données et méthode
 
 ### Séries (mensuelles, en EUR, point de vue d'un investisseur français)
@@ -158,23 +184,19 @@ M1-edm / M1-bdm.
 - Grille §1 : 26 allocations (e ∈ {0,20,40,60,80,100} × D ∈ {MON,OCT,OMT,MIX,LIVA}, 100 % commun)
   + 2 avec or + 3 glide paths = 31 sous M1 / C-EUR / R-ann ; + 11 allocations (MIX, LIVA) en
   R-none et 11 en C-USD ; + 11 allocations (MIX, LIVA) sous chacune des méthodes M2, M3, M4,
-  M1-edm, M1-bdm, M1-dev, M1-pfu314 ; × 4 horizons → **532 simulations** (cf. `results_grid.csv`).
-- Deux poches §1 bis : 3 montants W × 4 e_LT × 4 stratégies (S1, S1-eq, S2, S3) sous M1, M3, M4
-  et 3 stratégies (S1, S2, S3) sous M1-edm, M1-USD, M1-pfu314, M1-LEP ; poche mariage seule :
-  e ∈ {0, 20, 40} sous M1/M3/M4, e = 0 sous les autres (cf. `results_pockets.csv`,
+  M1-edm, M1-bdm, M1-dev, M1-pfu314 ; × 4 horizons → **520 simulations** (cf. `results_grid.csv`).
+- Deux poches §1 bis (défensif = XEON après §1 quater) : 3 montants W × 4 e_LT × 5 stratégies
+  (S1, S1-eq, S1-LIVA, S2, S3) sous M1, M1-dev, M3, M4 et 3 stratégies (S1, S2, S3) sous M1-edm,
+  M1-USD, M1-pfu314 → 348 lignes ; poche mariage seule : e ∈ {0, 20, 40 %, LIVA} sous
+  M1/M1-dev/M3/M4, e = 0 sous les autres → 57 lignes (`results_pockets.csv`,
   `results_wedding_pocket.csv`).
+- Montant inconnu (§1 quinquies, `run_regret.py`) : 5 stratégies (A, B, C25, C50, D) × besoin réel
+  {0, 25, 50, 75 %} × poche LT {80, 100 %} × méthodes {M1, M1-dev, M1-edm, M4} → 160 simulations
+  (`results_regret.csv`).
 - Aucune variante n'a été retirée ni ajoutée après lecture des résultats. La première exécution
   de la grille (C0 = 3 760 €, conversion 0,75 %) a été remplacée par celle-ci suite aux
-  corrections d'entrées du §1 ter ; elle n'a pas été analysée (fichier hors dépôt).
-- Nombre total de configurations : ≈ 700. Aucune n'est « sélectionnée » sur la performance :
+  corrections d'entrées du §1 ter ; elle n'a pas été analysée (fichier hors dépôt). Seul un test
+  de fumée du moteur (8 allocations à 2 ans) a été lu avant le pré-enregistrement des deux poches.
+- Nombre total de configurations : ≈ 1 090. Aucune n'est « sélectionnée » sur la performance :
   les critères (a)/(b) sont des contraintes de risque fixées d'avance, pas des maximisations
   de rendement ; il n'y a donc pas de correction de tests multiples au sens d'un test d'edge.
-
-### 1 quater. Décision utilisateur (2026-12-03, avant exécution de `run_pockets.py`)
-
-Livret A et LEP écartés par l'utilisateur : **la poche mariage reste sur eToro, en monétaire
-EUR (XEON, ≈ 0,10 %/an, PFU sur la plus-value à la sortie)**. Dans §1 bis, « LIVA » est donc
-remplacé par MON pour S1, S1-eq et S2 ; LIVA n'est conservé qu'en comparaison (S1-LIVA).
-Dotation de la poche mariage calculée à 1,5 %/an net (XEON ≈ 2,4 % brut × (1 − 30 %) ≈ 1,7 %,
-moins une marge). La variante M1-LEP est supprimée. Le critère « défensif » du §1 (LIVA vs
-obligations) devient informatif.
