@@ -97,7 +97,7 @@ def _alloc(amount, V, w, mode):
 
 
 def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=None,
-             checkpoints=(), cost="EUR", tax_rate=PFU, usd_part=None):
+             checkpoints=(), cost="EUR", tax_rate=PFU, usd_part=None, record=False):
     """Rh (Th, A) rendements ; idx (N, T) indices de mois ; weights (T, A) cibles par mois ;
     contrib (T,) apports au début de chaque mois (EUR) ; C0 capital initial (EUR, déjà en USD
     sur eToro au départ). withdrawal = (mois, montant net d'impôt).
@@ -122,6 +122,9 @@ def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=No
     wd_net = np.full(N, np.nan)
     cps = {}
     w_prev = weights[0]
+    if record:  # valeurs avant/après rendement de chaque mois (agrégation de poches)
+        rec_b = np.zeros((N, T), dtype=np.float32)
+        rec_a = np.zeros((N, T), dtype=np.float32)
 
     def buy(amounts, conv_cost):
         nonlocal V, B
@@ -204,6 +207,9 @@ def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=No
         Vb = V.sum(1)
         V *= (1 + Rh[idx[:, m]]) * (1 - TER / 12)[None, :]
         Va = V.sum(1)
+        if record:
+            rec_b[:, m] = Vb
+            rec_a[:, m] = Va
         twr *= np.where(Vb > 0, Va / np.where(Vb > 0, Vb, 1.0), 1.0)
         peak = np.maximum(peak, twr)
         mdd = np.minimum(mdd, twr / peak - 1)
@@ -213,7 +219,8 @@ def simulate(Rh, idx, weights, contrib, C0, mode="ann", band=0.05, withdrawal=No
     final, tax_total = liquidation_value()
     invested = C0 + contrib.sum()
     return {"final": final, "invested": invested, "taxes": tax_total, "mdd": mdd,
-            "wd_net": wd_net, "cps": cps}
+            "wd_net": wd_net, "cps": cps,
+            "rec": (rec_b, rec_a) if record else None}
 
 
 def irr_annual(C0, contrib, final, withdrawal=None):
@@ -272,3 +279,13 @@ def const_weights(T, e, defensive, gold=0.0):
     else:
         w[IX[defensive]] += rest
     return np.tile(w, (T, 1))
+
+
+def mdd_combined(recs, upto):
+    """Drawdown TWR (fins de mois) d'un ensemble de poches sur les `upto` premiers mois."""
+    vb = sum(r[0][:, :upto].astype(np.float64) for r in recs)
+    va = sum(r[1][:, :upto].astype(np.float64) for r in recs)
+    f = np.where(vb > 0, va / np.where(vb > 0, vb, 1.0), 1.0)
+    twr = np.cumprod(f, axis=1)
+    peak = np.maximum.accumulate(np.maximum(twr, 1.0), axis=1)
+    return (twr / peak - 1).min(1)
