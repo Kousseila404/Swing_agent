@@ -334,7 +334,34 @@ for u, y in SERIES.items():
         o["VAR_2020-21_CAPM"] = ols(y2021, ALLF[["Mkt-RF_DEV"]], RF)
     if u in ("leandrool", "robchamow"):
         o["VAR_+WML+HML"] = ols(y, ALLF[["Mkt-RF_DEV", "TECH", "BTC", "WML_DEV", "HML_DEV"]], RF)
+    # ---- variantes POST HOC (décidées après lecture des premiers résultats ; non comptées dans la famille)
+    if u == "robchamow":
+        yz = y[y != 0]  # 11 mois exactement à 0,00 % (2021-07 -> 2022-05) : compte inactif
+        for mname in ("CAPM_DEV", "FF6_DEV", "PRE", "PRE+FF6_DEV"):
+            o["POSTHOC_sans_mois_inactifs_" + mname] = ols(yz, ALLF[MODELS[mname](u)], RF)
+    if u == "FundManagerZech":
+        o["POSTHOC_PRE+BTC"] = ols(y, ALLF[PRE[u] + ["BTC"]], RF)
+        o["POSTHOC_PRE+BTC_depuis_2022"] = ols(y[y.index >= pd.Period("2022-01", "M")], ALLF[PRE[u] + ["BTC"]], RF)
+        o["POSTHOC_PRE+BTC_avant_2022"] = ols(y[y.index <= pd.Period("2021-12", "M")], ALLF[PRE[u] + ["BTC"]], RF)
     OUT[u] = o
+
+# ---------------------------------------------------------------- placebo : ETF passifs dans les mêmes modèles
+# Si un ETF passif (sans aucune compétence) affiche le même « alpha » FF6, cet alpha est une exposition achetable.
+PLACEBO = {}
+for t in ("QQQ", "IWF", "SPY", "URTH", "BTC-USD", "DEF_EU_RAW", "MCHI", "DLS"):
+    PLACEBO[t] = {}
+    for lab, lo in (("2020-07..2026-10", "2020-07"), ("2016-05..2026-10", "2016-05")):
+        y = E[t][(E.index >= pd.Period(lo, "M")) & (E.index <= END)]
+        PLACEBO[t][lab] = {m: ols(y, ALLF[MODELS[m]("leandrool")], RF) for m in ("CAPM_DEV", "FF6_DEV", "FF6_US")}
+# mélange passif « style leandrool/robchamow » : 85 % QQQ + 15 % BTC (pondérations fixes, rebalancement mensuel)
+ymix = (0.85 * E["QQQ"] + 0.15 * E["BTC-USD"])
+ymix = ymix[(ymix.index >= pd.Period("2020-07", "M")) & (ymix.index <= END)]
+PLACEBO["85QQQ_15BTC"] = {"2020-07..2026-10": {m: ols(ymix, ALLF[MODELS[m]("leandrool")], RF)
+                                              for m in ("CAPM_DEV", "FF6_DEV", "FF6_US", "FF6_EXUS")}}
+OUT["_placebo"] = PLACEBO
+for t, dd in PLACEBO.items():
+    for lab, mm in dd.items():
+        print("PLACEBO", t, lab, " ".join(f"{m}: a={r['alpha_ann']*100:+.1f}% t={r['t_nw']:+.2f} R2={r['r2']:.2f}" for m, r in mm.items() if r))
 
 # ---------------------------------------------------------------- correction multiple
 fam = []
@@ -377,7 +404,7 @@ OUT["_multiple_testing_sub"] = {"family_size": M2, "min_p": min(x[4] for x in fa
 
 def clean(o):
     if isinstance(o, dict):
-        return {k: clean(v) for k, v in o.items() if not str(k).startswith("_") or k in ("_meta", "_multiple_testing", "_multiple_testing_sub")}
+        return {k: clean(v) for k, v in o.items() if not str(k).startswith("_") or k in ("_meta", "_multiple_testing", "_multiple_testing_sub", "_placebo")}
     if isinstance(o, list):
         return [clean(v) for v in o]
     return o

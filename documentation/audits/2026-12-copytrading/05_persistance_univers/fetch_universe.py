@@ -21,7 +21,7 @@ RAW = os.path.join(HERE, "raw")
 UA = {"User-Agent": "Mozilla/5.0 (research script)", "Accept": "application/json"}
 
 
-def get(url, tries=5):
+def get(url, tries=8):
     for k in range(tries):
         try:
             req = urllib.request.Request(url, headers=UA)
@@ -30,10 +30,14 @@ def get(url, tries=5):
         except urllib.error.HTTPError as e:
             if e.code in (404, 403):
                 return {"_error": e.code}
+            if e.code == 429:  # limite de débit : on attend (Retry-After ou 60 s)
+                ra = e.headers.get("Retry-After")
+                time.sleep(int(ra) + 1 if ra and ra.isdigit() else 60)
+                continue
             time.sleep(5 * (k + 1))
         except Exception:
             time.sleep(5 * (k + 1))
-    return {"_error": "failed"}
+    return None  # échec : rien n'est mis en cache
 
 
 def rankings_partitioned(period="LastTwoYears", base="popularInvestor=true", tag="pi"):
@@ -87,6 +91,8 @@ def _pages(period, extra):
 def gains(rank_file="rankings_pi_LastTwoYears.json"):
     os.makedirs(os.path.join(RAW, "gain"), exist_ok=True)
     items = json.load(open(os.path.join(RAW, rank_file)))["items"]
+    # les historiques longs d'abord (ce sont eux qui servent au walk-forward)
+    items.sort(key=lambda it: -(it.get("WeeksSinceRegistration") or 0))
     n = 0
     for i, it in enumerate(items):
         cid = it["CustomerId"]
@@ -94,13 +100,16 @@ def gains(rank_file="rankings_pi_LastTwoYears.json"):
         if os.path.exists(p):
             continue
         d = get(f"https://www.etoro.com/sapi/userstats/gain/cid/{cid}/history?IncludeSimulation=true")
+        if d is None:
+            print("failed", cid, flush=True)
+            continue
         d["_username"] = it["UserName"]
         with open(p, "w") as f:
             json.dump(d, f)
         n += 1
         if n % 100 == 0:
             print(f"{i+1}/{len(items)} fetched {n}", flush=True)
-        time.sleep(0.35)
+        time.sleep(0.9)
     print("done", n)
 
 
