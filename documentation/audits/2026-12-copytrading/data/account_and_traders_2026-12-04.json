@@ -1,0 +1,36 @@
+{
+  "_source": "connecteur eToro, 2026-12-04 ~10:30 UTC ; get-my-portfolio-summary (limit 0) + get-trader-profile-summary (LastTwoYears, LastYear, CurrYear). Gains = fractions (0.13 = 13 %). Drawdowns en % (−21.18 = −21,18 %).",
+  "account_totals_usd": {"totalValue": 10005.07, "availableCash": 1086.42, "unrealizedPnl": 654.61, "usedMargin": 8264.04,
+    "direct": {"VWCE.DE": {"invested": 3030.0, "value": 3033.85, "units": 16.557121, "openedAt": "2026-12-04T09:35Z"}, "SAGE CVR": {"value": 0}},
+    "cash_eur_account_outside_trading": "1360 EUR (compte Cash EUR séparé, non inclus dans totalValue)"},
+  "copiedTraders": [
+    {"mirrorId": 8866909, "username": "leandrool", "invested": 1555.0, "value": 1772.33, "openPnl": 202.6, "closedPnl": 293.8, "availableCash": 1.24, "valuePercentOfAccount": 17.72, "copyStopLossPercentage": 5.0, "openPositions": 540},
+    {"mirrorId": 8878024, "username": "FundManagerZech", "invested": 1500.0, "value": 1695.72, "openPnl": 103.86, "closedPnl": 294.82, "availableCash": 76.26, "valuePercentOfAccount": 16.95, "copyStopLossPercentage": 5.0, "openPositions": 200},
+    {"mirrorId": 9495062, "username": "robchamow", "invested": 1000.0, "value": 1240.58, "openPnl": 230.2, "closedPnl": 388.7, "availableCash": 1.42, "valuePercentOfAccount": 12.4, "copyStopLossPercentage": 50.0, "openPositions": 205},
+    {"mirrorId": 10567953, "username": "petelu", "invested": 1043.33, "value": 1176.17, "openPnl": 114.1, "closedPnl": 137.14, "availableCash": 17.86, "valuePercentOfAccount": 11.76, "copyStopLossPercentage": 10.0, "openPositions": 73}
+  ],
+  "_note_pnl": "ATTENTION : la somme des champs 'pnl' par position dans mirror_positions_2026-12-04.json donne ≈ −477 $ et la somme des 'invested' ≈ 6 252 $, ce qui CONTREDIT openPnl (+651 $) et invested (5 098 $) du résumé ci-dessus. À élucider (champ pnl par position en devise de l'instrument ? frais ? réinvestissement des gains clos ?) avant toute conclusion.",
+  "trader_profiles": {
+    "leandrool": {"subType": "pi-elite", "aum": 313868, "tags": ["Investment Trusts Or Mutual Funds", "Technology Services"],
+      "fiveYearGain": 1.0905, "tenYearGain": 4.6742, "annualizedReturn": 0.2892,
+      "LastTwoYears": {"gain": 0.1337, "winRatio": 69.04, "profWeeksPct": 54.25, "profMonthsPct": 55.56, "dailyDD": -4.57, "weeklyDD": -8.98, "peakToValley": -21.18, "riskScore": 4, "maxDailyRisk": 6, "maxMonthlyRisk": 5, "copiers": 141, "copiersGain": 0.0, "trades": 688, "instruments": 46, "topInstrumentId": 1442, "topInstrumentPct": 18.95, "leverage": "100% low", "long": 100.0},
+      "LastYear": {"gain": 0.1621, "profMonthsPct": 54.17, "peakToValley": -21.18},
+      "CurrYear": {"gain": -0.0392, "profMonthsPct": 33.33, "peakToValley": -21.0, "trades": 590}},
+    "FundManagerZech": {"subType": "pi-certified", "aum": 26585639, "tags": ["Finance", "Marine Shipping"],
+      "fiveYearGain": 0.7325, "tenYearGain": 4.2694, "annualizedReturn": 0.1844,
+      "LastTwoYears": {"gain": 0.2792, "winRatio": 55.27, "profWeeksPct": 62.09, "profMonthsPct": 47.22, "dailyDD": -4.64, "weeklyDD": -7.61, "peakToValley": -14.58, "riskScore": 4, "maxDailyRisk": 5, "maxMonthlyRisk": 5, "copiers": 10884, "copiersGain": -0.0044, "trades": 673, "instruments": 99, "topInstrumentId": 9007, "topInstrumentPct": 3.57, "leverage": "99.85% low", "long": 98.85},
+      "LastYear": {"gain": 0.3011, "profMonthsPct": 45.83, "peakToValley": -14.52},
+      "CurrYear": {"gain": 0.0737, "profMonthsPct": 41.67, "peakToValley": -11.42, "trades": 495}},
+    "robchamow": {"subType": "pi-elite-pro", "aum": 4270187, "tags": ["Internet Software Or Services", "Technology Services"],
+      "fiveYearGain": 1.3874, "tenYearGain": 2.5224, "annualizedReturn": 0.2108,
+      "LastTwoYears": {"gain": 0.2145, "winRatio": 48.4, "profWeeksPct": 50.33, "profMonthsPct": 61.11, "dailyDD": -5.92, "weeklyDD": -10.86, "peakToValley": -21.45, "riskScore": 4, "maxDailyRisk": 6, "maxMonthlyRisk": 6, "copiers": 1739, "copiersGain": 0.0006, "trades": 1097, "instruments": 33, "topInstrumentId": 1003, "topInstrumentPct": 9.2, "leverage": "100% low", "long": 100.0},
+      "LastYear": {"gain": 0.1786, "profMonthsPct": 54.17, "peakToValley": -21.45},
+      "CurrYear": {"gain": -0.0281, "profMonthsPct": 33.33, "peakToValley": -16.22, "trades": 620}},
+    "petelu": {"subType": "pi-elite", "aum": 1118281, "tags": ["Aerospace And Defense", "Airlines"],
+      "fiveYearGain": 3.7367, "tenYearGain": 4.176, "annualizedReturn": 0.2837,
+      "LastTwoYears": {"gain": 0.9834, "winRatio": 67.12, "profWeeksPct": 58.82, "profMonthsPct": 66.67, "dailyDD": -9.88, "weeklyDD": -12.6, "peakToValley": -21.42, "riskScore": 5, "maxDailyRisk": 6, "maxMonthlyRisk": 6, "copiers": 311, "copiersGain": -0.0032, "trades": 73, "instruments": 21, "topInstrumentId": 2587, "topInstrumentPct": 39.89, "leverage": "98.6% low", "long": 100.0},
+      "LastYear": {"gain": 0.9839, "profMonthsPct": 70.83, "peakToValley": -21.42},
+      "CurrYear": {"gain": 0.0025, "profMonthsPct": 58.33, "peakToValley": -21.42, "trades": 73}}
+  },
+  "_note_periods": "Les champs LastTwoYears/LastYear/CurrYear semblent incohérents entre eux (ex. leandrool : LastYear +16 %, CurrYear −4 %, LastTwoYears +13 % ; petelu LastTwoYears ≈ LastYear). Vérifier la définition des périodes (LastYear = 2025 ? fenêtre glissante ?) avant de comparer à un indice."
+}

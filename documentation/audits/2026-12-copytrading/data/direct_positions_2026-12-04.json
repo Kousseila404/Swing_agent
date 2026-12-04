@@ -1,0 +1,30 @@
+{
+ "positions": [
+  {
+   "positionId": 3654533782,
+   "market": {
+    "instrumentId": 15672,
+    "symbol": "VWCE.DE"
+   },
+   "direction": "long",
+   "units": 16.557121,
+   "invested": 3030.0,
+   "pnl": -2.22,
+   "pnlPercent": -0.07
+  },
+  {
+   "positionId": 3098056389,
+   "market": {
+    "instrumentId": 12219,
+    "symbol": "SAGE CVR"
+   },
+   "direction": "long",
+   "units": 0.422522,
+   "invested": 0.0,
+   "pnl": 0.0,
+   "pnlPercent": 100
+  }
+ ],
+ "positionCount": 2,
+ "orders": []
+}
