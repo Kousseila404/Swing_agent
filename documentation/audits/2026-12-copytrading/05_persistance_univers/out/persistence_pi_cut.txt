@@ -1,0 +1,371 @@
+Univers pi_cut2024-11 : 398 traders, mois 2009-02..2024-11 ; mois |r|>100 % : 61
+Traders avec donnée par année (déc.) : 2009:3, 2010:5, 2011:12, 2012:27, 2013:71, 2014:128, 2015:140, 2016:144, 2017:162, 2018:180, 2019:202, 2020:265, 2021:311, 2022:337, 2023:361
+
+=== tri=gain L=12 H=12 : 42 cohortes trimestrielles 2014-06..2024-09, éligibles médian 123
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.095     0.037  0.390  0.019    0.254  1.199  125
+Q2       0.133     0.049  0.799  0.055    0.895  0.928  125
+Q3       0.142     0.046  0.921  0.055    1.021  0.900  125
+Q4       0.164     0.065  1.538  0.069    1.559  0.957  125
+Q5       0.169     0.082  1.191  0.078    1.159  1.042  125
+ALL      0.148     0.056  1.033  0.055    1.092  1.006  125
+TOP10    0.253     0.166  1.800  0.157    1.802  1.101  125
+Q5-Q1 : +4.5 %/an, t_NW 0.57, IC95 bootstrap [-11.7 ; +19.8]
+TOP10-ALL : +11.0 %/an, t_NW 1.74, IC95 [-0.4 ; +23.7]
+
+=== tri=gain L=12 H=24 : 42 cohortes trimestrielles 2014-06..2024-09, éligibles médian 123
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.101     0.041  0.404  0.019    0.241  1.246  125
+Q2       0.127     0.044  0.862  0.046    0.934  0.979  125
+Q3       0.147     0.050  1.126  0.059    1.228  0.894  125
+Q4       0.162     0.061  1.555  0.069    1.611  0.912  125
+Q5       0.160     0.067  1.491  0.070    1.489  0.964  125
+ALL      0.145     0.053  1.152  0.053    1.249  0.999  125
+TOP10    0.199     0.107  1.852  0.110    1.873  0.964  125
+Q5-Q1 : +2.6 %/an, t_NW 0.27, IC95 bootstrap [-15.9 ; +18.6]
+TOP10-ALL : +5.4 %/an, t_NW 1.49, IC95 [-1.2 ; +13.6]
+
+=== tri=gain L=24 H=12 : 38 cohortes trimestrielles 2015-06..2024-09, éligibles médian 118
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.172     0.108  0.966  0.084    1.027  1.254  113
+Q2       0.219     0.110  1.581  0.116    1.795  0.940  113
+Q3       0.154     0.047  0.929  0.051    0.944  0.953  113
+Q4       0.164     0.056  1.072  0.061    1.049  0.945  113
+Q5       0.193     0.089  1.408  0.090    1.345  0.991  113
+ALL      0.188     0.082  1.418  0.080    1.486  1.016  113
+TOP10    0.218     0.114  1.738  0.115    1.648  0.995  113
+Q5-Q1 : -1.9 %/an, t_NW -0.18, IC95 bootstrap [-23.9 ; +16.1]
+TOP10-ALL : +3.3 %/an, t_NW 0.77, IC95 [-4.9 ; +11.7]
+
+=== tri=gain L=24 H=24 : 38 cohortes trimestrielles 2015-06..2024-09, éligibles médian 118
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.151     0.079  0.902  0.065    0.977  1.148  113
+Q2       0.185     0.080  1.616  0.090    1.817  0.902  113
+Q3       0.155     0.049  1.122  0.051    1.098  0.981  113
+Q4       0.162     0.053  1.495  0.058    1.451  0.946  113
+Q5       0.195     0.088  1.564  0.088    1.484  1.006  113
+ALL      0.176     0.070  1.618  0.070    1.684  0.996  113
+TOP10    0.195     0.090  1.592  0.090    1.478  1.003  113
+Q5-Q1 : +0.9 %/an, t_NW 0.09, IC95 bootstrap [-16.7 ; +15.4]
+TOP10-ALL : +2.1 %/an, t_NW 0.52, IC95 [-4.5 ; +9.0]
+
+=== tri=gain L=36 H=12 : 33 cohortes trimestrielles 2016-09..2024-09, éligibles médian 106
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta   n
+port                                                      
+Q1       0.205     0.100  1.083  0.081    1.031  1.176  98
+Q2       0.256     0.125  1.845  0.133    1.964  0.921  98
+Q3       0.153     0.033  0.785  0.037    0.818  0.961  98
+Q4       0.200     0.079  1.264  0.073    1.173  1.058  98
+Q5       0.177     0.063  0.902  0.053    0.784  1.093  98
+ALL      0.201     0.080  1.336  0.076    1.301  1.043  98
+TOP10    0.165     0.055  0.810  0.044    0.669  1.107  98
+Q5-Q1 : -3.7 %/an, t_NW -0.49, IC95 bootstrap [-18.4 ; +8.8]
+TOP10-ALL : -2.5 %/an, t_NW -1.12, IC95 [-7.0 ; +2.0]
+
+=== tri=gain L=36 H=24 : 33 cohortes trimestrielles 2016-09..2024-09, éligibles médian 106
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta   n
+port                                                      
+Q1       0.166     0.058  0.933  0.045    0.838  1.116  98
+Q2       0.214     0.089  1.439  0.099    1.578  0.911  98
+Q3       0.155     0.035  0.958  0.040    1.020  0.953  98
+Q4       0.201     0.079  1.653  0.073    1.536  1.049  98
+Q5       0.217     0.098  1.546  0.086    1.490  1.108  98
+ALL      0.193     0.072  1.473  0.069    1.449  1.028  98
+TOP10    0.216     0.103  1.396  0.089    1.388  1.132  98
+Q5-Q1 : +4.0 %/an, t_NW 0.78, IC95 bootstrap [-4.3 ; +12.8]
+TOP10-ALL : +3.2 %/an, t_NW 0.86, IC95 [-2.6 ; +11.4]
+
+=== tri=sharpe L=12 H=12 : 42 cohortes trimestrielles 2014-06..2024-09, éligibles médian 123
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.097     0.020  0.278  0.013    0.224  1.075  125
+Q2       0.210     0.126  1.756  0.121    1.801  1.060  125
+Q3       0.135     0.053  0.787  0.052    0.787  1.010  125
+Q4       0.093     0.006  0.092  0.005    0.078  1.009  125
+Q5       0.177     0.073  1.840  0.084    1.968  0.879  125
+ALL      0.148     0.056  1.033  0.055    1.092  1.006  125
+TOP10    0.155     0.053  1.346  0.072    1.689  0.785  125
+Q5-Q1 : +5.3 %/an, t_NW 0.84, IC95 bootstrap [-8.4 ; +16.7]
+TOP10-ALL : -0.3 %/an, t_NW -0.07, IC95 [-8.8 ; +7.5]
+
+=== tri=sharpe L=12 H=24 : 42 cohortes trimestrielles 2014-06..2024-09, éligibles médian 123
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.085     0.007  0.104  0.004    0.063  1.040  125
+Q2       0.193     0.110  1.973  0.105    2.015  1.057  125
+Q3       0.150     0.064  1.125  0.061    1.141  1.031  125
+Q4       0.110     0.020  0.333  0.020    0.326  1.001  125
+Q5       0.166     0.063  1.798  0.075    1.915  0.873  125
+ALL      0.145     0.053  1.152  0.053    1.249  0.999  125
+TOP10    0.147     0.047  1.208  0.065    1.512  0.798  125
+Q5-Q1 : +5.6 %/an, t_NW 0.79, IC95 bootstrap [-8.6 ; +18.0]
+TOP10-ALL : -0.6 %/an, t_NW -0.16, IC95 [-8.7 ; +6.5]
+
+=== tri=sharpe L=24 H=12 : 38 cohortes trimestrielles 2015-06..2024-09, éligibles médian 118
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.155     0.065  0.810  0.058    0.876  1.076  113
+Q2       0.138     0.055  0.528  0.045    0.501  1.106  113
+Q3       0.223     0.116  1.871  0.110    1.769  1.060  113
+Q4       0.177     0.071  1.474  0.078    1.466  0.924  113
+Q5       0.218     0.100  1.801  0.108    1.885  0.917  113
+ALL      0.188     0.082  1.418  0.080    1.486  1.016  113
+TOP10    0.214     0.096  1.720  0.113    1.864  0.829  113
+Q5-Q1 : +3.5 %/an, t_NW 0.41, IC95 bootstrap [-14.8 ; +17.8]
+TOP10-ALL : +1.5 %/an, t_NW 0.26, IC95 [-9.6 ; +11.6]
+
+=== tri=sharpe L=24 H=24 : 38 cohortes trimestrielles 2015-06..2024-09, éligibles médian 118
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.125     0.033  0.578  0.031    0.639  1.019  113
+Q2       0.125     0.040  0.454  0.036    0.460  1.039  113
+Q3       0.196     0.092  1.939  0.088    1.898  1.035  113
+Q4       0.199     0.089  2.097  0.095    2.033  0.945  113
+Q5       0.209     0.093  1.562  0.099    1.640  0.942  113
+ALL      0.176     0.070  1.618  0.070    1.684  0.996  113
+TOP10    0.215     0.098  1.602  0.112    1.722  0.854  113
+Q5-Q1 : +6.0 %/an, t_NW 0.79, IC95 bootstrap [-8.7 ; +17.6]
+TOP10-ALL : +2.8 %/an, t_NW 0.49, IC95 [-7.5 ; +12.3]
+
+=== tri=sharpe L=36 H=12 : 33 cohortes trimestrielles 2016-09..2024-09, éligibles médian 106
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta   n
+port                                                      
+Q1       0.156     0.045  0.647  0.038    0.587  1.071  98
+Q2       0.211     0.095  1.453  0.093    1.475  1.012  98
+Q3       0.246     0.124  1.523  0.111    1.464  1.122  98
+Q4       0.224     0.097  1.614  0.092    1.551  1.055  98
+Q5       0.167     0.045  0.807  0.050    0.879  0.954  98
+ALL      0.201     0.080  1.336  0.076    1.301  1.043  98
+TOP10    0.160     0.036  0.685  0.049    0.883  0.877  98
+Q5-Q1 : -0.0 %/an, t_NW -0.00, IC95 bootstrap [-14.1 ; +11.3]
+TOP10-ALL : -4.5 %/an, t_NW -1.15, IC95 [-12.4 ; +2.1]
+
+=== tri=sharpe L=36 H=24 : 33 cohortes trimestrielles 2016-09..2024-09, éligibles médian 106
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta   n
+port                                                      
+Q1       0.142     0.030  0.617  0.025    0.551  1.048  98
+Q2       0.180     0.066  1.302  0.066    1.330  0.998  98
+Q3       0.244     0.120  1.710  0.111    1.676  1.080  98
+Q4       0.214     0.088  1.765  0.083    1.731  1.046  98
+Q5       0.184     0.061  1.117  0.064    1.228  0.971  98
+ALL      0.193     0.072  1.473  0.069    1.449  1.028  98
+TOP10    0.168     0.043  0.862  0.053    1.067  0.901  98
+Q5-Q1 : +3.1 %/an, t_NW 0.57, IC95 bootstrap [-7.6 ; +12.6]
+TOP10-ALL : -2.9 %/an, t_NW -0.87, IC95 [-9.8 ; +2.9]
+
+=== tri=alpha L=12 H=12 : 42 cohortes trimestrielles 2014-06..2024-09, éligibles médian 123
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.114     0.045  0.561  0.028    0.430  1.198  125
+Q2       0.112     0.020  0.334  0.029    0.482  0.897  125
+Q3       0.157     0.059  1.470  0.074    1.582  0.828  125
+Q4       0.126     0.037  0.541  0.037    0.536  0.997  125
+Q5       0.200     0.115  1.536  0.106    1.534  1.104  125
+ALL      0.148     0.056  1.033  0.055    1.092  1.006  125
+TOP10    0.256     0.183  1.798  0.163    1.767  1.220  125
+Q5-Q1 : +7.0 %/an, t_NW 1.36, IC95 bootstrap [-3.7 ; +17.3]
+TOP10-ALL : +12.7 %/an, t_NW 1.96, IC95 [+1.5 ; +23.7]
+
+=== tri=alpha L=12 H=24 : 42 cohortes trimestrielles 2014-06..2024-09, éligibles médian 123
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.106     0.037  0.467  0.016    0.272  1.231  125
+Q2       0.104     0.014  0.240  0.019    0.310  0.952  125
+Q3       0.182     0.081  2.189  0.099    2.208  0.801  125
+Q4       0.115     0.026  0.426  0.026    0.425  0.998  125
+Q5       0.196     0.103  2.105  0.102    2.163  1.011  125
+ALL      0.145     0.053  1.152  0.053    1.249  0.999  125
+TOP10    0.208     0.130  1.690  0.122    1.702  1.084  125
+Q5-Q1 : +6.7 %/an, t_NW 1.15, IC95 bootstrap [-4.4 ; +16.7]
+TOP10-ALL : +7.7 %/an, t_NW 1.75, IC95 [+1.4 ; +15.7]
+
+=== tri=alpha L=24 H=12 : 38 cohortes trimestrielles 2015-06..2024-09, éligibles médian 118
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.138     0.066  0.566  0.044    0.496  1.229  113
+Q2       0.169     0.065  1.148  0.066    1.297  0.986  113
+Q3       0.180     0.069  1.393  0.072    1.371  0.966  113
+Q4       0.204     0.090  1.593  0.098    1.604  0.925  113
+Q5       0.226     0.123  1.833  0.125    1.796  0.978  113
+ALL      0.188     0.082  1.418  0.080    1.486  1.016  113
+TOP10    0.268     0.175  2.087  0.173    2.065  1.023  113
+Q5-Q1 : +5.7 %/an, t_NW 0.53, IC95 bootstrap [-14.8 ; +26.1]
+TOP10-ALL : +9.3 %/an, t_NW 1.58, IC95 [-2.1 ; +21.7]
+
+=== tri=alpha L=24 H=24 : 38 cohortes trimestrielles 2015-06..2024-09, éligibles médian 118
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+Q1       0.115     0.035  0.400  0.023    0.331  1.130  113
+Q2       0.133     0.034  0.740  0.039    0.886  0.948  113
+Q3       0.166     0.057  1.712  0.061    1.682  0.950  113
+Q4       0.217     0.101  1.796  0.107    1.825  0.932  113
+Q5       0.234     0.127  2.033  0.125    1.967  1.025  113
+ALL      0.176     0.070  1.618  0.070    1.684  0.996  113
+TOP10    0.294     0.192  2.258  0.179    2.265  1.134  113
+Q5-Q1 : +9.2 %/an, t_NW 0.96, IC95 bootstrap [-5.4 ; +25.8]
+TOP10-ALL : +12.3 %/an, t_NW 2.05, IC95 [+1.1 ; +26.0]
+
+=== tri=alpha L=36 H=12 : 33 cohortes trimestrielles 2016-09..2024-09, éligibles médian 106
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta   n
+port                                                      
+Q1       0.174     0.067  0.843  0.048    0.702  1.176  98
+Q2       0.194     0.073  1.268  0.082    1.374  0.918  98
+Q3       0.193     0.067  1.333  0.072    1.311  0.955  98
+Q4       0.199     0.077  1.182  0.077    1.144  0.999  98
+Q5       0.232     0.120  1.443  0.103    1.444  1.162  98
+ALL      0.201     0.080  1.336  0.076    1.301  1.043  98
+TOP10    0.293     0.195  1.689  0.155    1.702  1.367  98
+Q5-Q1 : +5.4 %/an, t_NW 1.46, IC95 bootstrap [-1.2 ; +12.5]
+TOP10-ALL : +11.5 %/an, t_NW 1.57, IC95 [-0.8 ; +26.5]
+
+=== tri=alpha L=36 H=24 : 33 cohortes trimestrielles 2016-09..2024-09, éligibles médian 106
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta   n
+port                                                      
+Q1       0.154     0.044  0.778  0.031    0.632  1.119  98
+Q2       0.162     0.046  0.964  0.056    1.141  0.909  98
+Q3       0.184     0.058  1.219  0.064    1.271  0.938  98
+Q4       0.195     0.072  1.377  0.073    1.346  0.999  98
+Q5       0.257     0.140  1.878  0.121    1.971  1.173  98
+ALL      0.193     0.072  1.473  0.069    1.449  1.028  98
+TOP10    0.318     0.216  1.875  0.181    2.020  1.323  98
+Q5-Q1 : +9.6 %/an, t_NW 2.95, IC95 bootstrap [+3.5 ; +16.4]
+TOP10-ALL : +14.4 %/an, t_NW 1.70, IC95 [+0.9 ; +32.9]
+
+
+##### Cohortes annuelles (formation fin décembre)
+IC de Spearman (critère passé -> gain futur / alpha futur), moyenne des cohortes annuelles :
+  gain|L12|H12           IC_gain +0.002 (t +0.02)  IC_alpha -0.090 (t -0.92)  n=9  [0.524, 0.071, -0.019, -0.409, 0.233, 0.114, 0.171, -0.036, -0.626]
+  sharpe|L12|H12         IC_gain +0.055 (t +0.76)  IC_alpha +0.009 (t +0.12)  n=9  [0.451, 0.058, -0.053, 0.252, 0.051, -0.008, -0.049, 0.179, -0.383]
+  alpha|L12|H12          IC_gain +0.029 (t +0.28)  IC_alpha -0.034 (t -0.32)  n=9  [0.453, 0.073, -0.0, -0.499, 0.267, 0.192, 0.21, 0.072, -0.503]
+  gain|L12|H24           IC_gain +0.062 (t +0.68)  IC_alpha +0.026 (t +0.29)  n=8  [0.506, 0.23, 0.216, -0.261, -0.068, -0.019, -0.144, 0.039]
+  sharpe|L12|H24         IC_gain +0.118 (t +1.35)  IC_alpha +0.086 (t +0.98)  n=8  [0.41, 0.244, 0.183, 0.35, -0.119, -0.158, -0.143, 0.179]
+  alpha|L12|H24          IC_gain +0.098 (t +1.24)  IC_alpha +0.095 (t +1.12)  n=8  [0.406, 0.201, 0.211, -0.362, -0.025, 0.317, -0.072, 0.11]
+  gain|L24|H12           IC_gain -0.060 (t -0.63)  IC_alpha -0.130 (t -1.85)  n=8  [0.128, 0.301, -0.284, 0.255, -0.219, 0.104, -0.341, -0.425]
+  sharpe|L24|H12         IC_gain +0.006 (t +0.08)  IC_alpha -0.058 (t -1.07)  n=8  [0.115, 0.261, 0.164, 0.22, -0.191, -0.166, -0.044, -0.312]
+  alpha|L24|H12          IC_gain -0.050 (t -0.57)  IC_alpha -0.093 (t -1.27)  n=8  [0.248, 0.243, -0.265, 0.223, -0.203, 0.038, -0.297, -0.387]
+  gain|L24|H24           IC_gain +0.011 (t +0.11)  IC_alpha -0.015 (t -0.18)  n=7  [0.221, 0.419, -0.168, 0.259, -0.398, -0.127, -0.131]
+  sharpe|L24|H24         IC_gain +0.099 (t +0.94)  IC_alpha +0.043 (t +0.45)  n=7  [0.157, 0.458, 0.244, 0.17, -0.299, -0.169, 0.133]
+  alpha|L24|H24          IC_gain +0.020 (t +0.23)  IC_alpha +0.010 (t +0.14)  n=7  [0.232, 0.353, -0.188, 0.321, -0.379, -0.083, -0.116]
+  gain|L36|H12           IC_gain -0.053 (t -0.64)  IC_alpha -0.087 (t -1.58)  n=7  [0.146, -0.211, 0.159, 0.273, -0.308, -0.266, -0.167]
+  sharpe|L36|H12         IC_gain +0.002 (t +0.03)  IC_alpha -0.027 (t -0.85)  n=7  [0.174, -0.013, 0.152, 0.067, -0.277, 0.054, -0.145]
+  alpha|L36|H12          IC_gain -0.032 (t -0.40)  IC_alpha -0.039 (t -0.53)  n=7  [0.097, -0.261, 0.116, 0.357, -0.265, -0.195, -0.075]
+  gain|L36|H24           IC_gain +0.036 (t +0.64)  IC_alpha -0.007 (t -0.15)  n=6  [0.299, -0.112, 0.055, 0.19, -0.163, -0.056]
+  sharpe|L36|H24         IC_gain +0.078 (t +1.18)  IC_alpha +0.020 (t +0.34)  n=6  [0.32, 0.125, -0.047, -0.011, -0.141, 0.223]
+  alpha|L36|H24          IC_gain +0.058 (t +1.04)  IC_alpha +0.047 (t +0.93)  n=6  [0.225, -0.128, 0.117, 0.3, -0.164, -0.004]
+
+Transitions quintile passé -> quintile futur (ligne = Q passé 1..5 ; col = Q futur 1..5) :
+  gain|L24|H24: rester dans Q5 = 16.3%, Q5->Q1 = 22.0%
+     27.7%  18.4%  14.9%  12.8%  26.2%
+     14.4%  21.6%  20.1%  19.4%  24.5%
+     13.8%  18.1%  20.3%  27.5%  20.3%
+     23.0%  17.3%  25.9%  20.1%  13.7%
+     22.0%  24.1%  17.7%  19.9%  16.3%
+  gain|L12|H12: rester dans Q5 = 18.4%, Q5->Q1 = 28.0%
+     28.4%  14.0%  10.4%  15.2%  32.0%
+     13.9%  18.0%  22.4%  24.5%  21.2%
+     13.5%  20.5%  25.8%  21.7%  18.4%
+     17.1%  21.6%  24.1%  26.1%  11.0%
+     28.0%  25.2%  16.4%  12.0%  18.4%
+  alpha|L36|H24: rester dans Q5 = 22.4%, Q5->Q1 = 15.0%
+     25.0%  17.6%  18.5%  14.8%  24.1%
+     22.9%  21.9%  21.0%  14.3%  20.0%
+     19.0%  18.1%  19.0%  24.8%  19.0%
+     20.0%  20.0%  19.0%  25.7%  15.2%
+     15.0%  21.5%  21.5%  19.6%  22.4%
+  sharpe|L24|H24: rester dans Q5 = 14.9%, Q5->Q1 = 18.4%
+     27.7%  21.3%  17.7%  12.8%  20.6%
+     21.6%  20.1%  13.7%  17.3%  27.3%
+     19.6%  13.8%  23.2%  24.6%  18.8%
+     13.7%  21.6%  24.5%  20.9%  19.4%
+     18.4%  22.7%  19.9%  24.1%  14.9%
+
+Top quintile (gain 24 mois) vs univers et MSCI World, cohortes annuelles :
+      T  H   n  n_top  world  top_mean  all_mean  top_med  all_med  top_beat_world  all_beat_world  top10_mean
+2015-12 12  49     10  0.073     0.211     0.143    0.088    0.076           0.600           0.510       0.211
+2016-12 12  70     14  0.229     1.093     0.996    1.040    0.466           0.786           0.643       0.986
+2017-12 12  74     15 -0.086    -0.390    -0.265   -0.434   -0.197           0.067           0.297      -0.496
+2018-12 12  90     18  0.281     0.237     0.176    0.232    0.197           0.444           0.311       0.176
+2019-12 12 115     23  0.158     0.373     0.538    0.300    0.369           0.696           0.713       0.305
+2020-12 12 128     26  0.223     0.511     0.427    0.322    0.190           0.615           0.445       0.484
+2021-12 12 172     35 -0.180    -0.418    -0.313   -0.388   -0.314           0.086           0.250      -0.441
+2022-12 12 241     48  0.239     0.284     0.428    0.219    0.400           0.500           0.668       0.392
+2015-12 24  49     10  0.319     1.583     1.143    1.396    0.865           0.800           0.714       1.583
+2016-12 24  70     14  0.124     0.552     0.352    0.640    0.213           0.714           0.529       0.465
+2017-12 24  74     15  0.172    -0.278    -0.123   -0.358   -0.012           0.133           0.230      -0.409
+2018-12 24  90     18  0.484     1.051     0.836    0.819    0.682           0.833           0.600       1.045
+2019-12 24 115     23  0.416     0.559     1.301    0.459    0.631           0.565           0.635       0.459
+2020-12 24 128     26  0.003    -0.146    -0.074   -0.237   -0.142           0.192           0.273      -0.182
+2021-12 24 172     35  0.017    -0.155    -0.078   -0.173   -0.089           0.143           0.279      -0.224
+
+
+##### Règle « comme l'utilisateur »
+Proxy risk score <= 5 : vol annualisée 24 mois <= 28.0% (exactitude équilibrée 68.3%) ; médiane vol par RiskScore : 3:15%, 4:19%, 5:27%, 6:34%, 7:33%
+
+-- gain24_vol<=v5, H=12 (38 cohortes)
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+TOP4     0.191     0.082  1.130  0.090    1.171  0.911  113
+TOP10    0.203     0.087  1.462  0.096    1.505  0.908  113
+ALL      0.188     0.082  1.418  0.080    1.486  1.016  113
+   TOP10 cohortes de décembre : écart cumulé vs World sur 12 mois, médiane -4.2%, battu dans 38% des 8 cohortes : +13%, +89%, -8%, -6%, +32%, -2%, -17%, -8%
+
+-- gain24_vol<=v5, H=24 (38 cohortes)
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+TOP4     0.189     0.079  1.100  0.085    1.108  0.938  113
+TOP10    0.199     0.085  1.307  0.092    1.358  0.921  113
+ALL      0.176     0.070  1.618  0.070    1.684  0.996  113
+   TOP10 cohortes de décembre : écart cumulé vs World sur 24 mois, médiane +9.2%, battu dans 57% des 7 cohortes : +143%, +56%, -11%, +9%, +26%, -25%, -2%
+
+-- gain24_vol<=v5_levfaible(actuel), H=12 (37 cohortes)
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+TOP4     0.227     0.102  1.502  0.103    1.422  0.997  110
+TOP10    0.212     0.083  1.426  0.088    1.434  0.958  110
+ALL      0.188     0.082  1.418  0.080    1.486  1.016  113
+   TOP10 cohortes de décembre : écart cumulé vs World sur 12 mois, médiane -1.5%, battu dans 38% des 8 cohortes : +14%, +101%, -0%, -3%, +32%, -6%, -15%, -8%
+
+-- gain24_vol<=v5_levfaible(actuel), H=24 (37 cohortes)
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+TOP4     0.216     0.092  1.292  0.091    1.228  1.005  110
+TOP10    0.212     0.084  1.286  0.088    1.325  0.960  110
+ALL      0.176     0.070  1.618  0.070    1.684  0.996  113
+   TOP10 cohortes de décembre : écart cumulé vs World sur 24 mois, médiane +13.9%, battu dans 57% des 7 cohortes : +137%, +68%, -3%, +14%, +26%, -24%, -3%
+
+-- gain24_sans_filtre, H=12 (38 cohortes)
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+TOP4     0.219     0.123  1.631  0.125    1.589  0.977  113
+TOP10    0.218     0.114  1.738  0.115    1.648  0.995  113
+ALL      0.188     0.082  1.418  0.080    1.486  1.016  113
+   TOP10 cohortes de décembre : écart cumulé vs World sur 12 mois, médiane +14.3%, battu dans 62% des 8 cohortes : +14%, +62%, -44%, -8%, +15%, +24%, -26%, +17%
+
+-- gain24_sans_filtre, H=24 (38 cohortes)
+       ann_ret  ex_world   t_ex  alpha  t_alpha   beta    n
+port                                                       
+TOP4     0.179     0.079  1.359  0.078    1.302  1.010  113
+TOP10    0.195     0.090  1.592  0.090    1.478  1.003  113
+ALL      0.176     0.070  1.618  0.070    1.684  0.996  113
+   TOP10 cohortes de décembre : écart cumulé vs World sur 24 mois, médiane +3.7%, battu dans 57% des 7 cohortes : +119%, +35%, -60%, +59%, +4%, -24%, -22%
+
+
+##### Borne du biais du survivant (morts simulées)
+  hazard 0%/an, perte à la mort +0%, hazard uniforme : Q5 +8.9 pts/an vs World, ALL +8.2 pts/an vs World, TOP10 +11.4 pts/an vs World, RULE10 +8.7 pts/an vs World
+  hazard 5%/an, perte à la mort -50%, hazard uniforme : Q5 +5.9 pts/an vs World, ALL +5.4 pts/an vs World, TOP10 +8.7 pts/an vs World, RULE10 +5.6 pts/an vs World
+  hazard 10%/an, perte à la mort -50%, hazard uniforme : Q5 +3.3 pts/an vs World, ALL +2.8 pts/an vs World, TOP10 +6.2 pts/an vs World, RULE10 +3.1 pts/an vs World
+  hazard 10%/an, perte à la mort -100%, hazard uniforme : Q5 -2.1 pts/an vs World, ALL -2.4 pts/an vs World, TOP10 +1.0 pts/an vs World, RULE10 -2.3 pts/an vs World
+  hazard 10%/an, perte à la mort -50%, hazard ∝ volatilité : Q5 +2.2 pts/an vs World, ALL +2.5 pts/an vs World, TOP10 +3.4 pts/an vs World, RULE10 +5.1 pts/an vs World
+  hazard 20%/an, perte à la mort -50%, hazard ∝ volatilité : Q5 -5.1 pts/an vs World, ALL -3.3 pts/an vs World, TOP10 -6.6 pts/an vs World, RULE10 +1.6 pts/an vs World
+  hazard 20%/an, perte à la mort -100%, hazard ∝ volatilité : Q5 -18.8 pts/an vs World, ALL -14.2 pts/an vs World, TOP10 -23.6 pts/an vs World, RULE10 -5.2 pts/an vs World
+  hazard 30%/an, perte à la mort -100%, hazard ∝ volatilité : Q5 -35.7 pts/an vs World, ALL -27.8 pts/an vs World, TOP10 -45.0 pts/an vs World, RULE10 -11.8 pts/an vs World
+
+Rang des 4 traders copiés au 2023-12 (L=24, gain) :
+  leandrool: non éligible au 2023-12 (cid None)
+  FundManagerZech: non éligible au 2023-12 (cid None)
+  robchamow: non éligible au 2023-12 (cid None)
+  petelu: gain24 +64%, percentile 98%, vol 25%, percentile alpha 97% (parmi 299)
