@@ -93,6 +93,8 @@ def gains(rank_file="rankings_pi_LastTwoYears.json", sub="gain", keep=lambda it:
     items = [it for it in json.load(open(os.path.join(RAW, rank_file)))["items"] if keep(it)]
     # les historiques longs d'abord (ce sont eux qui servent au walk-forward)
     items.sort(key=lambda it: -(it.get("WeeksSinceRegistration") or 0))
+    if os.environ.get("REVERSE"):  # second processus : parcourt la liste dans l'autre sens
+        items = items[::-1]
     n = 0
     for i, it in enumerate(items):
         cid = it["CustomerId"]
