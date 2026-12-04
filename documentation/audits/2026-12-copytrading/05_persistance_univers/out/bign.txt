@@ -1,0 +1,88 @@
+
+########## Univers pi : 5774 comptes (hors fonds/Smart Portfolios)
+
+=== pi (b) classement déc.2021-déc.2024 (37 m) -> 2025-01..2026-12-04 (23 m) : n = 3243 ; MSCI World sur la période de résultat = +30.8%
+IC Spearman (critère -> résultat) = +0.099  [IC95 bootstrap traders +0.064 ; +0.133] (une seule cohorte : l'erreur-type ignore le choc commun)
+IC par risk score actuel : {3: (0.155, 324), 4: (0.028, 1264), 5: (0.087, 1080), 6: (0.057, 426), 7: (0.179, 80)}
+      n  form_med  out_mean  out_med  beat_world
+P2                                              
+1   649    -0.349     0.122    0.135       0.248
+2   648    -0.068     0.149    0.171       0.256
+3   649     0.082     0.166    0.198       0.250
+4   648     0.243     0.208    0.226       0.327
+5   649     0.552     0.189    0.194       0.319
+Tous : moyenne +16.7%, médiane +18.8%, battent World 28.0%
+Top-10 par critère : moyenne +3.9%, médiane +14.1%, battent World 10%
+Règle utilisateur (risk<=5 actuel, levier faible actuel, top-10 par critère ; pool 2057) : moyenne +24.7%, médiane +20.9%, battent World 20% ; top quintile de la règle : médiane +20.6%, battent World 31%
+Transitions (ligne = quintile passé, col = quintile futur) : rester Q5 24.3%, Q5->Q1 19.9%
+   30.4%  19.3%  15.9%  15.6%  19.0%
+   21.8%  20.8%  19.6%  19.1%  18.7%
+   16.5%  17.9%  27.7%  20.3%  17.6%
+   11.6%  22.8%  18.5%  26.5%  20.5%
+   19.9%  19.1%  18.3%  18.3%  24.3%
+
+=== pi (c) classement 2025 (12 m) -> 2026 (11 m) : n = 4779 ; MSCI World sur la période de résultat = +7.8%
+IC Spearman (critère -> résultat) = +0.262  [IC95 bootstrap traders +0.233 ; +0.290] (une seule cohorte : l'erreur-type ignore le choc commun)
+IC par risk score actuel : {3: (0.164, 455), 4: (0.165, 1848), 5: (0.337, 1587), 6: (0.501, 645), 7: (0.255, 131)}
+      n  form_med  out_mean  out_med  beat_world
+P3                                              
+1   956    -0.046    -0.143   -0.137       0.117
+2   956     0.128    -0.003    0.011       0.242
+3   955     0.197     0.015    0.027       0.260
+4   956     0.266     0.012    0.016       0.263
+5   956     0.409     0.018    0.015       0.321
+Tous : moyenne -2.0%, médiane +0.1%, battent World 24.0%
+Top-10 par critère : moyenne -4.0%, médiane -2.2%, battent World 30%
+Règle utilisateur (risk<=5 actuel, levier faible actuel, top-10 par critère ; pool 3015) : moyenne +8.3%, médiane -3.0%, battent World 40% ; top quintile de la règle : médiane +2.7%, battent World 33%
+Transitions (ligne = quintile passé, col = quintile futur) : rester Q5 28.7%, Q5->Q1 15.9%
+   50.4%  18.8%  12.4%   8.2%  10.1%
+   13.5%  23.4%  20.5%  23.4%  19.1%
+    9.0%  19.0%  23.0%  28.4%  20.6%
+   11.2%  19.5%  24.1%  23.8%  21.4%
+   15.9%  19.4%  19.9%  16.2%  28.7%
+  leandrool: P2 +80% (percentile 95%), P34 +16% ; P3 +21% (percentile 54%), P4 -4%
+  FundManagerZech: P2 +33% (percentile 79%), P34 +28% ; P3 +21% (percentile 55%), P4 +6%
+  robchamow: P2 +103% (percentile 97%), P34 +16% ; P3 +21% (percentile 55%), P4 -4%
+  petelu: P2 +139% (percentile 98%), P34 +101% ; P3 +98% (percentile 99%), P4 +2%
+
+########## Univers nonpi_copied : 5552 comptes (hors fonds/Smart Portfolios)
+
+=== nonpi_copied (b) classement déc.2021-déc.2024 (37 m) -> 2025-01..2026-12-04 (23 m) : n = 2039 ; MSCI World sur la période de résultat = +30.8%
+IC Spearman (critère -> résultat) = +0.187  [IC95 bootstrap traders +0.138 ; +0.231] (une seule cohorte : l'erreur-type ignore le choc commun)
+IC par risk score actuel : {0: (0.109, 52), 3: (0.187, 169), 4: (0.196, 546), 5: (0.131, 655), 6: (0.117, 435), 7: (0.094, 117)}
+      n  form_med  out_mean  out_med  beat_world
+P2                                              
+1   408    -0.509    -0.146   -0.152       0.115
+2   408    -0.141     0.006    0.019       0.147
+3   407     0.030     0.027    0.081       0.140
+4   408     0.216     0.087    0.121       0.203
+5   408     0.670     0.053    0.057       0.250
+Tous : moyenne +0.5%, médiane +3.1%, battent World 17.1%
+Top-10 par critère : moyenne -36.3%, médiane -51.4%, battent World 0%
+Règle utilisateur (risk<=5 actuel, levier faible actuel, top-10 par critère ; pool 1015) : moyenne +49.9%, médiane +82.2%, battent World 60% ; top quintile de la règle : médiane +15.4%, battent World 28%
+Transitions (ligne = quintile passé, col = quintile futur) : rester Q5 28.2%, Q5->Q1 23.0%
+   33.1%  26.7%  18.9%   9.1%  12.3%
+   17.9%  22.8%  23.5%  18.9%  16.9%
+   13.8%  17.0%  22.6%  29.0%  17.7%
+   12.3%  14.0%  21.8%  27.0%  25.0%
+   23.0%  19.6%  13.0%  16.2%  28.2%
+
+=== nonpi_copied (c) classement 2025 (12 m) -> 2026 (11 m) : n = 2353 ; MSCI World sur la période de résultat = +7.8%
+IC Spearman (critère -> résultat) = +0.451  [IC95 bootstrap traders +0.412 ; +0.490] (une seule cohorte : l'erreur-type ignore le choc commun)
+IC par risk score actuel : {0: (0.181, 63), 3: (0.24, 190), 4: (0.282, 677), 5: (0.444, 730), 6: (0.521, 476), 7: (0.44, 138)}
+      n  form_med  out_mean  out_med  beat_world
+P3                                              
+1   471    -0.318    -0.305   -0.362       0.087
+2   470    -0.011    -0.159   -0.142       0.087
+3   471     0.121    -0.038   -0.029       0.155
+4   470     0.212     0.004    0.014       0.243
+5   471     0.400    -0.013   -0.010       0.295
+Tous : moyenne -10.2%, médiane -6.1%, battent World 17.3%
+Top-10 par critère : moyenne -28.0%, médiane -32.5%, battent World 20%
+Règle utilisateur (risk<=5 actuel, levier faible actuel, top-10 par critère ; pool 1172) : moyenne -4.1%, médiane -7.0%, battent World 30% ; top quintile de la règle : médiane +2.2%, battent World 34%
+Transitions (ligne = quintile passé, col = quintile futur) : rester Q5 32.7%, Q5->Q1 10.6%
+   58.6%  22.5%   5.5%   4.0%   9.3%
+   24.0%  28.1%  23.8%  14.3%   9.8%
+    4.5%  16.6%  31.6%  28.2%  19.1%
+    2.3%  13.6%  21.3%  33.6%  29.1%
+   10.6%  19.1%  17.8%  19.7%  32.7%
