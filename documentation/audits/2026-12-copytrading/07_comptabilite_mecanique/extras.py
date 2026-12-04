@@ -38,3 +38,19 @@ out["TWR"] = twr
 json.dump(out, open(F.HERE / "results_flows_xirr.json", "w"), indent=1, default=str)
 print(json.dumps(plaus))
 print(json.dumps(twr, indent=0))
+
+# Suivi copie / trader EXACT depuis le dernier mouvement de fonds :
+# la spec registerCopyTrading dit que chaque mouvement de fonds recalcule stopLossAmount
+# = pourcentage x valeur de la copie (mouvement inclus) -> valeur exacte à cette date.
+res = {}
+for u, k, d in [("leandrool", "2025-09-08", "2025-09-08"), ("FundManagerZech", "2025-08-20", "2025-08-20"),
+                ("petelu", "2025-09-06", "2025-09-08"), ("robchamow", "2024-07-05", "2024-07-04")]:
+    base = F.RAW[u]["stopLossAmount"] / (F.RAW[u]["stopLossPercentage"] / 100)
+    c = F.V_END[u] / base
+    t = F.growth(u, k)
+    y = (F.END - F.D(d)).days / 365.25
+    res[u] = {"since": d, "years": round(y, 2), "value_after_last_funds_change": round(base, 2), "copy_growth": round(c, 4),
+              "trader_growth": round(t, 4), "tracking_total": round(c / t - 1, 4), "tracking_per_year": round((c / t) ** (1 / y) - 1, 4)}
+out["tracking_since_last_funds_change_exact"] = res
+json.dump(out, open(F.HERE / "results_flows_xirr.json", "w"), indent=1, default=str)
+print(json.dumps(res))
