@@ -1,0 +1,175 @@
+
+######## leandrool
+  CAPM_DEV                                 n=79 2020-04..2026-10 a=+9.5% t=+1.77 (ols +1.77, nw6 +1.68) R2=0.63 adj=0.62 | Mkt-RF_DEV:+1.12(+13.0)
+  FF6_DEV                                  n=79 2020-04..2026-10 a=+12.1% t=+2.28 (ols +2.18, nw6 +2.26) R2=0.67 adj=0.65 | Mkt-RF_DEV:+1.01(+10.4) SMB_DEV:-0.31(-1.0) HML_DEV:+0.16(+0.5) RMW_DEV:+0.13(+0.4) CMA_DEV:-0.61(-1.9) WML_DEV:-0.23(-1.5)
+  FF6_US                                   n=78 2020-04..2026-09 a=+10.1% t=+1.98 (ols +1.88, nw6 +1.93) R2=0.68 adj=0.66 | Mkt-RF_US:+1.00(+10.9) SMB_US:+0.06(+0.3) HML_US:-0.13(-1.0) RMW_US:+0.15(+0.9) CMA_US:-0.05(-0.2) WML_US:-0.18(-1.8)
+  FF6_EXUS                                 n=79 2020-04..2026-10 a=+25.9% t=+4.28 (ols +3.60, nw6 +4.59) R2=0.54 adj=0.50 | Mkt-RF_EXUS:+0.62(+4.1) SMB_EXUS:-0.01(-0.0) HML_EXUS:-0.13(-0.3) RMW_EXUS:-0.82(-1.9) CMA_EXUS:-1.38(-2.0) WML_EXUS:-0.40(-1.8)
+  PRE                                      n=79 2020-04..2026-10 a=+5.4% t=+1.59 (ols +1.31, nw6 +1.70) R2=0.78 adj=0.78 | Mkt-RF_DEV:+0.79(+11.6) TECH:+0.06(+0.4) BTC:+0.16(+6.0)
+  PRE+FF6_DEV                              n=79 2020-04..2026-10 a=+5.4% t=+1.57 (ols +1.11, nw6 +1.74) R2=0.80 adj=0.78 | Mkt-RF_DEV:+0.78(+11.6) SMB_DEV:-0.15(-0.6) HML_DEV:+0.08(+0.3) RMW_DEV:+0.27(+1.0) CMA_DEV:-0.12(-0.5) WML_DEV:-0.12(-0.9) TECH:+0.08(+0.4) BTC:+0.15(+5.7)
+  TOUT_DIAG                                n=79 2020-04..2026-10 a=+4.5% t=+1.09 (ols +0.86, nw6 +1.21) R2=0.82 adj=0.78 | Mkt-RF_DEV:+0.85(+12.1) SMB_DEV:+0.05(+0.2) HML_DEV:+0.33(+1.3) RMW_DEV:+0.44(+1.6) CMA_DEV:-0.08(-0.3) WML_DEV:-0.09(-0.8) TECH:+0.17(+0.8) DEF_EU:+0.02(+0.3) AIR:-0.04(-0.6) SHIP:-0.01(-0.4) ENERGY:-0.08(-1.3) ISV:-0.19(-0.7) CHINA:+0.12(+3.4) GOLD:-0.06(-1.9) BTC:+0.16(+7.1) DEF_US:+0.03(+0.2)
+  RBSA                                     n=79 sel=+4.4% t=+1.29 R2=0.80 QQQ:0.33 BTC-USD:0.16 XLF:0.14 EFA:0.11 MCHI:0.10 IWD:0.08 ITA:0.03 DEF_EU_RAW:0.03 BIL:0.03
+  VAR_+WML+HML                             n=79 2020-04..2026-10 a=+7.2% t=+2.19 (ols +1.58, nw6 +2.45) R2=0.79 adj=0.78 | Mkt-RF_DEV:+0.76(+10.6) TECH:+0.05(+0.3) BTC:+0.15(+5.3) WML_DEV:-0.15(-1.1) HML_DEV:-0.10(-0.6)
+    [avant_2022] CAPM_DEV     n=21 a=+18.2% t=+1.80 R2=0.65 Mkt-RF_DEV:+1.15
+    [avant_2022] FF6_DEV      n=21 a=+33.0% t=+3.88 R2=0.76 Mkt-RF_DEV:+0.90 SMB_DEV:-0.06 HML_DEV:-1.01 RMW_DEV:-0.82 CMA_DEV:+0.55 WML_DEV:-0.75
+    [avant_2022] PRE          n=21 a=+9.9% t=+1.69 R2=0.78 Mkt-RF_DEV:+0.86 TECH:+0.29 BTC:+0.11
+    [depuis_2022] CAPM_DEV     n=58 a=+6.2% t=+0.98 R2=0.59 Mkt-RF_DEV:+1.07
+    [depuis_2022] FF6_DEV      n=58 a=+5.9% t=+1.28 R2=0.68 Mkt-RF_DEV:+1.01 SMB_DEV:-0.63 HML_DEV:+0.49 RMW_DEV:+0.47 CMA_DEV:-0.87 WML_DEV:-0.14
+    [depuis_2022] PRE          n=58 a=+4.5% t=+1.12 R2=0.79 Mkt-RF_DEV:+0.75 TECH:-0.03 BTC:+0.20
+    [depuis_2022] RBSA n=58 sel=+3.6% t=+0.91 R2=0.82
+    [depuis_copie] CAPM_DEV     n=35 a=+1.7% t=+0.23 R2=0.45 Mkt-RF_DEV:+1.24
+    [depuis_copie] FF6_DEV      n=35 a=-1.3% t=-0.15 R2=0.63 Mkt-RF_DEV:+1.45 SMB_DEV:-0.70 HML_DEV:+0.87 RMW_DEV:+0.68 CMA_DEV:-1.25 WML_DEV:-0.23
+    [depuis_copie] PRE          n=35 a=+0.1% t=+0.01 R2=0.82 Mkt-RF_DEV:+0.82 TECH:-0.32 BTC:+0.27
+    [depuis_copie] RBSA n=35 sel=-2.7% t=-0.71 R2=0.85
+    oos_clone_PRE: {"n": 35, "start": "2023-12", "end": "2026-10", "resid_ann": 0.03016751710017587, "t_nw": 0.41185566904678556, "trader_cum": 0.8372865527935287, "clone_cum": 0.734953823456991, "alpha_pre_split": 0.0929859909271481, "t_pre_split": 2.4898388962708524}
+    oos_clone_FF6_DEV: {"n": 35, "start": "2023-12", "end": "2026-10", "resid_ann": 0.09960072659401328, "t_nw": 1.0395911178431056, "trader_cum": 0.8372865527935287, "clone_cum": 0.4268551634038993, "alpha_pre_split": 0.23163428156750393, "t_pre_split": 2.916350269629099}
+    oos_clone_RBSA: {"n": 35, "resid_ann": 0.008314894080537913, "t_nw": 0.09680407299978536, "trader_cum": 0.8372865527935287, "clone_cum": 0.8399615941100564, "weights_pre": {"BIL": 0.021, "QQQ": 0.442, "EFA": 0.064, "EEM": 0.2, "MCHI": 0.003, "BTC-USD": 0.105, "ITA": 0.158, "SHIP_RAW": 0.006}}
+
+######## FundManagerZech
+  CAPM_DEV                                 n=126 2016-05..2026-10 a=+12.6% t=+2.18 (ols +2.29, nw6 +2.26) R2=0.11 adj=0.10 | Mkt-RF_DEV:+0.42(+3.4)
+  FF6_DEV                                  n=126 2016-05..2026-10 a=+14.1% t=+2.26 (ols +2.47, nw6 +2.52) R2=0.16 adj=0.11 | Mkt-RF_DEV:+0.32(+2.3) SMB_DEV:+0.58(+2.1) HML_DEV:+0.32(+0.9) RMW_DEV:+0.50(+1.4) CMA_DEV:-0.59(-1.8) WML_DEV:+0.05(+0.3)
+  FF6_US                                   n=125 2016-05..2026-09 a=+13.1% t=+2.29 (ols +2.32, nw6 +2.49) R2=0.15 adj=0.11 | Mkt-RF_US:+0.32(+2.7) SMB_US:+0.27(+1.6) HML_US:-0.24(-1.3) RMW_US:+0.37(+2.3) CMA_US:+0.17(+0.8) WML_US:-0.10(-0.7)
+  FF6_EXUS                                 n=126 2016-05..2026-10 a=+16.6% t=+2.64 (ols +2.76, nw6 +2.79) R2=0.18 adj=0.14 | Mkt-RF_EXUS:+0.33(+2.4) SMB_EXUS:+0.74(+2.5) HML_EXUS:+0.09(+0.3) RMW_EXUS:-0.67(-1.4) CMA_EXUS:-0.71(-1.4) WML_EXUS:+0.00(+0.0)
+  PRE                                      n=126 2016-05..2026-10 a=+13.6% t=+2.49 (ols +2.44, nw6 +2.73) R2=0.17 adj=0.14 | Mkt-RF_DEV:+0.39(+2.6) SMB_DEV:+0.26(+1.1) HML_DEV:-0.14(-0.9) SHIP:+0.06(+1.8) CHINA:+0.12(+1.7)
+  PRE+FF6_DEV                              n=126 2016-05..2026-10 a=+12.7% t=+2.22 (ols +2.23, nw6 +2.53) R2=0.19 adj=0.14 | Mkt-RF_DEV:+0.36(+2.4) SMB_DEV:+0.34(+1.3) HML_DEV:+0.27(+0.8) RMW_DEV:+0.51(+1.5) CMA_DEV:-0.54(-1.8) WML_DEV:+0.11(+0.6) SHIP:+0.06(+1.7) CHINA:+0.12(+1.8)
+  TOUT_DIAG                                n=126 2016-05..2026-10 a=+6.4% t=+1.39 (ols +1.08, nw6 +1.70) R2=0.38 adj=0.29 | Mkt-RF_DEV:+0.31(+2.4) SMB_DEV:+0.65(+1.9) HML_DEV:+0.28(+0.7) RMW_DEV:+0.29(+0.9) CMA_DEV:-0.24(-0.8) WML_DEV:+0.04(+0.2) TECH:-0.15(-0.7) DEF_EU:-0.07(-1.1) AIR:-0.15(-2.1) SHIP:+0.08(+2.4) ENERGY:+0.02(+0.2) ISV:-0.38(-1.1) CHINA:+0.17(+2.6) GOLD:+0.01(+0.4) BTC:+0.10(+3.4) DEF_US:-0.09(-0.8)
+  RBSA                                     n=126 sel=+6.0% t=+1.23 R2=0.32 BIL:0.60 MCHI:0.16 BTC-USD:0.10 SHIP_RAW:0.08 GDX:0.04 XLE:0.02
+  VAR_Mkt-RF_DEV+SMB_DEV+HML_DEV+SHIP+CHINA+ISV n=126 2016-05..2026-10 a=+13.2% t=+2.52 (ols +2.37, nw6 +2.78) R2=0.18 adj=0.13 | Mkt-RF_DEV:+0.38(+2.5) SMB_DEV:+0.48(+1.4) HML_DEV:-0.09(-0.6) SHIP:+0.06(+1.7) CHINA:+0.14(+1.6) ISV:-0.25(-0.8)
+  VAR_Mkt-RF_DEV+SMB_DEV+HML_DEV+SHIP+DRYBULK+CHINA n=103 2018-04..2026-10 a=+14.1% t=+2.42 (ols +2.18, nw6 +2.79) R2=0.21 adj=0.16 | Mkt-RF_DEV:+0.42(+2.6) SMB_DEV:+0.20(+0.8) HML_DEV:-0.16(-0.9) SHIP:+0.07(+1.8) DRYBULK:+0.02(+0.5) CHINA:+0.13(+1.8)
+  VAR_Mkt-RF_EXUS+SMB_EXUS+HML_EXUS+WML_EXUS+SHIP+CHINA n=126 2016-05..2026-10 a=+14.5% t=+2.46 (ols +2.51, nw6 +2.63) R2=0.18 adj=0.14 | Mkt-RF_EXUS:+0.39(+3.3) SMB_EXUS:+0.61(+1.9) HML_EXUS:-0.07(-0.4) WML_EXUS:+0.10(+0.5) SHIP:+0.05(+1.5) CHINA:+0.08(+1.3)
+  VAR_Mkt-RF_DEV+SMB_DEV+HML_DEV+CHINA     n=126 2016-05..2026-10 a=+14.6% t=+2.50 (ols +2.63, nw6 +2.68) R2=0.15 adj=0.12 | Mkt-RF_DEV:+0.42(+2.8) SMB_DEV:+0.41(+1.6) HML_DEV:-0.09(-0.5) CHINA:+0.11(+1.5)
+  VAR_2020-21_PRE                          n=24 2020-01..2021-12 a=+44.3% t=+2.49 (ols +2.19, nw6 +2.78) R2=0.20 adj=-0.02 | Mkt-RF_DEV:+0.66(+5.2) SMB_DEV:-0.89(-2.0) HML_DEV:+0.02(+0.0) SHIP:+0.04(+0.9) CHINA:+0.37(+2.3)
+  VAR_2020-21_CAPM                         n=24 2020-01..2021-12 a=+49.2% t=+3.12 (ols +3.26, nw6 +3.35) R2=0.11 adj=0.07 | Mkt-RF_DEV:+0.36(+2.5)
+    [avant_2022] CAPM_DEV     n=68 a=+20.7% t=+2.25 R2=0.02 Mkt-RF_DEV:+0.20
+    [avant_2022] FF6_DEV      n=68 a=+19.8% t=+2.04 R2=0.08 Mkt-RF_DEV:+0.30 SMB_DEV:+0.31 HML_DEV:+0.38 RMW_DEV:-0.17 CMA_DEV:-0.18 WML_DEV:+0.62
+    [avant_2022] PRE          n=68 a=+20.1% t=+2.19 R2=0.06 Mkt-RF_DEV:+0.11 SMB_DEV:+0.19 HML_DEV:-0.14 SHIP:+0.05 CHINA:-0.10
+    [avant_2022] RBSA n=68 sel=+10.6% t=+1.34 R2=0.21
+    [depuis_2022] CAPM_DEV     n=58 a=+5.0% t=+1.01 R2=0.34 Mkt-RF_DEV:+0.65
+    [depuis_2022] FF6_DEV      n=58 a=+7.2% t=+1.46 R2=0.55 Mkt-RF_DEV:+0.60 SMB_DEV:+0.46 HML_DEV:+0.71 RMW_DEV:+0.72 CMA_DEV:-0.90 WML_DEV:-0.23
+    [depuis_2022] PRE          n=58 a=+6.6% t=+1.61 R2=0.57 Mkt-RF_DEV:+0.72 SMB_DEV:+0.38 HML_DEV:-0.04 SHIP:+0.10 CHINA:+0.21
+    [depuis_2022] RBSA n=58 sel=+2.3% t=+0.57 R2=0.73
+    [depuis_copie] CAPM_DEV     n=34 a=+6.8% t=+1.06 R2=0.16 Mkt-RF_DEV:+0.58
+    [depuis_copie] FF6_DEV      n=34 a=+9.4% t=+1.32 R2=0.51 Mkt-RF_DEV:+0.66 SMB_DEV:+0.76 HML_DEV:+0.75 RMW_DEV:+0.95 CMA_DEV:-1.10 WML_DEV:-0.09
+    [depuis_copie] PRE          n=34 a=+4.0% t=+0.66 R2=0.62 Mkt-RF_DEV:+0.86 SMB_DEV:+0.45 HML_DEV:+0.11 SHIP:+0.06 CHINA:+0.40
+    [depuis_copie] RBSA n=34 sel=-3.6% t=-1.04 R2=0.84
+    oos_clone_PRE: {"n": 34, "start": "2024-01", "end": "2026-10", "resid_ann": 0.09334459102684564, "t_nw": 1.410927915793581, "trader_cum": 0.6145275361703768, "clone_cum": 0.2789151192002448, "alpha_pre_split": 0.13974606828491112, "t_pre_split": 2.048300250598206}
+    oos_clone_FF6_DEV: {"n": 34, "start": "2024-01", "end": "2026-10", "resid_ann": 0.0934915137487824, "t_nw": 1.3355562004440584, "trader_cum": 0.6145275361703768, "clone_cum": 0.2752116436151266, "alpha_pre_split": 0.15248507679427128, "t_pre_split": 1.964822867239025}
+    oos_clone_RBSA: {"n": 34, "resid_ann": 0.05215189727511391, "t_nw": 0.9316337920299652, "trader_cum": 0.6145275361703768, "clone_cum": 0.432542529954433, "weights_pre": {"BIL": 0.666, "QQQ": 0.047, "MCHI": 0.084, "GDX": 0.036, "BTC-USD": 0.092, "SHIP_RAW": 0.076}}
+
+######## robchamow
+  CAPM_DEV                                 n=76 2020-07..2026-10 a=+8.6% t=+1.56 (ols +1.46, nw6 +1.61) R2=0.49 adj=0.48 | Mkt-RF_DEV:+0.95(+6.6)
+  FF6_DEV                                  n=76 2020-07..2026-10 a=+17.1% t=+3.36 (ols +3.04, nw6 +3.19) R2=0.63 adj=0.60 | Mkt-RF_DEV:+0.76(+5.4) SMB_DEV:-0.31(-1.0) HML_DEV:-0.66(-1.7) RMW_DEV:-0.31(-0.6) CMA_DEV:-0.06(-0.1) WML_DEV:-0.44(-2.3)
+  FF6_US                                   n=75 2020-07..2026-09 a=+14.8% t=+3.43 (ols +2.80, nw6 +3.38) R2=0.65 adj=0.62 | Mkt-RF_US:+0.79(+6.2) SMB_US:-0.03(-0.2) HML_US:-0.60(-2.6) RMW_US:+0.01(+0.1) CMA_US:+0.29(+1.1) WML_US:-0.34(-2.5)
+  FF6_EXUS                                 n=76 2020-07..2026-10 a=+29.4% t=+4.87 (ols +4.30, nw6 +4.95) R2=0.54 adj=0.50 | Mkt-RF_EXUS:+0.45(+3.0) SMB_EXUS:-0.26(-0.6) HML_EXUS:-0.57(-1.6) RMW_EXUS:-1.52(-4.0) CMA_EXUS:-1.31(-1.9) WML_EXUS:-0.53(-3.2)
+  PRE                                      n=76 2020-07..2026-10 a=+6.8% t=+1.27 (ols +1.24, nw6 +1.22) R2=0.58 adj=0.56 | Mkt-RF_DEV:+0.77(+5.7) TECH:+0.54(+2.2) BTC:+0.04(+1.2)
+  PRE+FF6_DEV                              n=76 2020-07..2026-10 a=+12.8% t=+2.35 (ols +2.08, nw6 +2.44) R2=0.65 adj=0.60 | Mkt-RF_DEV:+0.71(+5.7) SMB_DEV:-0.12(-0.4) HML_DEV:-0.45(-1.1) RMW_DEV:-0.09(-0.2) CMA_DEV:+0.09(+0.2) WML_DEV:-0.43(-2.5) TECH:+0.40(+1.6) BTC:+0.02(+0.9)
+  TOUT_DIAG                                n=76 2020-07..2026-10 a=+12.5% t=+1.96 (ols +1.93, nw6 +2.05) R2=0.72 adj=0.64 | Mkt-RF_DEV:+0.78(+6.6) SMB_DEV:-0.12(-0.3) HML_DEV:-0.64(-2.2) RMW_DEV:+0.03(+0.1) CMA_DEV:+0.17(+0.4) WML_DEV:-0.32(-2.2) TECH:+0.50(+2.4) DEF_EU:+0.18(+2.1) AIR:+0.12(+1.6) SHIP:-0.03(-0.8) ENERGY:+0.07(+0.9) ISV:+0.04(+0.1) CHINA:+0.15(+3.3) GOLD:-0.03(-0.8) BTC:+0.02(+0.7) DEF_US:-0.16(-1.6)
+  RBSA                                     n=76 sel=+5.5% t=+1.21 R2=0.64 QQQ:0.59 MCHI:0.16 DEF_EU_RAW:0.08 BIL:0.08 JETS:0.04 BTC-USD:0.03
+  VAR_+WML+HML                             n=76 2020-07..2026-10 a=+12.9% t=+2.18 (ols +2.27, nw6 +2.34) R2=0.65 adj=0.62 | Mkt-RF_DEV:+0.70(+5.7) TECH:+0.43(+1.5) BTC:+0.02(+0.9) WML_DEV:-0.41(-2.5) HML_DEV:-0.38(-1.3)
+    [avant_2022] CAPM_DEV     n=18 a=-4.9% t=-0.49 R2=0.56 Mkt-RF_DEV:+1.23
+    [avant_2022] FF6_DEV      n=18 a=+11.1% t=+0.74 R2=0.80 Mkt-RF_DEV:+1.10 SMB_DEV:+0.29 HML_DEV:-1.84 RMW_DEV:-1.07 CMA_DEV:+1.42 WML_DEV:-0.56
+    [avant_2022] PRE          n=18 a=-8.9% t=-0.81 R2=0.68 Mkt-RF_DEV:+1.23 TECH:+0.89 BTC:-0.01
+    [depuis_2022] CAPM_DEV     n=58 a=+10.8% t=+1.74 R2=0.47 Mkt-RF_DEV:+0.88
+    [depuis_2022] FF6_DEV      n=58 a=+16.8% t=+3.17 R2=0.67 Mkt-RF_DEV:+0.69 SMB_DEV:-0.55 HML_DEV:-0.20 RMW_DEV:+0.14 CMA_DEV:-0.56 WML_DEV:-0.37
+    [depuis_2022] PRE          n=58 a=+9.4% t=+1.64 R2=0.58 Mkt-RF_DEV:+0.65 TECH:+0.48 BTC:+0.07
+    [depuis_2022] RBSA n=58 sel=+10.1% t=+1.98 R2=0.65
+    [depuis_copie] CAPM_DEV     n=27 a=-0.5% t=-0.06 R2=0.50 Mkt-RF_DEV:+1.14
+    [depuis_copie] FF6_DEV      n=27 a=+9.3% t=+1.16 R2=0.78 Mkt-RF_DEV:+1.21 SMB_DEV:-0.47 HML_DEV:-0.02 RMW_DEV:+1.03 CMA_DEV:-0.90 WML_DEV:-0.13
+    [depuis_copie] PRE          n=27 a=-0.3% t=-0.05 R2=0.59 Mkt-RF_DEV:+0.96 TECH:+0.08 BTC:+0.12
+    [depuis_copie] RBSA n=27 sel=-1.1% t=-0.31 R2=0.67
+    oos_clone_PRE: {"n": 27, "start": "2024-08", "end": "2026-10", "resid_ann": 0.00953626056177082, "t_nw": 0.13765712338086894, "trader_cum": 0.3985987699424727, "clone_cum": 0.3860375140661372, "alpha_pre_split": 0.10627928304997486, "t_pre_split": 1.4930436294851224}
+    oos_clone_FF6_DEV: {"n": 27, "start": "2024-08", "end": "2026-10", "resid_ann": 0.08349652850487545, "t_nw": 1.1351695532715067, "trader_cum": 0.3985987699424727, "clone_cum": 0.169954702462771, "alpha_pre_split": 0.2657346142448858, "t_pre_split": 4.075346090323739}
+    oos_clone_RBSA: {"n": 27, "resid_ann": -0.022178688377446496, "t_nw": -0.39435099798259776, "trader_cum": 0.3985987699424727, "clone_cum": 0.4928676382256496, "weights_pre": {"BIL": 0.076, "QQQ": 0.63, "MCHI": 0.138, "BTC-USD": 0.005, "DEF_EU_RAW": 0.087, "JETS": 0.064}}
+
+######## petelu
+  CAPM_DEV                                 n=76 2020-07..2026-10 a=+17.9% t=+2.01 (ols +2.04, nw6 +2.02) R2=0.35 adj=0.34 | Mkt-RF_DEV:+1.05(+6.6)
+  FF6_DEV                                  n=76 2020-07..2026-10 a=+11.4% t=+1.35 (ols +1.23, nw6 +1.34) R2=0.42 adj=0.37 | Mkt-RF_DEV:+1.13(+6.8) SMB_DEV:-0.12(-0.3) HML_DEV:+0.89(+2.7) RMW_DEV:-0.07(-0.2) CMA_DEV:-0.54(-1.2) WML_DEV:+0.13(+0.6)
+  FF6_US                                   n=75 2020-07..2026-09 a=+15.2% t=+1.79 (ols +1.59, nw6 +1.85) R2=0.36 adj=0.30 | Mkt-RF_US:+0.98(+5.7) SMB_US:-0.48(-1.8) HML_US:+0.38(+1.7) RMW_US:-0.49(-2.1) CMA_US:+0.34(+1.2) WML_US:-0.23(-1.2)
+  FF6_EXUS                                 n=76 2020-07..2026-10 a=+12.0% t=+1.57 (ols +1.32, nw6 +1.76) R2=0.52 adj=0.48 | Mkt-RF_EXUS:+0.84(+6.1) SMB_EXUS:-0.64(-1.5) HML_EXUS:+1.37(+3.2) RMW_EXUS:-0.82(-1.5) CMA_EXUS:-2.60(-3.0) WML_EXUS:+0.20(+0.9)
+  PRE                                      n=76 2020-07..2026-10 a=+9.5% t=+1.42 (ols +1.20, nw6 +1.52) R2=0.52 adj=0.50 | Mkt-RF_DEV:+1.01(+6.3) DEF_EU:+0.38(+4.1) AIR:+0.18(+2.6)
+  PRE+FF6_DEV                              n=76 2020-07..2026-10 a=+7.0% t=+0.99 (ols +0.81, nw6 +1.09) R2=0.54 adj=0.49 | Mkt-RF_DEV:+1.03(+6.7) SMB_DEV:-0.22(-0.7) HML_DEV:+0.40(+1.3) RMW_DEV:-0.03(-0.1) CMA_DEV:-0.43(-1.0) WML_DEV:+0.23(+1.0) DEF_EU:+0.38(+3.5) AIR:+0.17(+1.7)
+  TOUT_DIAG                                n=76 2020-07..2026-10 a=+14.1% t=+1.52 (ols +1.40, nw6 +1.63) R2=0.60 adj=0.49 | Mkt-RF_DEV:+1.22(+6.3) SMB_DEV:-1.10(-2.0) HML_DEV:-0.00(-0.0) RMW_DEV:-0.41(-1.2) CMA_DEV:-0.56(-1.2) WML_DEV:+0.30(+1.2) TECH:-0.24(-0.7) DEF_EU:+0.40(+3.4) AIR:+0.22(+2.0) SHIP:-0.03(-0.7) ENERGY:+0.10(+0.9) ISV:+1.10(+2.1) CHINA:+0.03(+0.3) GOLD:-0.14(-1.6) BTC:-0.03(-0.9) DEF_US:-0.12(-0.7)
+  RBSA                                     n=76 sel=+10.3% t=+1.36 R2=0.54 DEF_EU_RAW:0.38 JETS:0.20 DLS:0.15 EEM:0.15 QQQ:0.06 XLF:0.04 MCHI:0.01
+  VAR_Mkt-RF_DEV+DEF_US+AIR                n=76 2020-07..2026-10 a=+18.0% t=+2.06 (ols +2.12, nw6 +2.12) R2=0.41 adj=0.39 | Mkt-RF_DEV:+1.01(+6.6) DEF_US:+0.30(+2.2) AIR:+0.13(+1.3)
+  VAR_Mkt-RF_DEV+DEF_EU                    n=76 2020-07..2026-10 a=+7.9% t=+1.20 (ols +0.98, nw6 +1.33) R2=0.49 adj=0.48 | Mkt-RF_DEV:+1.09(+6.8) DEF_EU:+0.39(+4.8)
+  VAR_Mkt-RF_DEV+DEF_EU+DEF_US+AIR         n=76 2020-07..2026-10 a=+8.9% t=+1.31 (ols +1.12, nw6 +1.41) R2=0.53 adj=0.50 | Mkt-RF_DEV:+1.00(+6.2) DEF_EU:+0.43(+3.4) DEF_US:-0.15(-0.8) AIR:+0.21(+2.5)
+  VAR_DFNS_depuis_2023-04                  n=43 2023-04..2026-10 a=+13.1% t=+1.21 (ols +1.05, nw6 +1.25) R2=0.50 adj=0.46 | Mkt-RF_DEV:+1.63(+7.3) DEF_DFNS:+0.47(+2.6) AIR:+0.12(+0.7)
+  VAR_DEF_EU_depuis_2023-04                n=43 2023-04..2026-10 a=+7.2% t=+0.91 (ols +0.65, nw6 +0.94) R2=0.61 adj=0.58 | Mkt-RF_DEV:+1.65(+8.8) DEF_EU:+0.54(+5.4) AIR:+0.16(+1.5)
+    [avant_2022] CAPM_DEV     n=18 a=-0.3% t=-0.02 R2=0.28 Mkt-RF_DEV:+0.83
+    [avant_2022] FF6_DEV      n=18 a=+22.0% t=+0.98 R2=0.72 Mkt-RF_DEV:+0.51 SMB_DEV:-1.01 HML_DEV:+0.06 RMW_DEV:-2.09 CMA_DEV:+0.23 WML_DEV:-0.52
+    [avant_2022] PRE          n=18 a=+17.5% t=+0.90 R2=0.71 Mkt-RF_DEV:+0.25 DEF_EU:+0.39 AIR:+0.29
+    [depuis_2022] CAPM_DEV     n=58 a=+24.6% t=+2.39 R2=0.40 Mkt-RF_DEV:+1.17
+    [depuis_2022] FF6_DEV      n=58 a=+15.8% t=+1.67 R2=0.47 Mkt-RF_DEV:+1.35 SMB_DEV:-0.17 HML_DEV:+1.03 RMW_DEV:+0.82 CMA_DEV:-0.52 WML_DEV:+0.36
+    [depuis_2022] PRE          n=58 a=+10.6% t=+1.39 R2=0.55 Mkt-RF_DEV:+1.27 DEF_EU:+0.43 AIR:+0.13
+    [depuis_2022] RBSA n=58 sel=+12.3% t=+1.45 R2=0.54
+    [depuis_copie] CAPM_DEV     n=15 a=-11.0% t=-1.29 R2=0.57 Mkt-RF_DEV:+1.72
+    [depuis_copie] FF6_DEV      n=15 a=-55.1% t=-5.63 R2=0.80 Mkt-RF_DEV:+3.32 SMB_DEV:-2.17 HML_DEV:+1.67 RMW_DEV:-0.80 CMA_DEV:+0.48 WML_DEV:-0.82
+    [depuis_copie] PRE          n=15 a=-8.6% t=-1.71 R2=0.84 Mkt-RF_DEV:+1.83 DEF_EU:+0.51 AIR:+0.28
+    oos_clone_PRE: {"n": 15, "start": "2025-08", "end": "2026-10", "resid_ann": 0.010794688219623712, "t_nw": 0.14780948357865684, "trader_cum": 0.12764947097586954, "clone_cum": 0.14872009863956803, "alpha_pre_split": 0.1417332237788705, "t_pre_split": 1.6764555316270957}
+    oos_clone_FF6_DEV: {"n": 15, "start": "2025-08", "end": "2026-10", "resid_ann": -0.11205123051803115, "t_nw": -0.835445790344215, "trader_cum": 0.12764947097586954, "clone_cum": 0.3251287601634485, "alpha_pre_split": 0.17363377852199469, "t_pre_split": 1.8293240395430166}
+    oos_clone_RBSA: {"n": 15, "resid_ann": 0.02091759452626563, "t_nw": 0.26861091721684877, "trader_cum": 0.12764947097586954, "clone_cum": 0.1351416144927733, "weights_pre": {"BIL": 0.031, "QQQ": 0.107, "DLS": 0.068, "MCHI": 0.101, "XLE": 0.042, "XLF": 0.132, "DEF_EU_RAW": 0.348, "JETS": 0.17}}
+
+######## MIX_01
+  CAPM_DEV                                 n=76 2020-07..2026-10 a=+11.7% t=+3.13 (ols +3.10, nw6 +3.31) R2=0.70 adj=0.70 | Mkt-RF_DEV:+0.95(+18.5)
+  FF6_DEV                                  n=76 2020-07..2026-10 a=+13.1% t=+3.57 (ols +3.34, nw6 +4.08) R2=0.75 adj=0.72 | Mkt-RF_DEV:+0.87(+14.1) SMB_DEV:-0.01(-0.0) HML_DEV:+0.31(+1.5) RMW_DEV:+0.20(+0.7) CMA_DEV:-0.61(-2.5) WML_DEV:-0.14(-1.3)
+  PRE                                      n=76 2020-07..2026-10 a=+8.5% t=+2.98 (ols +2.81, nw6 +3.09) R2=0.84 adj=0.83 | Mkt-RF_DEV:+0.85(+18.7) TECH:+0.10(+1.0) BTC:+0.09(+4.8) DEF_EU:+0.08(+2.4) CHINA:+0.14(+4.7)
+  PRE+FF6_DEV                              n=76 2020-07..2026-10 a=+7.0% t=+2.45 (ols +2.05, nw6 +2.78) R2=0.86 adj=0.83 | Mkt-RF_DEV:+0.84(+14.1) SMB_DEV:-0.01(-0.1) HML_DEV:+0.29(+2.6) RMW_DEV:+0.33(+1.9) CMA_DEV:-0.22(-1.5) WML_DEV:-0.05(-0.5) TECH:+0.23(+1.9) BTC:+0.08(+4.6) DEF_EU:+0.07(+2.2) CHINA:+0.14(+4.2)
+  TOUT_DIAG                                n=76 2020-07..2026-10 a=+7.8% t=+2.43 (ols +2.13, nw6 +2.79) R2=0.87 adj=0.84 | Mkt-RF_DEV:+0.83(+13.1) SMB_DEV:+0.02(+0.1) HML_DEV:+0.23(+1.8) RMW_DEV:+0.38(+2.3) CMA_DEV:-0.26(-1.7) WML_DEV:+0.01(+0.1) TECH:+0.17(+1.5) DEF_EU:+0.10(+2.7) AIR:+0.05(+1.1) SHIP:+0.00(+0.0) ENERGY:+0.02(+0.5) ISV:+0.05(+0.2) CHINA:+0.15(+4.5) GOLD:-0.05(-2.0) BTC:+0.08(+5.0) DEF_US:-0.07(-1.1)
+  RBSA                                     n=76 sel=+6.8% t=+2.81 R2=0.85 QQQ:0.29 MCHI:0.15 DLS:0.14 DEF_EU_RAW:0.09 BIL:0.09 BTC-USD:0.08 XLF:0.08 JETS:0.04 XLE:0.03 SHIP_RAW:0.01
+    [avant_2022] CAPM_DEV     n=18 a=+15.3% t=+1.62 R2=0.69 Mkt-RF_DEV:+0.98
+    [avant_2022] FF6_DEV      n=18 a=+22.7% t=+2.99 R2=0.79 Mkt-RF_DEV:+0.93 SMB_DEV:+0.00 HML_DEV:-0.13 RMW_DEV:-0.77 CMA_DEV:-0.15 WML_DEV:-0.07
+    [avant_2022] PRE          n=18 a=+16.8% t=+1.98 R2=0.82 Mkt-RF_DEV:+0.77 TECH:+0.26 BTC:+0.05 DEF_EU:+0.17 CHINA:+0.17
+    [depuis_2022] CAPM_DEV     n=58 a=+10.5% t=+2.45 R2=0.69 Mkt-RF_DEV:+0.93
+    [depuis_2022] FF6_DEV      n=58 a=+10.5% t=+3.05 R2=0.78 Mkt-RF_DEV:+0.89 SMB_DEV:-0.21 HML_DEV:+0.52 RMW_DEV:+0.54 CMA_DEV:-0.74 WML_DEV:-0.11
+    [depuis_2022] PRE          n=58 a=+8.0% t=+2.27 R2=0.85 Mkt-RF_DEV:+0.83 TECH:+0.05 BTC:+0.11 DEF_EU:+0.07 CHINA:+0.15
+    [depuis_2022] RBSA n=58 sel=+6.2% t=+2.08 R2=0.87
+    [depuis_copie] CAPM_DEV     n=35 a=+6.2% t=+1.09 R2=0.54 Mkt-RF_DEV:+1.07
+    [depuis_copie] FF6_DEV      n=35 a=+5.4% t=+0.98 R2=0.74 Mkt-RF_DEV:+1.24 SMB_DEV:-0.26 HML_DEV:+0.64 RMW_DEV:+0.96 CMA_DEV:-0.89 WML_DEV:-0.08
+    [depuis_copie] PRE          n=35 a=+3.4% t=+1.03 R2=0.88 Mkt-RF_DEV:+1.01 TECH:-0.10 BTC:+0.14 DEF_EU:+0.07 CHINA:+0.24
+    [depuis_copie] RBSA n=35 sel=+1.5% t=+0.55 R2=0.90
+
+######## POCHE_REELLE
+  CAPM_DEV                                 n=35 2023-12..2026-10 a=+2.4% t=+0.47 (ols +0.36, nw6 +0.63) R2=0.57 adj=0.55 | Mkt-RF_DEV:+1.11(+7.5)
+  FF6_DEV                                  n=35 2023-12..2026-10 a=+1.4% t=+0.25 (ols +0.21, nw6 +0.32) R2=0.73 adj=0.67 | Mkt-RF_DEV:+1.24(+9.2) SMB_DEV:-0.10(-0.4) HML_DEV:+0.66(+2.1) RMW_DEV:+0.73(+3.2) CMA_DEV:-0.91(-4.0) WML_DEV:-0.13(-1.2)
+  PRE                                      n=35 2023-12..2026-10 a=+1.2% t=+0.37 (ols +0.30, nw6 +0.50) R2=0.88 adj=0.86 | Mkt-RF_DEV:+1.03(+11.4) TECH:-0.24(-2.0) BTC:+0.15(+8.6) DEF_EU:+0.01(+0.2) CHINA:+0.22(+8.1)
+  PRE+FF6_DEV                              n=35 2023-12..2026-10 a=-4.1% t=-1.41 (ols -1.05, nw6 -1.82) R2=0.93 adj=0.91 | Mkt-RF_DEV:+1.14(+15.9) SMB_DEV:-0.04(-0.3) HML_DEV:+0.51(+4.5) RMW_DEV:+0.65(+3.5) CMA_DEV:+0.13(+0.7) WML_DEV:-0.13(-1.5) TECH:+0.32(+3.0) BTC:+0.18(+9.9) DEF_EU:-0.01(-0.2) CHINA:+0.20(+6.8)
+  TOUT_DIAG                                n=35 2023-12..2026-10 a=-5.2% t=-1.82 (ols -1.26, nw6 -1.97) R2=0.96 adj=0.92 | Mkt-RF_DEV:+0.97(+15.3) SMB_DEV:+0.08(+0.6) HML_DEV:+0.76(+6.2) RMW_DEV:+0.97(+3.8) CMA_DEV:+0.16(+0.9) WML_DEV:-0.13(-1.9) TECH:+0.37(+3.3) DEF_EU:-0.04(-0.9) AIR:+0.01(+0.4) SHIP:+0.03(+1.0) ENERGY:-0.14(-2.9) ISV:-0.26(-2.3) CHINA:+0.19(+5.5) GOLD:+0.05(+2.4) BTC:+0.21(+8.2) DEF_US:+0.13(+2.6)
+  RBSA                                     n=35 sel=-1.9% t=-0.75 R2=0.91 BTC-USD:0.20 MCHI:0.18 EFA:0.16 JETS:0.12 IWD:0.11 SHIP_RAW:0.07 DLS:0.06 ITA:0.05 XLE:0.02 GDX:0.02 DEF_EU_RAW:0.02
+    [depuis_2022] CAPM_DEV     n=35 a=+2.4% t=+0.47 R2=0.57 Mkt-RF_DEV:+1.11
+    [depuis_2022] FF6_DEV      n=35 a=+1.4% t=+0.25 R2=0.73 Mkt-RF_DEV:+1.24 SMB_DEV:-0.10 HML_DEV:+0.66 RMW_DEV:+0.73 CMA_DEV:-0.91 WML_DEV:-0.13
+    [depuis_2022] PRE          n=35 a=+1.2% t=+0.37 R2=0.88 Mkt-RF_DEV:+1.03 TECH:-0.24 BTC:+0.15 DEF_EU:+0.01 CHINA:+0.22
+    [depuis_2022] RBSA n=35 sel=-1.9% t=-0.75 R2=0.91
+    [depuis_copie] CAPM_DEV     n=35 a=+2.4% t=+0.47 R2=0.57 Mkt-RF_DEV:+1.11
+    [depuis_copie] FF6_DEV      n=35 a=+1.4% t=+0.25 R2=0.73 Mkt-RF_DEV:+1.24 SMB_DEV:-0.10 HML_DEV:+0.66 RMW_DEV:+0.73 CMA_DEV:-0.91 WML_DEV:-0.13
+    [depuis_copie] PRE          n=35 a=+1.2% t=+0.37 R2=0.88 Mkt-RF_DEV:+1.03 TECH:-0.24 BTC:+0.15 DEF_EU:+0.01 CHINA:+0.22
+    [depuis_copie] RBSA n=35 sel=-1.9% t=-0.75 R2=0.91
+
+FAMILLE 28
+  robchamow        FF6_EXUS     a=+29.4% t=+4.87 p=0.000 holm=0.000 bh=0.000
+  leandrool        FF6_EXUS     a=+25.9% t=+4.28 p=0.000 holm=0.002 bh=0.001
+  robchamow        FF6_US       a=+14.8% t=+3.43 p=0.001 holm=0.027 bh=0.009
+  robchamow        FF6_DEV      a=+17.1% t=+3.36 p=0.001 holm=0.032 bh=0.009
+  FundManagerZech  FF6_EXUS     a=+16.6% t=+2.64 p=0.009 holm=0.224 bh=0.052
+  FundManagerZech  PRE          a=+13.6% t=+2.49 p=0.014 holm=0.326 bh=0.066
+  robchamow        PRE+FF6_DEV  a=+12.8% t=+2.35 p=0.022 holm=0.479 bh=0.072
+  FundManagerZech  FF6_US       a=+13.1% t=+2.29 p=0.024 holm=0.505 bh=0.072
+  FundManagerZech  FF6_DEV      a=+14.1% t=+2.26 p=0.026 holm=0.511 bh=0.072
+  leandrool        FF6_DEV      a=+12.1% t=+2.28 p=0.026 holm=0.511 bh=0.072
+  FundManagerZech  PRE+FF6_DEV  a=+12.7% t=+2.22 p=0.028 holm=0.511 bh=0.072
+  FundManagerZech  CAPM_DEV     a=+12.6% t=+2.18 p=0.031 holm=0.525 bh=0.072
+  petelu           CAPM_DEV     a=+17.9% t=+2.01 p=0.048 holm=0.775 bh=0.103
+  leandrool        FF6_US       a=+10.1% t=+1.98 p=0.052 holm=0.776 bh=0.103
+  petelu           FF6_US       a=+15.2% t=+1.79 p=0.078 holm=1.000 bh=0.140
+  leandrool        CAPM_DEV     a= +9.5% t=+1.77 p=0.080 holm=1.000 bh=0.140
+  leandrool        PRE          a= +5.4% t=+1.59 p=0.116 holm=1.000 bh=0.171
+  petelu           FF6_EXUS     a=+12.0% t=+1.57 p=0.120 holm=1.000 bh=0.171
+  leandrool        PRE+FF6_DEV  a= +5.4% t=+1.57 p=0.120 holm=1.000 bh=0.171
+  robchamow        CAPM_DEV     a= +8.6% t=+1.56 p=0.122 holm=1.000 bh=0.171
+  petelu           PRE          a= +9.5% t=+1.42 p=0.161 holm=1.000 bh=0.214
+  petelu           RBSA         a=+10.3% t=+1.36 p=0.178 holm=1.000 bh=0.222
+  petelu           FF6_DEV      a=+11.4% t=+1.35 p=0.182 holm=1.000 bh=0.222
+  leandrool        RBSA         a= +4.4% t=+1.29 p=0.201 holm=1.000 bh=0.232
+  robchamow        PRE          a= +6.8% t=+1.27 p=0.207 holm=1.000 bh=0.232
+  FundManagerZech  RBSA         a= +6.0% t=+1.23 p=0.220 holm=1.000 bh=0.237
+  robchamow        RBSA         a= +5.5% t=+1.21 p=0.230 holm=1.000 bh=0.238
+  petelu           PRE+FF6_DEV  a= +7.0% t=+0.99 p=0.324 holm=1.000 bh=0.324
+SUB {'family_size': 36, 'min_p': 0.0004940845548519962, 'min_p_bonf': 0.017787043974671863, 'best': ('leandrool', 'avant_2022', 'FF6_DEV', 3.8775782957443696, 0.0016740517650029874)}
