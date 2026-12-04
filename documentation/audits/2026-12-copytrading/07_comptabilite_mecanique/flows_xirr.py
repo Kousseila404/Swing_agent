@@ -171,130 +171,90 @@ r["twr_trader_same_window"] = round(growth(u, "2025-07-08") - 1, 4)
 r["flows_status"] = "EXACT en montants ; date du versement de 710 $ = lot 2025-09-06 (sam.) / 09-08"
 out[u] = r
 
-# ---- FundManagerZech : 250 le 2023-12-05 (exact) + 1 250 en deux versements (06-05, 08-20) ----
-u = "FundManagerZech"
-sl_base = RAW[u]["stopLossAmount"] / (RAW[u]["stopLossPercentage"] / 100)  # valeur juste après le dernier versement
-g0 = growth_between(u, "2023-12-06", "2025-06-05")  # 250 → avant versement 1
-g1 = growth_between(u, "2025-06-05", "2025-08-20")
-gT = growth(u, "2025-08-20")
-# Système : V1pre=250 g0 e^{-d t0}; V2pre=(V1pre+D1) g1 e^{-d t1}; V2pre + D2 = sl_base ; D1+D2 = 1250 ; sl_base gT e^{-d tT} = V_END
-t0 = (D("2025-06-05") - D("2023-12-05")).days / 365.25
-t1 = (D("2025-08-20") - D("2025-06-05")).days / 365.25
-tT = (END - D("2025-08-20")).days / 365.25
-delta = -math.log(V_END[u] / (sl_base * gT)) / tT  # dérive annuelle copie vs trader (après le dernier versement)
-sols = {}
-for name, dd in [("derive_calibree", delta), ("suivi_parfait", 0.0)]:
-    a0 = 250 * g0 * math.exp(-dd * t0)
-    k1 = g1 * math.exp(-dd * t1)
-    # sl_base - D2 = (a0 + D1) k1 with D2 = 1250 - D1  →  sl_base - 1250 + D1 = a0 k1 + D1 k1
-    D1 = (a0 * k1 - (sl_base - 1250)) / (1 - k1)
-    D2 = 1250 - D1
-    sols[name] = {"D1_2025-06-05": round(D1, 2), "D2_2025-08-20": round(D2, 2), "V1pre": round(a0, 2),
-                  "V2pre": round(sl_base - D2, 2), "ratio_D2_over_V2pre": round(D2 / (sl_base - D2), 3)}
-out["FundManagerZech_solve"] = {"sl_base": round(sl_base, 2), "delta_per_year": round(delta, 4), "solutions": sols,
-                                "ratio_unites_lot_2025-08-20_observe": 1.528}
-s = sols["derive_calibree"]
-fl = [(D("2023-12-05"), 250.0), (D("2025-06-05"), s["D1_2025-06-05"]), (D("2025-08-20"), s["D2_2025-08-20"])]
-r = evaluate(u, fl, V_END[u])
-Vtr = trader_same_flows(u, [("2023-12-06", 250.0), ("2025-06-05", s["D1_2025-06-05"]), ("2025-08-20", s["D2_2025-08-20"])])
-r["trader_same_flows_usd"] = round(Vtr, 2)
-r["tracking_total"] = round(V_END[u] / Vtr - 1, 4)
-V1post = s["V1pre"] + s["D1_2025-06-05"]
-r["twr_copy_usd"] = round(s["V1pre"] / 250 * s["V2pre"] / V1post * V_END[u] / sl_base - 1, 4)
-r["twr_trader_same_window"] = round(growth(u, "2023-12-06") - 1, 4)
-# sensibilité : suivi parfait
-s2 = sols["suivi_parfait"]
-fl2 = [(D("2023-12-05"), 250.0), (D("2025-06-05"), s2["D1_2025-06-05"]), (D("2025-08-20"), s2["D2_2025-08-20"])]
-r["sensitivity_perfect_tracking"] = evaluate(u, fl2, V_END[u])
-r["flows_status"] = "250 $ EXACT ; 1 250 $ total EXACT ; répartition 06-05/08-20 RECONSTITUÉE (2 contraintes exactes + 1 calibrage)"
-out[u] = r
-
-# ---- leandrool : 300 le 2023-12-01 (exact) + 1 255 total, dates candidates des lots ----
-u = "leandrool"
-sl_base = RAW[u]["stopLossAmount"] / (RAW[u]["stopLossPercentage"] / 100)
-cands = ["2024-05-28", "2024-10-04", "2025-06-05", "2025-07-01", "2025-09-08"]
-gT = growth(u, "2025-09-08")
-tT = (END - D("2025-09-08")).days / 365.25
-delta = -math.log(V_END[u] / (sl_base * gT)) / tT
-out["leandrool_delta_after_last_deposit"] = round(delta, 4)
-
-
-def lean_value_before_last(Ds: dict[str, float], dd: float) -> float:
-    """Valeur juste avant le versement du 2025-09-08, avec croissance trader × e^{-dd t}."""
-    v = 300.0
-    last = "2023-12-02"
-    for k in cands[:-1]:
-        g = growth_between(u, last, k) * math.exp(-dd * (D(k) - D(last)).days / 365.25)
-        v = v * g + Ds.get(k, 0.0)
-        last = k
-    g = growth_between(u, last, "2025-09-08") * math.exp(-dd * (D("2025-09-08") - D(last)).days / 365.25)
-    return v * g
-
-
-fam = []
-step = 5.0
-for dd in (delta, 0.0):
-    # versements antérieurs au 2025-09-08 : grille (2024-05-28, 2024-10-04, 2025-06-05, 2025-07-01)
-    for a in range(0, 1256, 25):
-        for b in range(0, 1256 - a, 25):
-            for c in range(0, 1256 - a - b, 25):
-                # d (2025-07-01) déterminé par la contrainte sl_base : V_pre(09-08) + D5 = sl_base, D5 = 1255 - a-b-c-d
-                # V_pre linéaire en d : chercher d par bissection
-                lo, hi = 0.0, 1255.0 - a - b - c
-                def f(dv):
-                    Ds = {"2024-05-28": a, "2024-10-04": b, "2025-06-05": c, "2025-07-01": dv}
-                    D5 = 1255 - a - b - c - dv
-                    return lean_value_before_last(Ds, dd) + D5 - sl_base
-                if f(lo) * f(hi) > 0:
-                    continue
-                for _ in range(60):
-                    mid = (lo + hi) / 2
-                    if f(lo) * f(mid) <= 0:
-                        hi = mid
-                    else:
-                        lo = mid
-                dv = (lo + hi) / 2
-                D5 = 1255 - a - b - c - dv
-                if D5 < 0:
-                    continue
-                fam.append({"dd": dd, "2024-05-28": a, "2024-10-04": b, "2025-06-05": c, "2025-07-01": round(dv, 2), "2025-09-08": round(D5, 2)})
-
-res = []
-for x in fam:
-    fl = [(D("2023-12-01"), 300.0)] + [(D(k), x[k]) for k in cands if x[k] > 0.005]
+# ---- scénarios pour les copies à répartition reconstituée ------------------
+def scen_eval(u, init_date, init_amt, init_key, deps, sl_key):
+    """deps = liste (date_str, montant). Renvoie l'évaluation + diagnostics de cohérence."""
+    fl = [(D(init_date), init_amt)] + [(D(k), a) for k, a in deps if a > 0.005]
     e = evaluate(u, fl, V_END[u])
-    res.append((x, e))
-cal = [p for p in res if p[0]["dd"] == delta]
-only25 = [p for p in cal if p[0]["2024-05-28"] == 0 and p[0]["2024-10-04"] == 0]
-
-
-def rng(ps, key):
-    v = [p[1][key] for p in ps]
-    return [min(v), max(v)] if v else None
-
-
-out["leandrool_family"] = {
-    "sl_base": round(sl_base, 2),
-    "n_solutions_calibrated": len(cal),
-    "n_solutions_2025_only": len(only25),
-    "range_all_calibrated": {k: rng(cal, k) for k in ["gap_vs_urth_usd", "gap_vs_vwce_eur", "xirr_usd", "xirr_eur", "xirr_urth_usd", "xirr_vwce_eur"]},
-    "range_2025_only": {k: rng(only25, k) for k in ["gap_vs_urth_usd", "gap_vs_vwce_eur", "xirr_usd", "xirr_eur", "xirr_urth_usd", "xirr_vwce_eur"]},
-    "range_perfect_tracking": {k: rng([p for p in res if p[0]["dd"] == 0.0], k) for k in ["gap_vs_urth_usd", "xirr_usd"]},
-    "examples_2025_only": [dict(p[0]) for p in only25],
-}
-# scénario central : versements de 2025 seulement, D(06-05) et D(07-01) au prorata des lots encore ouverts (48 $ / 86 $)
-best = min(only25, key=lambda p: abs(p[0]["2025-06-05"] / max(p[0]["2025-07-01"], 1e-9) - 48 / 86)) if only25 else None
-if best:
-    x, e = best
-    Vtr = trader_same_flows(u, [("2023-12-02", 300.0)] + [(k, x[k]) for k in ["2025-06-05", "2025-07-01", "2025-09-08"] if x[k] > 0])
+    flows_k = [(init_key, init_amt)] + [(k, a) for k, a in deps if a > 0.005]
+    Vtr = trader_same_flows(u, flows_k)
     e["trader_same_flows_usd"] = round(Vtr, 2)
     e["tracking_total"] = round(V_END[u] / Vtr - 1, 4)
-    e["central_flows"] = x
-    e["flows_status"] = "300 $ EXACT ; 1 255 $ total EXACT ; dates/répartition RECONSTITUÉES (famille à 1 degré de liberté)"
-    out[u] = e
+    # valeur modélisée (suivi parfait) juste après le dernier versement vs base du stop (H1)
+    sl_base = RAW[u]["stopLossAmount"] / (RAW[u]["stopLossPercentage"] / 100)
+    v_post = sum(a * growth_between(u, k, sl_key) for k, a in flows_k if k <= sl_key) 
+    e["model_value_after_last_deposit"] = round(v_post, 2)
+    e["sl_base"] = round(sl_base, 2)
+    e["sl_base_dev"] = round(sl_base / v_post - 1, 4)
+    e["deposits"] = deps
+    return e
+
+
+# FundManagerZech : 250 $ le 2023-12-05 (exact) ; 1 250 $ (total exact) les 2025-06-05 et 2025-08-20
+u = "FundManagerZech"
+Z = {}
+Z["central_ratio_lot"] = scen_eval(u, "2023-12-05", 250.0, "2023-12-06", [("2025-06-05", 249.3), ("2025-08-20", 1000.7)], "2025-08-20")
+Z["H1_exact_solve"] = scen_eval(u, "2023-12-05", 250.0, "2023-12-06", [("2025-06-05", 99.5), ("2025-08-20", 1150.5)], "2025-08-20")
+Z["tout_2025-06-05"] = scen_eval(u, "2023-12-05", 250.0, "2023-12-06", [("2025-06-05", 1250.0)], "2025-06-05")
+Z["tout_2025-08-20"] = scen_eval(u, "2023-12-05", 250.0, "2023-12-06", [("2025-08-20", 1250.0)], "2025-08-20")
+out["FundManagerZech_scenarios"] = Z
+out["FundManagerZech"] = Z["central_ratio_lot"] | {"flows_status": "250 $ EXACT ; 1 250 $ total EXACT ; répartition 06-05/08-20 reconstituée (ratio d'unités du lot 08-20 = 1,53 + croissance du trader)"}
+
+# leandrool : 300 $ le 2023-12-01 (exact) ; 1 255 $ (total exact) ; dates = lots 2025-06-05, 07-01, 09-08 (+ 2024 en borne)
+u = "leandrool"
+L = {}
+L["central_ratio_lots"] = scen_eval(u, "2023-12-01", 300.0, "2023-12-02", [("2025-06-05", 347.0), ("2025-07-01", 380.0), ("2025-09-08", 528.0)], "2025-09-08")
+L["tout_2025-06-05"] = scen_eval(u, "2023-12-01", 300.0, "2023-12-02", [("2025-06-05", 1255.0)], "2025-09-08")
+L["tout_2025-09-08"] = scen_eval(u, "2023-12-01", 300.0, "2023-12-02", [("2025-09-08", 1255.0)], "2025-09-08")
+L["tiers_egaux_2025"] = scen_eval(u, "2023-12-01", 300.0, "2023-12-02", [("2025-06-05", 418.33), ("2025-07-01", 418.33), ("2025-09-08", 418.34)], "2025-09-08")
+L["borne_2024_moitie_2024-05-28"] = scen_eval(u, "2023-12-01", 300.0, "2023-12-02", [("2024-05-28", 627.5), ("2025-09-08", 627.5)], "2025-09-08")
+L["borne_2024_tout_2024-05-28"] = scen_eval(u, "2023-12-01", 300.0, "2023-12-02", [("2024-05-28", 1255.0)], "2025-09-08")
+grid = []
+for a in range(0, 1256, 5):
+    for b in range(0, 1256 - a, 5):
+        c = 1255 - a - b
+        e = scen_eval(u, "2023-12-01", 300.0, "2023-12-02", [("2025-06-05", float(a)), ("2025-07-01", float(b)), ("2025-09-08", float(c))], "2025-09-08")
+        grid.append(e)
+def rng(ps, key):
+    v = [p[key] for p in ps]
+    return [min(v), max(v)] if v else None
+keys = ["gap_vs_urth_usd", "gap_vs_vwce_eur", "xirr_usd", "xirr_eur", "xirr_urth_usd", "xirr_vwce_eur", "tracking_total"]
+ok = [g for g in grid if abs(g["sl_base_dev"]) <= 0.025]
+L["_grid_2025_all"] = {k: rng(grid, k) for k in keys} | {"n": len(grid)}
+L["_grid_2025_sl_consistent_2.5pct"] = {k: rng(ok, k) for k in keys} | {"n": len(ok)}
+out["leandrool_scenarios"] = L
+out["leandrool"] = L["central_ratio_lots"] | {"flows_status": "300 $ EXACT ; 1 255 $ total EXACT ; répartition entre les lots 2025-06-05 / 07-01 / 09-08 reconstituée"}
+
+# ---- total des 4 copies --------------------------------------------------
+tot = {}
+for k in ["gain_usd", "urth_same_flows_end_usd", "vwce_same_flows_end_usd", "vwce_same_flows_end_eur", "gap_vs_urth_usd", "gap_vs_vwce_usd", "gap_vs_vwce_eur", "funding_usd", "value_end_usd"]:
+    tot[k] = round(sum(out[c][k] for c in ["leandrool", "FundManagerZech", "robchamow", "petelu"]), 2)
+allfl = []
+for c, (fl) in {
+    "leandrool": [("2023-12-01", 300.0), ("2025-06-05", 347.0), ("2025-07-01", 380.0), ("2025-09-08", 528.0)],
+    "FundManagerZech": [("2023-12-05", 250.0), ("2025-06-05", 249.3), ("2025-08-20", 1000.7)],
+    "robchamow": [("2024-07-04", 1000.0)],
+    "petelu": [("2025-07-07", 333.33), ("2025-09-08", 710.0)],
+}.items():
+    allfl += [(D(d), a) for d, a in fl]
+allfl.sort()
+fx_end = px("EURUSD=X", END)
+tot["xirr_usd"] = round(xirr([(d, -a) for d, a in allfl] + [(END, tot["value_end_usd"])]), 4)
+tot["xirr_eur"] = round(xirr([(d, -a / px("EURUSD=X", d)) for d, a in allfl] + [(END, tot["value_end_usd"] / fx_end)]), 4)
+tot["xirr_urth_usd"] = round(xirr([(d, -a) for d, a in allfl] + [(END, tot["urth_same_flows_end_usd"])]), 4)
+tot["xirr_vwce_eur"] = round(xirr([(d, -a / px("EURUSD=X", d)) for d, a in allfl] + [(END, tot["vwce_same_flows_end_eur"])]), 4)
+lo = sum(out[c]["gap_vs_urth_usd"] for c in ["FundManagerZech", "robchamow", "petelu"])
+tot["gap_vs_urth_usd_range_leandrool_grid"] = [round(lo + L["_grid_2025_all"]["gap_vs_urth_usd"][0], 2), round(lo + L["_grid_2025_all"]["gap_vs_urth_usd"][1], 2)]
+zg = [Z[s]["gap_vs_urth_usd"] for s in Z]
+tot["gap_vs_urth_usd_range_all"] = [round(out["robchamow"]["gap_vs_urth_usd"] + out["petelu"]["gap_vs_urth_usd"] + min(zg) + L["_grid_2025_all"]["gap_vs_urth_usd"][0], 2),
+                                    round(out["robchamow"]["gap_vs_urth_usd"] + out["petelu"]["gap_vs_urth_usd"] + max(zg) + L["_grid_2025_all"]["gap_vs_urth_usd"][1], 2)]
+zge = [Z[s]["gap_vs_vwce_eur"] for s in Z]
+tot["gap_vs_vwce_eur_range_all"] = [round(out["robchamow"]["gap_vs_vwce_eur"] + out["petelu"]["gap_vs_vwce_eur"] + min(zge) + L["_grid_2025_all"]["gap_vs_vwce_eur"][0], 2),
+                                    round(out["robchamow"]["gap_vs_vwce_eur"] + out["petelu"]["gap_vs_vwce_eur"] + max(zge) + L["_grid_2025_all"]["gap_vs_vwce_eur"][1], 2)]
+out["TOTAL"] = tot
 
 json.dump(out, open(HERE / "results_flows_xirr.json", "w"), indent=1, default=str)
-for k in ["robchamow", "petelu", "FundManagerZech", "leandrool"]:
-    print(k, json.dumps({kk: vv for kk, vv in out[k].items() if kk != "sensitivity_perfect_tracking"}, default=str))
-print("Zech solve", out["FundManagerZech_solve"])
-print("lean", json.dumps({k: v for k, v in out["leandrool_family"].items() if k != "examples_2025_only"}))
+for k in ["robchamow", "petelu", "FundManagerZech", "leandrool", "TOTAL"]:
+    print(k, json.dumps(out[k], default=str))
+print("Zscen", {s: (v["deposits"], v["gap_vs_urth_usd"], v["xirr_usd"], v["sl_base_dev"], v["tracking_total"]) for s, v in out["FundManagerZech_scenarios"].items()})
+print("Lscen", {s: ((v.get("deposits"), v["gap_vs_urth_usd"], v["xirr_usd"], v["sl_base_dev"], v["tracking_total"]) if "deposits" in v else v) for s, v in out["leandrool_scenarios"].items()})

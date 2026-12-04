@@ -88,15 +88,15 @@ def _pages(period, extra):
     return out
 
 
-def gains(rank_file="rankings_pi_LastTwoYears.json"):
-    os.makedirs(os.path.join(RAW, "gain"), exist_ok=True)
-    items = json.load(open(os.path.join(RAW, rank_file)))["items"]
+def gains(rank_file="rankings_pi_LastTwoYears.json", sub="gain", keep=lambda it: True):
+    os.makedirs(os.path.join(RAW, sub), exist_ok=True)
+    items = [it for it in json.load(open(os.path.join(RAW, rank_file)))["items"] if keep(it)]
     # les historiques longs d'abord (ce sont eux qui servent au walk-forward)
     items.sort(key=lambda it: -(it.get("WeeksSinceRegistration") or 0))
     n = 0
     for i, it in enumerate(items):
         cid = it["CustomerId"]
-        p = os.path.join(RAW, "gain", f"{cid}.json")
+        p = os.path.join(RAW, sub, f"{cid}.json")
         if os.path.exists(p):
             continue
         d = get(f"https://www.etoro.com/sapi/userstats/gain/cid/{cid}/history?IncludeSimulation=true")
@@ -122,3 +122,8 @@ if __name__ == "__main__":
         rankings_partitioned("LastTwoYears", "popularInvestor=false&copiersmin=1", "nonpi_copied")
     elif what == "gain":
         gains(sys.argv[2] if len(sys.argv) > 2 else "rankings_pi_LastTwoYears.json")
+    elif what == "gain_nonpi":
+        # non-PI anciens et copiés par >= 3 personnes (souvent d'anciens PI) : contrôle partiel du biais du survivant
+        gains("rankings_nonpi_copied_LastTwoYears.json", "gain_nonpi",
+              lambda it: (it.get("WeeksSinceRegistration") or 0) >= 208 and (it.get("Copiers") or 0) >= 3
+              and not it.get("IsFund"))
