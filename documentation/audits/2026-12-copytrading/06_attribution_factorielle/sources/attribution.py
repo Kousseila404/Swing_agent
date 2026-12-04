@@ -342,6 +342,7 @@ for u, y in SERIES.items():
     if u == "FundManagerZech":
         o["POSTHOC_PRE+BTC"] = ols(y, ALLF[PRE[u] + ["BTC"]], RF)
         o["POSTHOC_PRE+BTC_depuis_2022"] = ols(y[y.index >= pd.Period("2022-01", "M")], ALLF[PRE[u] + ["BTC"]], RF)
+        o["POSTHOC_2020-21_PRE+BTC"] = ols(y[(y.index >= pd.Period("2020-01", "M")) & (y.index <= pd.Period("2021-12", "M"))], ALLF[PRE[u] + ["BTC"]], RF)
         o["POSTHOC_PRE+BTC_avant_2022"] = ols(y[y.index <= pd.Period("2021-12", "M")], ALLF[PRE[u] + ["BTC"]], RF)
     OUT[u] = o
 
@@ -358,6 +359,12 @@ ymix = (0.85 * E["QQQ"] + 0.15 * E["BTC-USD"])
 ymix = ymix[(ymix.index >= pd.Period("2020-07", "M")) & (ymix.index <= END)]
 PLACEBO["85QQQ_15BTC"] = {"2020-07..2026-10": {m: ols(ymix, ALLF[MODELS[m]("leandrool")], RF)
                                               for m in ("CAPM_DEV", "FF6_DEV", "FF6_US", "FF6_EXUS")}}
+# alpha DIFFÉRENTIEL : (trader − 85 % QQQ − 15 % BTC) régressé sur les facteurs (le placebo est soustrait mois par mois)
+mixfull = 0.85 * E["QQQ"] + 0.15 * E["BTC-USD"]
+for u in ("leandrool", "robchamow"):
+    yd = (TR[u] - mixfull.reindex(TR[u].index) + RF.reindex(TR[u].index)).dropna()
+    PLACEBO["DIFF_" + u + "_moins_85QQQ_15BTC"] = {"plein": {m: ols(yd, ALLF[MODELS[m](u)], RF)
+                                                       for m in ("CAPM_DEV", "FF6_DEV", "FF6_US", "FF6_EXUS")}}
 OUT["_placebo"] = PLACEBO
 for t, dd in PLACEBO.items():
     for lab, mm in dd.items():

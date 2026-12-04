@@ -109,7 +109,7 @@ def gains(rank_file="rankings_pi_LastTwoYears.json"):
         n += 1
         if n % 100 == 0:
             print(f"{i+1}/{len(items)} fetched {n}", flush=True)
-        time.sleep(0.9)
+        time.sleep(1.5)  # rythme poli (un 429 Cloudflare avec Retry-After ≈ 1 h a été reçu à ≈ 2 req/s)
     print("done", n)
 
 

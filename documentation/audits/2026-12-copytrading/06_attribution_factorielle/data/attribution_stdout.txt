@@ -15,6 +15,8 @@ PLACEBO MCHI 2016-05..2026-10 CAPM_DEV: a=-2.8% t=-0.48 R2=0.15 FF6_DEV: a=+1.6%
 PLACEBO DLS 2020-07..2026-10 CAPM_DEV: a=-1.5% t=-0.45 R2=0.74 FF6_DEV: a=-1.7% t=-0.69 R2=0.88 FF6_US: a=-0.9% t=-0.20 R2=0.67
 PLACEBO DLS 2016-05..2026-10 CAPM_DEV: a=-3.8% t=-1.44 R2=0.79 FF6_DEV: a=-2.2% t=-1.27 R2=0.90 FF6_US: a=-2.9% t=-0.88 R2=0.70
 PLACEBO 85QQQ_15BTC 2020-07..2026-10 CAPM_DEV: a=+5.6% t=+1.17 R2=0.70 FF6_DEV: a=+13.1% t=+2.94 R2=0.86 FF6_US: a=+8.5% t=+1.90 R2=0.87 FF6_EXUS: a=+31.2% t=+5.49 R2=0.64
+PLACEBO DIFF_leandrool_moins_85QQQ_15BTC plein CAPM_DEV: a=+3.6% t=+0.86 R2=0.06 FF6_DEV: a=-1.1% t=-0.29 R2=0.35 FF6_US: a=+1.7% t=+0.45 R2=0.30 FF6_EXUS: a=-5.2% t=-1.06 R2=0.29
+PLACEBO DIFF_robchamow_moins_85QQQ_15BTC plein CAPM_DEV: a=+3.0% t=+0.48 R2=0.11 FF6_DEV: a=+3.9% t=+0.68 R2=0.24 FF6_US: a=+6.3% t=+1.15 R2=0.28 FF6_EXUS: a=-1.8% t=-0.27 R2=0.15
 
 ######## leandrool
   CAPM_DEV                                 n=79 2020-04..2026-10 a=+9.5% t=+1.77 (ols +1.77, nw6 +1.68) R2=0.63 adj=0.62 | Mkt-RF_DEV:+1.12(+13.0)
@@ -58,6 +60,7 @@ PLACEBO 85QQQ_15BTC 2020-07..2026-10 CAPM_DEV: a=+5.6% t=+1.17 R2=0.70 FF6_DEV: 
   VAR_2020-21_CAPM                         n=24 2020-01..2021-12 a=+49.2% t=+3.12 (ols +3.26, nw6 +3.35) R2=0.11 adj=0.07 | Mkt-RF_DEV:+0.36(+2.5)
   POSTHOC_PRE+BTC                          n=126 2016-05..2026-10 a=+7.6% t=+1.70 (ols +1.46, nw6 +1.79) R2=0.32 adj=0.28 | Mkt-RF_DEV:+0.23(+1.5) SMB_DEV:+0.24(+1.0) HML_DEV:-0.10(-0.7) SHIP:+0.08(+2.5) CHINA:+0.16(+2.9) BTC:+0.10(+3.3)
   POSTHOC_PRE+BTC_depuis_2022              n=58 2022-01..2026-10 a=+4.4% t=+0.95 (ols +0.91, nw6 +1.17) R2=0.70 adj=0.67 | Mkt-RF_DEV:+0.53(+5.2) SMB_DEV:+0.46(+2.6) HML_DEV:+0.08(+0.8) SHIP:+0.12(+4.1) CHINA:+0.24(+5.5) BTC:+0.14(+5.9)
+  POSTHOC_2020-21_PRE+BTC                  n=24 2020-01..2021-12 a=+34.0% t=+2.25 (ols +1.66, nw6 +2.57) R2=0.30 adj=0.06 | Mkt-RF_DEV:+0.45(+3.0) SMB_DEV:-0.97(-2.0) HML_DEV:-0.02(-0.0) SHIP:+0.05(+1.0) CHINA:+0.38(+2.5) BTC:+0.10(+2.1)
   POSTHOC_PRE+BTC_avant_2022               n=68 2016-05..2021-12 a=+9.6% t=+1.39 (ols +1.07, nw6 +1.51) R2=0.21 adj=0.13 | Mkt-RF_DEV:-0.02(-0.1) SMB_DEV:-0.03(-0.1) HML_DEV:-0.18(-0.7) SHIP:+0.09(+2.2) CHINA:-0.00(-0.0) BTC:+0.10(+2.9)
     [avant_2022] CAPM_DEV     n=68 a=+20.7% t=+2.25 R2=0.02 Mkt-RF_DEV:+0.20
     [avant_2022] FF6_DEV      n=68 a=+19.8% t=+2.04 R2=0.08 Mkt-RF_DEV:+0.30 SMB_DEV:+0.31 HML_DEV:+0.38 RMW_DEV:-0.17 CMA_DEV:-0.18 WML_DEV:+0.62
