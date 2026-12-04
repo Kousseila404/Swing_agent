@@ -71,6 +71,45 @@ def posterior(a, se, mu, tau):
     return m, s, w
 
 
+RNG = np.random.default_rng(5)
+
+
+def hb_draws(a, se, pa, pse, fix_mu=None, n=200000):
+    """Bayes hiérarchique sur grille : alpha_j ~ N(mu, tau^2), a_j | alpha_j ~ N(alpha_j, se_j^2) ;
+    priors plats sur (mu, tau) ; renvoie des tirages a posteriori de l'alpha vrai du trader (a, se)."""
+    pa, pse = np.asarray(pa, float), np.asarray(pse, float)
+    mus = np.array([fix_mu]) if fix_mu is not None else np.linspace(np.median(pa) - 0.15, np.median(pa) + 0.15, 121)
+    taus = np.linspace(0.0, 0.40, 161)
+    ll = np.empty((len(mus), len(taus)))
+    for j, t_ in enumerate(taus):
+        V = t_ ** 2 + pse ** 2
+        ll[:, j] = -0.5 * (np.log(V).sum() + (((pa[None, :] - mus[:, None]) ** 2) / V[None, :]).sum(axis=1))
+    p = np.exp(ll - ll.max()).ravel()
+    p /= p.sum()
+    idx = RNG.choice(p.size, n, p=p)
+    mu_s = mus[idx // len(taus)]
+    tau_s = taus[idx % len(taus)]
+    prior_prec = 1 / np.maximum(tau_s, 1e-6) ** 2
+    prec = prior_prec + 1 / se ** 2
+    m = (mu_s * prior_prec + a / se ** 2) / prec
+    return RNG.normal(m, 1 / np.sqrt(prec))
+
+
+def tau_profile(pa, pse):
+    """tau ML et borne haute 95 % (vraisemblance profilée, mu optimisé)."""
+    taus = np.linspace(0, 0.4, 401)
+    prof = []
+    for t_ in taus:
+        V = t_ ** 2 + pse ** 2
+        w = 1 / V
+        mu_ = (w * pa).sum() / w.sum()
+        prof.append(-0.5 * (np.log(V).sum() + (((pa - mu_) ** 2) * w).sum()))
+    prof = np.array(prof)
+    k = prof.argmax()
+    ok = taus[(prof >= prof.max() - 1.92)]
+    return taus[k], ok.max()
+
+
 # ---------------------------------------------------------------- A. prior in-sample
 last = months[-1]
 A = hist_alpha(last)
@@ -82,12 +121,15 @@ P(f"A. Prior in-sample : {len(A)} PI avec >= {MIN} mois (fin {last}). alpha méd
   f"moyenne {A['a'].mean():+.1%}, écart-type brut {A['a'].std():.1%}, se médiane {A['se'].median():.1%}")
 P(f"   ML : mu = {mu:+.2%} (se {mu_se:.2%}), tau = {tau:.2%}  (part de la variance « vraie » = "
   f"{tau**2/(tau**2+np.median(A['se'])**2):.0%} pour une se médiane)")
+t_ml, t_up = tau_profile(A["a"].values, A["se"].values)
+P(f"   tau (vraisemblance profilée) : ML {t_ml:.1%}, borne haute 95 % {t_up:.1%}")
+out_tau = (t_ml, t_up)
 P(f"   Part des PI avec t > 2 : {(A['t'] > 2).mean():.1%} ; t > 3 : {(A['t'] > 3).mean():.1%} ; "
   f"attendu sous H0 (unilatéral) : 2.3 % / 0.1 %")
 lowv = A[A["vol"] <= 0.33]
 mu_l, tau_l, mu_l_se = ml_prior(lowv["a"].values, lowv["se"].values)
 P(f"   Sous-univers vol <= 33 % (≈ risk score <= 5) : n={len(lowv)}, mu = {mu_l:+.2%}, tau = {tau_l:.2%}")
-out["prior_insample"] = dict(n=len(A), mu=mu, mu_se=mu_se, tau=tau, median_alpha=float(A["a"].median()),
+out["prior_insample"] = dict(tau_ml=out_tau[0], tau_up95=out_tau[1], n=len(A), mu=mu, mu_se=mu_se, tau=tau, median_alpha=float(A["a"].median()),
                              share_t2=float((A["t"] > 2).mean()), share_t3=float((A["t"] > 3).mean()),
                              lowvol=dict(n=len(lowv), mu=mu_l, tau=tau_l))
 
@@ -120,6 +162,8 @@ mu_f = D["fa"].mean()
 tau_f2 = D["fa"].var() - (D["fse"] ** 2).mean()
 P(f"   alpha futur réalisé : moyenne {mu_f:+.2%}, médiane {D['fa'].median():+.2%}, écart-type {D['fa'].std():.1%}, "
   f"se moyenne {np.sqrt((D['fse']**2).mean()):.1%} -> dispersion vraie tau_oos = {np.sqrt(max(tau_f2,0)):.1%}")
+tf_ml, tf_up = tau_profile(D["fa"].values, D["fse"].values)
+P(f"   tau_oos (vraisemblance profilée) : ML {tf_ml:.1%}, borne haute 95 % {tf_up:.1%}")
 P(f"   part battant MSCI World (cumul 24 mois) : {D['beat'].mean():.1%} ; écart médian {D['rel'].median():+.1%}")
 
 # Fama-MacBeth
@@ -162,7 +206,7 @@ P(f"   Sur le t passé : alpha futur = {ct[0]:+.2%} + {ct[1]:+.2%} x t_passé")
 D["dec"] = pd.qcut(D["pt"].rank(method="first"), 10, labels=False) + 1
 dt = D.groupby("dec").agg(t_med=("pt", "median"), pa=("pa", "mean"), fa=("fa", "mean"), beat=("beat", "mean"), n=("fa", "size"))
 P("   Déciles de t passé -> alpha futur moyen / part battant World :\n" + dt.round(3).to_string())
-out["oos"] = dict(n_pairs=len(D), cohorts=int(D["T"].nunique()), mu_future=mu_f, tau_future=float(np.sqrt(max(tau_f2, 0))),
+out["oos"] = dict(tau_ml=tf_ml, tau_up95=tf_up, n_pairs=len(D), cohorts=int(D["T"].nunique()), mu_future=mu_f, tau_future=float(np.sqrt(max(tau_f2, 0))),
                   share_beat_world=float(D["beat"].mean()), fm_b=b_m, fm_b_se=b_se, fm_a=a_m, rho=rho_m, rho_se=rho_se,
                   pooled_a=coef[0], pooled_b=coef[1], pooled_b_se=float(np.sqrt(Vp[1, 1])), resid_sd=resid_sd,
                   by_t_decile=dt.round(4).reset_index().to_dict(orient="records"),
@@ -179,25 +223,25 @@ for name, c in COPIED.items():
         P(f"  {name} : absent du panel (cid {c})")
         continue
     a, se, b, te, n = (A.loc[c, k] for k in ("a", "se", "b", "te", "n"))
-    m1, s1, w1 = posterior(a, se, mu, tau)                     # A : prior in-sample
-    m0, s0, w0 = posterior(a, se, 0.0, tau)                     # A0 : même dispersion, centré sur 0
-    m2, s2, w2 = posterior(a, se, mu_f, np.sqrt(max(tau_f2, 1e-6)))  # B : prior hors échantillon
     pred = coef[0] + coef[1] * a                               # C : régression prédictive
     pred_se = np.sqrt(np.array([1, a]) @ Vp @ np.array([1, a]))
-    res = dict(name=name, n=int(n), alpha_hat=a, se=se, t=a / se, beta=b, te=te,
-               post_A=(m1, s1, w1), post_A0=(m0, s0, w0), post_B=(m2, s2, w2), pred_C=(pred, pred_se))
+    dA = hb_draws(a, se, A["a"].values, A["se"].values)                       # A : prior in-sample (mu, tau intégrés)
+    dA0 = hb_draws(a, se, A["a"].values - mu, A["se"].values, fix_mu=0.0)     # A0 : même dispersion (tau), centrée sur 0
+    dB = hb_draws(a, se, D["fa"].values, D["fse"].values)                     # B : prior = alphas réalisés OOS
+    dC = rng.normal(pred, np.sqrt(pred_se ** 2 + resid_sd ** 2), NS)           # C : alpha réalisé sur 24 mois
+    res = dict(name=name, n=int(n), alpha_hat=a, se=se, t=a / se, beta=b, te=te, pred_C=(pred, pred_se))
+    for key, d in {"A": dA, "A0": dA0, "B": dB}.items():
+        res[f"post_{key}"] = (float(d.mean()), float(np.percentile(d, 5)), float(np.percentile(d, 95)))
+    res["pred_C_int90"] = (float(np.percentile(dC, 5)), float(np.percentile(dC, 95)))
     # P(battre World sur 2 ans) — relatif cumulé ≈ 2*alpha + (beta-1)*Wex2 + bruit idiosyncratique
-    for key, (am, asd, extra_noise) in {"A": (m1, s1, True), "A0": (m0, s0, True), "B": (m2, s2, True),
-                                         "C": (pred, np.sqrt(pred_se**2 + resid_sd**2), False)}.items():
+    for key, (dd, extra_noise) in {"A": (dA, True), "A0": (dA0, True), "B": (dB, True), "C": (dC, False)}.items():
         for prem in (0.03, 0.05, 0.07):
-            al = rng.normal(am, asd, NS)
             wex = rng.normal(2 * prem, np.sqrt(2) * 0.16, NS)
             eps = rng.normal(0, te * np.sqrt(2), NS) if extra_noise else 0.0
-            rel = 2 * al + (b - 1) * wex + eps
+            rel = 2 * dd + (b - 1) * wex + eps
             res[f"P_beat_{key}_prem{int(prem*100)}"] = float((rel > 0).mean())
-            if key == "C" and prem == 0.05:
-                rel_f = rel - 2 * 0.005  # frictions de copie ≈ 0,5 pt/an (04)
-                res["P_beat_C_prem5_friction"] = float((rel_f > 0).mean())
+            if prem == 0.05:
+                res[f"P_beat_{key}_prem5_friction"] = float((rel - 2 * 0.005 > 0).mean())  # frictions ≈ 0,5 pt/an (04)
     # empirique : paires OOS dont le t passé est proche (±0,5)
     near = D[(D["pt"] - a / se).abs() <= 0.5]
     res["emp_beat_near_t"] = float(near["beat"].mean()) if len(near) else np.nan
@@ -206,13 +250,13 @@ for name, c in COPIED.items():
     tab.append(res)
     z = 1.645
     P(f"  {name}: n={int(n)} mois, alpha {a:+.1%} (se {se:.1%}, t {a/se:.2f}), beta {b:.2f}, TE {te:.1%}")
-    P(f"     A  prior in-sample  : alpha attendu {m1:+.1%} [IC90 {m1-z*s1:+.1%} ; {m1+z*s1:+.1%}], poids données {w1:.0%}")
-    P(f"     A0 prior centré 0   : {m0:+.1%} [{m0-z*s0:+.1%} ; {m0+z*s0:+.1%}]")
-    P(f"     B  prior OOS        : {m2:+.1%} [{m2-z*s2:+.1%} ; {m2+z*s2:+.1%}], poids données {w2:.0%}")
-    P(f"     C  prédiction FM    : {pred:+.1%} (se {pred_se:.1%}) ; intervalle prédictif 24 mois "
-      f"[{pred-z*np.sqrt(pred_se**2+resid_sd**2):+.1%} ; {pred+z*np.sqrt(pred_se**2+resid_sd**2):+.1%}]")
+    for key, lab in (("A", "prior in-sample (survivants)"), ("A0", "prior centré sur 0"), ("B", "prior alphas OOS")):
+        m_, lo_, hi_ = res[f"post_{key}"]
+        P(f"     {key:2s} {lab:28s}: alpha vrai a posteriori {m_:+.1%} [IC90 {lo_:+.1%} ; {hi_:+.1%}]")
+    P(f"     C  prédiction (régression OOS) : alpha 24 mois attendu {pred:+.1%} (se {pred_se:.1%}), "
+      f"intervalle prédictif 90 % [{res['pred_C_int90'][0]:+.1%} ; {res['pred_C_int90'][1]:+.1%}]")
     P(f"     P(battre World 2 ans), prime 5 % : A {res['P_beat_A_prem5']:.0%}, A0 {res['P_beat_A0_prem5']:.0%}, "
-      f"B {res['P_beat_B_prem5']:.0%}, C {res['P_beat_C_prem5']:.0%} (C − frictions {res['P_beat_C_prem5_friction']:.0%}) ; "
+      f"B {res['P_beat_B_prem5']:.0%}, C {res['P_beat_C_prem5']:.0%} ; avec frictions 0,5 pt/an : A0 {res['P_beat_A0_prem5_friction']:.0%}, C {res['P_beat_C_prem5_friction']:.0%} ; "
       f"empirique (t passé ±0,5, n={len(near)}) {res['emp_beat_near_t']:.0%}")
 out["traders"] = tab
 with open(os.path.join(OUT, "eb.json"), "w") as f:
