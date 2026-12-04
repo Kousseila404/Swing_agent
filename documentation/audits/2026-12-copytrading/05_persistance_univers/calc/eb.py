@@ -228,13 +228,19 @@ for name, c in COPIED.items():
     dA = hb_draws(a, se, A["a"].values, A["se"].values)                       # A : prior in-sample (mu, tau intégrés)
     dA0 = hb_draws(a, se, A["a"].values - mu, A["se"].values, fix_mu=0.0)     # A0 : même dispersion (tau), centrée sur 0
     dB = hb_draws(a, se, D["fa"].values, D["fse"].values)                     # B : prior = alphas réalisés OOS
-    dC = rng.normal(pred, np.sqrt(pred_se ** 2 + resid_sd ** 2), NS)           # C : alpha réalisé sur 24 mois
-    res = dict(name=name, n=int(n), alpha_hat=a, se=se, t=a / se, beta=b, te=te, pred_C=(pred, pred_se))
-    for key, d in {"A": dA, "A0": dA0, "B": dB}.items():
+    # C : alpha VRAI futur ~ N(prédiction, se_pred^2 + tau_oos^2) ; le bruit idiosyncratique du trader (TE) est ajouté ensuite
+    dC = rng.normal(pred, np.sqrt(pred_se ** 2 + tf_ml ** 2), NS)
+    # C0 : même pente de persistance, mais univers recentré sur un alpha futur moyen nul (neutralise le biais du survivant)
+    pred0 = coef[1] * (a - D["pa"].mean())
+    dC0 = rng.normal(pred0, np.sqrt(pred_se ** 2 + tf_ml ** 2), NS)
+    # Cm3 : univers à -3 %/an (ordre de grandeur des études sans survivants, Dorfleitner 2018 / BSW 2010 nets de frais)
+    dCm = rng.normal(pred0 - 0.03, np.sqrt(pred_se ** 2 + tf_ml ** 2), NS)
+    res = dict(name=name, n=int(n), alpha_hat=a, se=se, t=a / se, beta=b, te=te, pred_C=(pred, pred_se), pred_C0=pred0)
+    for key, d in {"A": dA, "A0": dA0, "B": dB, "C": dC, "C0": dC0, "Cm3": dCm}.items():
         res[f"post_{key}"] = (float(d.mean()), float(np.percentile(d, 5)), float(np.percentile(d, 95)))
-    res["pred_C_int90"] = (float(np.percentile(dC, 5)), float(np.percentile(dC, 95)))
     # P(battre World sur 2 ans) — relatif cumulé ≈ 2*alpha + (beta-1)*Wex2 + bruit idiosyncratique
-    for key, (dd, extra_noise) in {"A": (dA, True), "A0": (dA0, True), "B": (dB, True), "C": (dC, False)}.items():
+    for key, (dd, extra_noise) in {"A": (dA, True), "A0": (dA0, True), "B": (dB, True), "C": (dC, True),
+                                        "C0": (dC0, True), "Cm3": (dCm, True)}.items():
         for prem in (0.03, 0.05, 0.07):
             wex = rng.normal(2 * prem, np.sqrt(2) * 0.16, NS)
             eps = rng.normal(0, te * np.sqrt(2), NS) if extra_noise else 0.0
@@ -250,14 +256,15 @@ for name, c in COPIED.items():
     tab.append(res)
     z = 1.645
     P(f"  {name}: n={int(n)} mois, alpha {a:+.1%} (se {se:.1%}, t {a/se:.2f}), beta {b:.2f}, TE {te:.1%}")
-    for key, lab in (("A", "prior in-sample (survivants)"), ("A0", "prior centré sur 0"), ("B", "prior alphas OOS")):
+    for key, lab in (("A", "EB prior in-sample (survivants), alpha stable"), ("A0", "EB prior centré sur 0, alpha stable"),
+                     ("B", "EB prior = alphas OOS, alpha stable"), ("C", "prédiction OOS (persistance mesurée)"),
+                     ("C0", "prédiction OOS, univers recentré à 0"), ("Cm3", "prédiction OOS, univers à -3 %/an")):
         m_, lo_, hi_ = res[f"post_{key}"]
-        P(f"     {key:2s} {lab:28s}: alpha vrai a posteriori {m_:+.1%} [IC90 {lo_:+.1%} ; {hi_:+.1%}]")
-    P(f"     C  prédiction (régression OOS) : alpha 24 mois attendu {pred:+.1%} (se {pred_se:.1%}), "
-      f"intervalle prédictif 90 % [{res['pred_C_int90'][0]:+.1%} ; {res['pred_C_int90'][1]:+.1%}]")
-    P(f"     P(battre World 2 ans), prime 5 % : A {res['P_beat_A_prem5']:.0%}, A0 {res['P_beat_A0_prem5']:.0%}, "
-      f"B {res['P_beat_B_prem5']:.0%}, C {res['P_beat_C_prem5']:.0%} ; avec frictions 0,5 pt/an : A0 {res['P_beat_A0_prem5_friction']:.0%}, C {res['P_beat_C_prem5_friction']:.0%} ; "
-      f"empirique (t passé ±0,5, n={len(near)}) {res['emp_beat_near_t']:.0%}")
+        P(f"     {key:3s} {lab:46s}: alpha {m_:+.1%} [IC90 {lo_:+.1%} ; {hi_:+.1%}]  "
+          f"P(battre World 2 ans) {res[f'P_beat_{key}_prem5']:.0%} (prime 3/7 % : {res[f'P_beat_{key}_prem3']:.0%}/{res[f'P_beat_{key}_prem7']:.0%} ; "
+          f"−0,5 pt/an frictions : {res[f'P_beat_{key}_prem5_friction']:.0%})")
+    P(f"     empirique : paires OOS au t passé ±0,5 (n={len(near)}) : alpha futur moyen {res['emp_fa_near_t']:+.1%}, "
+      f"battent World sur 24 mois {res['emp_beat_near_t']:.0%}")
 out["traders"] = tab
 with open(os.path.join(OUT, "eb.json"), "w") as f:
     json.dump(out, f, indent=1, default=lambda o: float(o) if isinstance(o, (np.floating, np.integer, np.bool_)) else str(o))

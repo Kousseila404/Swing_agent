@@ -29,26 +29,34 @@ dec
 
 D. Les 4 traders copiés (historique complet jusqu'à 2026-11)
   robchamow: n=77 mois, alpha +8.0% (se 5.8%, t 1.38), beta 0.95, TE 14.4%
-     A  prior in-sample (survivants): alpha vrai a posteriori +5.1% [IC90 -1.4% ; +11.7%]
-     A0 prior centré sur 0          : alpha vrai a posteriori +3.6% [IC90 -2.8% ; +10.2%]
-     B  prior alphas OOS            : alpha vrai a posteriori +3.9% [IC90 -2.6% ; +10.4%]
-     C  prédiction (régression OOS) : alpha 24 mois attendu +5.4% (se 1.0%), intervalle prédictif 90 % [-36.1% ; +46.8%]
-     P(battre World 2 ans), prime 5 % : A 67%, A0 62%, B 63%, C 58% ; avec frictions 0,5 pt/an : A0 60%, C 57% ; empirique (t passé ±0,5, n=206) 57%
+     A   EB prior in-sample (survivants), alpha stable : alpha +5.1% [IC90 -1.4% ; +11.7%]  P(battre World 2 ans) 67% (prime 3/7 % : 67%/67% ; −0,5 pt/an frictions : 65%)
+     A0  EB prior centré sur 0, alpha stable           : alpha +3.6% [IC90 -2.8% ; +10.2%]  P(battre World 2 ans) 62% (prime 3/7 % : 62%/62% ; −0,5 pt/an frictions : 60%)
+     B   EB prior = alphas OOS, alpha stable           : alpha +3.9% [IC90 -2.6% ; +10.4%]  P(battre World 2 ans) 63% (prime 3/7 % : 63%/62% ; −0,5 pt/an frictions : 61%)
+     C   prédiction OOS (persistance mesurée)          : alpha +5.4% [IC90 -3.5% ; +14.2%]  P(battre World 2 ans) 67% (prime 3/7 % : 67%/67% ; −0,5 pt/an frictions : 65%)
+     C0  prédiction OOS, univers recentré à 0          : alpha +0.6% [IC90 -8.3% ; +9.4%]  P(battre World 2 ans) 51% (prime 3/7 % : 52%/51% ; −0,5 pt/an frictions : 49%)
+     Cm3 prédiction OOS, univers à -3 %/an             : alpha -2.4% [IC90 -11.3% ; +6.4%]  P(battre World 2 ans) 41% (prime 3/7 % : 41%/40% ; −0,5 pt/an frictions : 39%)
+     empirique : paires OOS au t passé ±0,5 (n=206) : alpha futur moyen +6.2%, battent World sur 24 mois 57%
   leandrool: n=80 mois, alpha +9.0% (se 5.2%, t 1.72), beta 1.12, TE 13.0%
-     A  prior in-sample (survivants): alpha vrai a posteriori +5.9% [IC90 -0.3% ; +12.1%]
-     A0 prior centré sur 0          : alpha vrai a posteriori +4.6% [IC90 -1.6% ; +10.8%]
-     B  prior alphas OOS            : alpha vrai a posteriori +4.8% [IC90 -1.4% ; +11.0%]
-     C  prédiction (régression OOS) : alpha 24 mois attendu +5.4% (se 1.0%), intervalle prédictif 90 % [-36.0% ; +47.1%]
-     P(battre World 2 ans), prime 5 % : A 74%, A0 70%, B 70%, C 60% ; avec frictions 0,5 pt/an : A0 68%, C 59% ; empirique (t passé ±0,5, n=142) 47%
+     A   EB prior in-sample (survivants), alpha stable : alpha +5.9% [IC90 -0.3% ; +12.1%]  P(battre World 2 ans) 74% (prime 3/7 % : 73%/75% ; −0,5 pt/an frictions : 72%)
+     A0  EB prior centré sur 0, alpha stable           : alpha +4.6% [IC90 -1.6% ; +10.8%]  P(battre World 2 ans) 70% (prime 3/7 % : 69%/70% ; −0,5 pt/an frictions : 68%)
+     B   EB prior = alphas OOS, alpha stable           : alpha +4.8% [IC90 -1.4% ; +11.0%]  P(battre World 2 ans) 70% (prime 3/7 % : 70%/71% ; −0,5 pt/an frictions : 69%)
+     C   prédiction OOS (persistance mesurée)          : alpha +5.5% [IC90 -3.4% ; +14.3%]  P(battre World 2 ans) 71% (prime 3/7 % : 71%/72% ; −0,5 pt/an frictions : 70%)
+     C0  prédiction OOS, univers recentré à 0          : alpha +0.6% [IC90 -8.3% ; +9.5%]  P(battre World 2 ans) 54% (prime 3/7 % : 53%/55% ; −0,5 pt/an frictions : 53%)
+     Cm3 prédiction OOS, univers à -3 %/an             : alpha -2.4% [IC90 -11.2% ; +6.5%]  P(battre World 2 ans) 43% (prime 3/7 % : 43%/44% ; −0,5 pt/an frictions : 42%)
+     empirique : paires OOS au t passé ±0,5 (n=142) : alpha futur moyen +2.2%, battent World sur 24 mois 47%
   petelu: n=77 mois, alpha +17.2% (se 8.7%, t 1.97), beta 1.03, TE 21.6%
-     A  prior in-sample (survivants): alpha vrai a posteriori +6.6% [IC90 -0.9% ; +14.4%]
-     A0 prior centré sur 0          : alpha vrai a posteriori +4.7% [IC90 -2.8% ; +12.5%]
-     B  prior alphas OOS            : alpha vrai a posteriori +5.0% [IC90 -2.6% ; +12.6%]
-     C  prédiction (régression OOS) : alpha 24 mois attendu +6.0% (se 1.2%), intervalle prédictif 90 % [-35.4% ; +47.7%]
-     P(battre World 2 ans), prime 5 % : A 66%, A0 62%, B 62%, C 60% ; avec frictions 0,5 pt/an : A0 61%, C 59% ; empirique (t passé ±0,5, n=111) 46%
+     A   EB prior in-sample (survivants), alpha stable : alpha +6.6% [IC90 -0.9% ; +14.4%]  P(battre World 2 ans) 66% (prime 3/7 % : 66%/67% ; −0,5 pt/an frictions : 65%)
+     A0  EB prior centré sur 0, alpha stable           : alpha +4.7% [IC90 -2.8% ; +12.5%]  P(battre World 2 ans) 62% (prime 3/7 % : 62%/62% ; −0,5 pt/an frictions : 61%)
+     B   EB prior = alphas OOS, alpha stable           : alpha +5.0% [IC90 -2.6% ; +12.6%]  P(battre World 2 ans) 63% (prime 3/7 % : 62%/63% ; −0,5 pt/an frictions : 61%)
+     C   prédiction OOS (persistance mesurée)          : alpha +6.0% [IC90 -2.9% ; +14.9%]  P(battre World 2 ans) 65% (prime 3/7 % : 65%/65% ; −0,5 pt/an frictions : 64%)
+     C0  prédiction OOS, univers recentré à 0          : alpha +1.2% [IC90 -7.7% ; +10.1%]  P(battre World 2 ans) 53% (prime 3/7 % : 53%/54% ; −0,5 pt/an frictions : 52%)
+     Cm3 prédiction OOS, univers à -3 %/an             : alpha -1.8% [IC90 -10.7% ; +7.1%]  P(battre World 2 ans) 46% (prime 3/7 % : 46%/46% ; −0,5 pt/an frictions : 45%)
+     empirique : paires OOS au t passé ±0,5 (n=111) : alpha futur moyen +1.9%, battent World sur 24 mois 46%
   FundManagerZech: n=127 mois, alpha +12.0% (se 5.5%, t 2.20), beta 0.43, TE 17.4%
-     A  prior in-sample (survivants): alpha vrai a posteriori +7.2% [IC90 +0.9% ; +13.7%]
-     A0 prior centré sur 0          : alpha vrai a posteriori +5.8% [IC90 -0.5% ; +12.3%]
-     B  prior alphas OOS            : alpha vrai a posteriori +6.0% [IC90 -0.3% ; +12.5%]
-     C  prédiction (régression OOS) : alpha 24 mois attendu +5.7% (se 1.1%), intervalle prédictif 90 % [-35.7% ; +47.0%]
-     P(battre World 2 ans), prime 5 % : A 62%, A0 58%, B 59%, C 54% ; avec frictions 0,5 pt/an : A0 57%, C 53% ; empirique (t passé ±0,5, n=85) 39%
+     A   EB prior in-sample (survivants), alpha stable : alpha +7.2% [IC90 +0.9% ; +13.7%]  P(battre World 2 ans) 62% (prime 3/7 % : 65%/59% ; −0,5 pt/an frictions : 60%)
+     A0  EB prior centré sur 0, alpha stable           : alpha +5.8% [IC90 -0.5% ; +12.3%]  P(battre World 2 ans) 58% (prime 3/7 % : 61%/55% ; −0,5 pt/an frictions : 57%)
+     B   EB prior = alphas OOS, alpha stable           : alpha +6.0% [IC90 -0.3% ; +12.5%]  P(battre World 2 ans) 59% (prime 3/7 % : 62%/55% ; −0,5 pt/an frictions : 58%)
+     C   prédiction OOS (persistance mesurée)          : alpha +5.6% [IC90 -3.3% ; +14.5%]  P(battre World 2 ans) 57% (prime 3/7 % : 60%/54% ; −0,5 pt/an frictions : 56%)
+     C0  prédiction OOS, univers recentré à 0          : alpha +0.8% [IC90 -8.0% ; +9.7%]  P(battre World 2 ans) 45% (prime 3/7 % : 48%/42% ; −0,5 pt/an frictions : 43%)
+     Cm3 prédiction OOS, univers à -3 %/an             : alpha -2.2% [IC90 -11.1% ; +6.7%]  P(battre World 2 ans) 37% (prime 3/7 % : 40%/34% ; −0,5 pt/an frictions : 36%)
+     empirique : paires OOS au t passé ±0,5 (n=85) : alpha futur moyen +0.3%, battent World sur 24 mois 39%
