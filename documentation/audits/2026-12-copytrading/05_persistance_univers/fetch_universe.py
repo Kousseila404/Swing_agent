@@ -119,6 +119,12 @@ if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "rankings"
     if what == "rankings":
         rankings_partitioned(sys.argv[2] if len(sys.argv) > 2 else "LastTwoYears")
+    elif what == "rankings_periods":
+        # gains par période pour reconstituer des sous-périodes calendaires (LastYear = depuis 2025-01-01,
+        # CurrYear = depuis 2026-01-01) — PI et non-PI copiés
+        for per in ("LastYear", "CurrYear"):
+            rankings_partitioned(per, "popularInvestor=true", "pi")
+            rankings_partitioned(per, "popularInvestor=false&copiersmin=1", "nonpi_copied")
     elif what == "rankings_copied":
         # univers élargi : non-PI avec copieurs (pour comparaison)
         rankings_partitioned("LastTwoYears", "popularInvestor=false&copiersmin=1", "nonpi_copied")
