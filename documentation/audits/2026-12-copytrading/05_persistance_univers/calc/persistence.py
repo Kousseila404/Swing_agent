@@ -34,6 +34,11 @@ else:
     META = {**M1, **M2}
     NAMES = {**N1, **N2}
 B = load_bench()
+CUTOFF = None
+if "--cutoff" in sys.argv:  # tronque formation ET détention (ex. 2024-11 : avant la fenêtre qui fait le statut PI actuel)
+    CUTOFF = pd.Period(sys.argv[sys.argv.index("--cutoff") + 1], "M")
+    R = R.loc[R.index <= CUTOFF]
+    UNIV = f"{UNIV}_cut{CUTOFF}"
 R = R.loc[R.index >= B.index[1]]
 B = B.reindex(R.index)
 W, RF = B["world"], B["rf"]
@@ -243,7 +248,7 @@ for L in (12, 24, 36):
             mu, se, n = nw_mean(np.array(ics), lag)
             mua, sea, _ = nw_mean(np.array(icsa), lag)
             IC[f"{metric}|L{L}|H{Hh}"] = dict(ic_gain=mu, t=mu / se, ic_alpha=mua, t_alpha=mua / sea, n=n,
-                                             ics=[round(x, 3) for x in ics])
+                                             ics=[round(float(x), 3) for x in ics])
             tmr = tm / tm.sum(axis=1, keepdims=True)
             TRANS[f"{metric}|L{L}|H{Hh}"] = dict(counts=tm.astype(int).tolist(), rows=tmr.round(3).tolist(),
                                                  stay_top=tmr[4, 4], top_to_bottom=tmr[4, 0])
@@ -324,10 +329,67 @@ for variant, filt in {
             RULE[f"{variant}|H{Hh}"]["dec_cohorts_rel_world"] = [float(x) for x in rel]
 RESULTS["user_rule"] = RULE
 
+# ---------------------------------------------------------------------------------------------
+# 4) Biais du survivant : on réinjecte des « morts » simulées
+# ---------------------------------------------------------------------------------------------
+P("\n\n##### Borne du biais du survivant (morts simulées)")
+
+
+def surv_sim(h_year, X, tilt, L=24, Hh=12, reps=10, seed=7):
+    """chaque membre d'une cohorte meurt au mois k ~ géométrique(h mensuel) ; rendement X ce mois-là,
+    puis sort du portefeuille. tilt=True : hazard proportionnel au rang de volatilité (moyenne h)."""
+    rng = np.random.default_rng(seed)
+    acc = {"Q5": [], "ALL": [], "TOP10": [], "RULE10": []}
+    for rep in range(reps):
+        ports = {}
+        for T in FORM:
+            win = eligible(T, L)
+            if win is None or win.shape[1] < 25:
+                continue
+            m = metrics(win, T, L)
+            i = months.get_loc(T)
+            fut = R.iloc[i + 1: i + 1 + Hh][m.index].copy()
+            if fut.empty:
+                continue
+            hy = np.full(len(m), h_year)
+            if tilt:
+                hy = np.clip(h_year * 2 * m["vol"].rank(pct=True).values, 0, 0.95)
+            hm = 1 - (1 - hy) ** (1 / 12)
+            k = rng.geometric(np.maximum(hm, 1e-9))  # mois de mort (1 = premier mois)
+            arr = fut.values
+            for j in range(arr.shape[1]):
+                if k[j] <= arr.shape[0]:
+                    arr[k[j] - 1, j] = X
+                    arr[k[j]:, j] = np.nan
+            fut = pd.DataFrame(arr, index=fut.index, columns=fut.columns)
+            s = m["gain"]
+            qq = quint(s)
+            rule = m[m["vol"] <= V5]["gain"].sort_values(ascending=False).index[:10]
+            for g, mem in {"Q5": qq.index[qq == 5], "ALL": s.index,
+                           "TOP10": s.sort_values(ascending=False).index[:10], "RULE10": rule}.items():
+                ports.setdefault(g, {})[str(T)] = fut[mem].mean(axis=1)
+        for g, v in ports.items():
+            r = pd.DataFrame(v).mean(axis=1).dropna()
+            acc[g].append((r - W.reindex(r.index)).mean() * 12)
+    return {g: float(np.mean(v)) for g, v in acc.items()}
+
+
+SURV = {}
+for h_year, X, tilt in [(0.0, 0.0, False), (0.05, -0.5, False), (0.10, -0.5, False), (0.10, -1.0, False),
+                        (0.10, -0.5, True), (0.20, -0.5, True), (0.20, -1.0, True), (0.30, -1.0, True)]:
+    res = surv_sim(h_year, X, tilt, reps=1 if h_year == 0 else 10)
+    SURV[f"h{h_year:.2f}|X{X}|tilt{tilt}"] = res
+    P(f"  hazard {h_year:.0%}/an, perte à la mort {X:+.0%}, {'hazard ∝ volatilité' if tilt else 'hazard uniforme'} : "
+      + ", ".join(f"{g} {v*100:+.1f} pts/an vs World" for g, v in res.items()))
+RESULTS["survivorship"] = SURV
+
 # Où étaient les 4 traders copiés à la date de sélection (fin 2023) ?
 P("\nRang des 4 traders copiés au 2023-12 (L=24, gain) :")
 T = pd.Period("2023-12", "M")
-win = eligible(T, 24)
+win = eligible(T, 24) if T in months else None
+if win is None:
+    T = months[-1]
+    win = eligible(T, 24)
 m = metrics(win, T, 24)
 m["pct_gain"] = m["gain"].rank(pct=True)
 m["pct_alpha"] = m["alpha"].rank(pct=True)
