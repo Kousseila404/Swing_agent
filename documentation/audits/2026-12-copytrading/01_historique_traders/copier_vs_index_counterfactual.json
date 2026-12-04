@@ -1,0 +1,84 @@
+{
+ "leandrool": {
+  "weight_on_first_month": 0.7892410371804363,
+  "months": [
+   "2025-01",
+   "2025-02"
+  ],
+  "copier_multiple_usd": 1.1393569131832797,
+  "index_multiple_same_flows": {
+   "URTH": 1.3111031117480605,
+   "SPY": 1.2789159588747328,
+   "QQQ": 1.3200405739886198,
+   "IWN": 1.298154715498729,
+   "DFNS.L": 1.5883162011948404
+  },
+  "copier_multiple_eur_approx": 1.0974609588788005,
+  "VWCE_multiple_eur_same_flows": 1.261737592034061,
+  "copier_value_usd": 1771.7,
+  "counterfactual_URTH_value_usd": 2038.765338768234,
+  "shortfall_vs_URTH_usd": -267.0653387682339
+ },
+ "FundManagerZech": {
+  "weight_on_first_month": 0.4384734921486757,
+  "months": [
+   "2025-07",
+   "2025-08"
+  ],
+  "copier_multiple_usd": 1.1301333333333334,
+  "index_multiple_same_flows": {
+   "URTH": 1.1958165810756223,
+   "SPY": 1.197304825166822,
+   "QQQ": 1.2093344538005373,
+   "IWN": 1.3336752587009113,
+   "DFNS.L": 1.0193430758996525
+  },
+  "copier_multiple_eur_approx": 1.2095033398517405,
+  "VWCE_multiple_eur_same_flows": 1.2733301871948233,
+  "copier_value_usd": 1695.2,
+  "counterfactual_URTH_value_usd": 1793.7248716134334,
+  "shortfall_vs_URTH_usd": -98.52487161343333
+ },
+ "robchamow": {
+  "weight_on_first_month": 0.041928066344647165,
+  "months": [
+   "2024-09",
+   "2024-10"
+  ],
+  "copier_multiple_usd": 1.24065,
+  "index_multiple_same_flows": {
+   "URTH": 1.3181391818500017,
+   "SPY": 1.319200220830686,
+   "QQQ": 1.3926466799177262,
+   "IWN": 1.289182127756467,
+   "DFNS.L": 1.6901910447319932
+  },
+  "copier_multiple_eur_approx": 1.282527643969054,
+  "VWCE_multiple_eur_same_flows": 1.355159462676318,
+  "copier_value_usd": 1240.65,
+  "counterfactual_URTH_value_usd": 1318.1391818500017,
+  "shortfall_vs_URTH_usd": -77.48918185000161
+ },
+ "petelu": {
+  "weight_on_first_month": 0.12863179178779674,
+  "months": [
+   "2025-07",
+   "2025-08"
+  ],
+  "copier_multiple_usd": 1.1270834731101378,
+  "index_multiple_same_flows": {
+   "URTH": 1.1920708218302678,
+   "SPY": 1.1888461491410574,
+   "QQQ": 1.2003483266630994,
+   "IWN": 1.3268363692409344,
+   "DFNS.L": 1.0126479750423938
+  },
+  "copier_multiple_eur_approx": 1.1966016024720176,
+  "VWCE_multiple_eur_same_flows": 1.2551023180735175,
+  "copier_value_usd": 1175.92,
+  "counterfactual_URTH_value_usd": 1243.7232505401732,
+  "shortfall_vs_URTH_usd": -67.80325054017317
+ },
+ "_total_shortfall_vs_URTH_usd": -510.88264277184203,
+ "_method": "Hypoth\u00e8se : suivi copieur \u2248 trader (v\u00e9rifi\u00e9 sur 2 semaines, \u00e9cart \u22640,6 pt). Le multiple r\u00e9el valeur/financement est reproduit par un d\u00e9p\u00f4t unique r\u00e9parti entre deux mois adjacents (date effective) ; le contrefactuel applique les m\u00eames dates \u00e0 l'indice. Approximation : les vraies dates/montants de d\u00e9p\u00f4ts ne sont pas expos\u00e9s par l'API."
+}
