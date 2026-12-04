@@ -50,6 +50,9 @@ for c, n in NAMES.items():
 # Contrôle qualité : mois extrêmes (rendement pondéré dans le temps d'eToro, pas de levier caché > 100 %)
 EXTREME = (R.abs() > 1.0).sum().sum()
 R = R.clip(lower=-1.0)  # aucun rendement mensuel < -100 %
+if "--winsor" in sys.argv:  # robustesse : mois bornés à ±50 % (comptes minuscules / dépôts mal traités)
+    R = R.clip(-0.5, 0.5)
+    UNIV = f"{UNIV}_winsor"
 
 months = R.index
 
