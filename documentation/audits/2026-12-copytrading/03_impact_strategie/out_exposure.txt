@@ -1,0 +1,102 @@
+Copies 5884.80 (positions 5774.32 + cash copies 96.78) ; VWCE 3033.85 ; cash USD 1086.42 ; total Trading 10005.07 ; + EUR 1468.77 -> 11473.84
+
+== Classes dans les copies (USD, % des copies) ==
+EQ        5339.18  90.7 %
+CRYPTO     252.11   4.3 %
+FX         157.73   2.7 %
+MM         139.86   2.4 %
+ETF_EQ      28.89   0.5 %
+cash copies 96.78 1.6 %
+
+== Part risquée du compte (USD) ==
+1 360 € en VWCE: total 11474 ; actions 9871 = 86.0 % ; crypto 252 = 2.2 % ; actions+crypto 88.2 % ; défensif 1351 = 11.8 % ; dont copies dans actions 54 %
+1 360 € en XEON: total 11474 ; actions 8402 = 73.2 % ; crypto 252 = 2.2 % ; actions+crypto 75.4 % ; défensif 2820 = 24.6 % ; dont copies dans actions 64 %
+Trading seul (hors EUR) : actions 84.0 % ; crypto 2.5 %
+
+== Top 15 titres (exposition, % des copies, % compte Trading) ==
+RR.L       381.99   6.5 %   3.8 % n= 32 Industrie (défense/aéro) / Royaume-Uni / petelu
+META       321.70   5.5 %   3.2 % n= 77 Communication / États-Unis / leandrool,robchamow
+KOG.OL     289.88   4.9 %   2.9 % n=  5 Industrie (défense/aéro) / Norvège / petelu
+UBER       280.99   4.8 %   2.8 % n= 59 Industrie (transport) / États-Unis / leandrool,robchamow
+GOOG       262.65   4.5 %   2.6 % n= 78 Communication / États-Unis / leandrool,robchamow
+NAS.OL     245.59   4.2 %   2.5 % n= 23 Industrie (compagnie aérienne) / Norvège / petelu
+AMZN       241.69   4.1 %   2.4 % n= 34 Conso. discrétionnaire / États-Unis / leandrool,robchamow
+RHM.DE     222.86   3.8 %   2.2 % n=  9 Industrie (défense/aéro) / Allemagne / petelu
+BTC        218.68   3.7 %   2.2 % n=121 Crypto / Crypto / FundManagerZech,leandrool,robchamow
+BHF        191.39   3.3 %   1.9 % n= 20 Finance (assurance) / États-Unis / FundManagerZech
+GFC.PA     171.39   2.9 %   1.7 % n= 18 Immobilier / France / FundManagerZech
+AUDUSD     157.73   2.7 %   1.6 % n=  1 Devises (CFD) / Devises / FundManagerZech
+MSFT       154.02   2.6 %   1.5 % n= 50 Technologie / États-Unis / leandrool,robchamow
+IB01.L     139.86   2.4 %   1.4 % n=  1 Monétaire (T-bills USD) / Monétaire / leandrool
+0390.HK    132.00   2.2 %   1.3 % n= 20 Industrie (BTP) / Chine / FundManagerZech
+Top 10 = 2657 $ = 45.2 % des copies ; 26.6 % du compte Trading ; 63 instruments
+Nombre effectif de lignes (1/HHI) dans les copies : 33.9
+
+== Secteurs (poche actions des copies) vs ACWI approx ==
+Industrie                    copies  33.6 %  ACWI ≈  10.8 %  écart  +22.8
+Conso. discrétionnaire       copies  15.1 %  ACWI ≈  10.2 %  écart   +4.9
+Communication                copies  14.9 %  ACWI ≈   8.6 %  écart   +6.3
+Technologie                  copies  13.1 %  ACWI ≈  26.5 %  écart  -13.4
+Finance                      copies   9.7 %  ACWI ≈  17.0 %  écart   -7.3
+Immobilier                   copies   4.1 %  ACWI ≈   1.9 %  écart   +2.2
+Services aux collectivités   copies   3.1 %  ACWI ≈   2.6 %  écart   +0.5
+Santé                        copies   3.0 %  ACWI ≈   8.8 %  écart   -5.8
+Conso. de base               copies   1.8 %  ACWI ≈   5.3 %  écart   -3.5
+Matériaux                    copies   1.7 %  ACWI ≈   3.5 %  écart   -1.8
+Énergie                      copies   0.0 %  ACWI ≈   3.6 %  écart   -3.6
+-- sous-thèmes --
+  Industrie (défense/aéro)            17.4 %
+  Conso. discrétionnaire              15.1 %
+  Communication                       14.9 %
+  Technologie                         12.4 %
+  Industrie (transport)                5.2 %
+  Finance (paiements)                  4.8 %
+  Industrie (compagnie aérienne)       4.6 %
+  Immobilier                           4.1 %
+  Finance (assurance)                  3.6 %
+  Industrie (BTP)                      3.1 %
+  Services aux collectivités           3.1 %
+  Santé                                3.0 %
+  Conso. de base                       1.8 %
+  Industrie (transport maritime)       1.8 %
+  Matériaux                            1.7 %
+  Industrie (services)                 1.6 %
+  Finance                              1.3 %
+  Technologie (proxy bitcoin)          0.7 %
+
+== Pays (poche actions des copies) vs ACWI approx ==
+États-Unis        50.6 %  ACWI ≈  63.5 %
+Norvège           10.0 %  ACWI ≈   0.1 %
+Chine              8.1 %  ACWI ≈   3.0 %
+France             7.4 %  ACWI ≈   2.4 %
+Royaume-Uni        7.1 %  ACWI ≈   3.2 %
+Allemagne          4.2 %  ACWI ≈   2.1 %
+Brésil             2.8 %  ACWI ≈   0.5 %
+Émirats/Chine      2.4 %  ACWI ≈   0.0 %
+Taïwan             2.2 %  ACWI ≈   2.2 %
+Israël             1.9 %  ACWI ≈   0.2 %
+Italie             1.9 %  ACWI ≈   0.7 %
+Pays-Bas           0.8 %  ACWI ≈   1.1 %
+Japon              0.7 %  ACWI ≈   4.9 %
+Corée              0.1 %  ACWI ≈   1.2 %
+
+== Devise de cotation (toutes positions copies, hors cash) ==
+USD    65.9 %
+EUR    11.6 %
+NOK     9.0 %
+HKD     6.5 %
+GBX     6.5 %
+JPY     0.6 %
+
+== Chevauchement : 81.4 % de la poche actions des copies est dans le FTSE All-World (estimation)
+Recouvrement de poids (Σ min) poche actions copies vs FTSE AW ≈ 18.8 % -> active share ≈ 81 %
+Poche actions TOTALE (copies + VWCE + 1 360 €) : part VWCE 46 % ; recouvrement ≈ 56 % ; active share ≈ 44 %
+Poche actions TOTALE (copies + VWCE) : part VWCE 36 % ; recouvrement ≈ 48 % ; active share ≈ 52 %
+
+== Par copie ==
+leandrool: valeur 1764 ; positions 540 ; instruments 25 ; taille médiane position 2.41 $ ; classes {MM:8%, EQ:84%, CRYPTO:6%, ETF_EQ:2%} ; top5 [('META', 10.4), ('IB01.L', 7.9), ('GOOG', 7.9), ('BTC', 6.3), ('AMZN', 6.1)] ; top secteurs [('Technologie', 20), ('Communication', 18), ('Conso. discrétionnaire', 13)]
+FundManagerZech: valeur 1695 ; positions 200 ; instruments 24 ; taille médiane position 8.97 $ ; classes {EQ:90%, CRYPTO:5%, FX:9%} ; top5 [('BHF', 11.3), ('GFC.PA', 10.1), ('AUDUSD', 9.3), ('0390.HK', 7.8), ('YALA', 7.6)] ; top secteurs [('Conso. discrétionnaire', 14), ('Finance (assurance)', 11), ('Immobilier', 10)]
+robchamow: valeur 1236 ; positions 205 ; instruments 18 ; taille médiane position 4.37 $ ; classes {EQ:95%, CRYPTO:4%} ; top5 [('UBER', 15.7), ('META', 11.3), ('AMZN', 10.9), ('GOOG', 10.0), ('NVDA', 7.8)] ; top secteurs [('Conso. discrétionnaire', 29), ('Communication', 28), ('Technologie', 20)]
+petelu: valeur 1176 ; positions 73 ; instruments 7 ; taille médiane position 4.54 $ ; classes {EQ:98%, CRYPTO:0%} ; top5 [('RR.L', 32.5), ('KOG.OL', 24.6), ('NAS.OL', 20.9), ('RHM.DE', 18.9), ('MU', 0.6)] ; top secteurs [('Industrie (défense/aéro)', 76), ('Industrie (compagnie aérienne)', 21), ('Technologie', 1)]
+
+Tailles de position : médiane 3.72 $ ; <1 $ : 85 ; <5 $ : 654 ; <10 $ : 899 ; max 139.86
