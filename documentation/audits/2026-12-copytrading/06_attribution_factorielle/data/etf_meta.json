@@ -1,0 +1,218 @@
+{
+ "URTH": {
+  "name": "MSCI World (USD)",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "ACWI": {
+  "name": "MSCI ACWI",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "SPY": {
+  "name": "S&P 500",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "QQQ": {
+  "name": "Nasdaq-100",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "IWD": {
+  "name": "Russell 1000 Value",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "IWF": {
+  "name": "Russell 1000 Growth",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "IWN": {
+  "name": "Russell 2000 Value",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "IWO": {
+  "name": "Russell 2000 Growth",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "EFA": {
+  "name": "MSCI EAFE",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "SCZ": {
+  "name": "MSCI EAFE Small Cap",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "DLS": {
+  "name": "WisdomTree Intl SmallCap Dividend (small value intl)",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "EEM": {
+  "name": "MSCI EM",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "BIL": {
+  "name": "T-bills 1-3 mois",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "XLE": {
+  "name": "Énergie US",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "XLF": {
+  "name": "Finance US",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "MCHI": {
+  "name": "MSCI China",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "GDX": {
+  "name": "Mines d'or",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "BTC-USD": {
+  "name": "Bitcoin",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "ITA": {
+  "name": "Défense/aéro US",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "PPA": {
+  "name": "Défense/aéro US (Invesco)",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "DFNS.L": {
+  "name": "VanEck Defense UCITS",
+  "currency": "USD",
+  "first": "2023-03-31",
+  "last": "2026-12-31"
+ },
+ "EUAD": {
+  "name": "Select STOXX Europe Aerospace & Defense",
+  "currency": "USD",
+  "first": "2024-10-31",
+  "last": "2026-12-31"
+ },
+ "JETS": {
+  "name": "Compagnies aériennes (US Global Jets)",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "BDRY": {
+  "name": "Breakwave Dry Bulk (fret vrac)",
+  "currency": "USD",
+  "first": "2018-03-31",
+  "last": "2026-12-31"
+ },
+ "DAC": {
+  "name": "Danaos (porte-conteneurs)",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "GSL": {
+  "name": "Global Ship Lease",
+  "currency": "USD",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "ZIM": {
+  "name": "ZIM Integrated",
+  "currency": "USD",
+  "first": "2021-01-31",
+  "last": "2026-12-31"
+ },
+ "RHM.DE": {
+  "name": "Rheinmetall",
+  "currency": "EUR",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "BA.L": {
+  "name": "BAE Systems",
+  "currency": "GBP",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "SAF.PA": {
+  "name": "Safran",
+  "currency": "EUR",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "LDO.MI": {
+  "name": "Leonardo",
+  "currency": "EUR",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "HO.PA": {
+  "name": "Thales",
+  "currency": "EUR",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "SAAB-B.ST": {
+  "name": "Saab",
+  "currency": "SEK",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "AIR.PA": {
+  "name": "Airbus",
+  "currency": "EUR",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "RR.L": {
+  "name": "Rolls-Royce",
+  "currency": "GBP",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ },
+ "KOG.OL": {
+  "name": "Kongsberg Gruppen",
+  "currency": "NOK",
+  "first": "2015-12-31",
+  "last": "2026-12-31"
+ }
+}
