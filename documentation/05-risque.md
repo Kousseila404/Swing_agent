@@ -23,11 +23,14 @@ snapshot `etoro_sync`. Aucun score TITAN.
 Un contrôle réseau indisponible (secteur, résultats, corrélation) donne
 WARN « non vérifié », jamais GO.
 
-## Stratégie cœur-satellite
+## Stratégie du compte réel (ADR-024, 2026-12-03)
 
-Stop catastrophe −35 % par ligne ; pas de TP ni de trailing ; critères
-d'arrêt du satellite calculés chaque jour par `adr022_monitor`
-(voir [02-strategie.md](02-strategie.md)).
+Aucun stop, aucun TP, aucune règle de timing : le risque est piloté par la
+**répartition** (≈ 80 % VWCE / ≈ 20 % cash USD, réserve mariage en XEON) et
+par le fait de **ne pas vendre** pendant une baisse. Baisse historique possible
+de la poche actions : −40 à −50 % (voir [02-strategie.md](02-strategie.md)).
+Les supports UCITS (VWCE.DE, VWRA.L, XDEW.DE, XEON.DE) sont dans `ETF_BROAD`.
+`adr022_monitor` est désactivé (ADR-022 ne régit plus que le paper Alpaca gelé).
 
 ---
 

@@ -134,3 +134,37 @@ sont le déploiement continu).
   voir [06-operations.md](06-operations.md)).
 - **Reste côté utilisateur** : clés API eToro (sinon ingestion via le
   connecteur) ; décision sur la structure copy-trading / cash EUR.
+
+## 2026-12-02/03 — Recherche stratégie 6 agents → ADR-024 (compte réel)
+- L'utilisateur suspend ADR-023 avant exécution et remet tout en cause.
+  Profil recueilli : compte-titres France, ≈ 4 100 $ + 1 220 €, 140 €/mois,
+  mariage dans ≈ 2 ans (montant inconnu, peut-être nul), −25 % max sur l'argent
+  du mariage, −40/−50 % acceptés sur le reste ; LEP/Livret A écartés.
+- 4 chercheurs (allocation, contrôle du risque, facteurs, implémentation
+  eToro/fiscalité) + validateur statistique + revue pré-trade :
+  [audits/2026-12-strategie/](audits/2026-12-strategie/README.md).
+- Découvertes clés : **RSP et tous les ETF US sont des CFD** sur ce compte UE ;
+  PFU 2026 = 31,4 % ; aucune règle de timing ne bat une allocation fixe après
+  impôt ; satellite de 30 titres tué par les frais ; aucun tilt factoriel démontré.
+- **ADR-024** : 80 % VWCE.DE / 20 % coussin, apports 140 €/mois en XEON jusqu'à
+  fin 2028, revue décembre 2027. Amendement de l'utilisateur : le coussin reste
+  en **cash USD rémunéré 3 %** plutôt qu'en XEON.
+- **Exécution 2026-12-03 (16h-16h50 Paris)** : 16 positions directes clôturées
+  (INCY, FMX, DRH, CF, NEM, EQT, CNC, HRTG, PSX ×4, MU, NUTX, ERO, BNP.PA),
+  net réalisé ≈ −50 $ ; 0992.HK et KMAR.OL en attente d'ouverture ; SAGE CVR
+  (valeur 0) laissé. Cash Trading ≈ 4 026 $. Achat VWCE reporté au 12-04
+  (Xetra fermé).
+- Rangement : `adr022_monitor` désactivé (run_titan étape 6) ; check sentinel
+  `adr022_criteria` rattaché aux contrôles Alpaca ; `02-strategie.md` réécrit ;
+  VWCE/XEON ajoutés à `ETF_BROAD` du garde-fou pré-trade (sinon BLOCK « action > 8 % »).
+- Permissions Claude élargies (`.claude/settings.local.json`) ; seules les
+  exécutions d'ordres eToro demandent encore une confirmation.
+
+## État au 2026-12-04 03:00 Paris
+- eToro réel : actions directes clôturées sauf 0992.HK / KMAR.OL (ordres en
+  attente) ; ≈ 4 026 $ de cash Trading à 3 % ; 1 220 € sur le compte Cash EUR ;
+  copy-trading inchangé (hors périmètre).
+- **Prochaine étape** : 2026-12-04 09:35 Paris (rappel programmé) — achat
+  VWCE.DE ≈ 3 040 $ (go explicite) ; l'utilisateur passe l'ordre VWCE de
+  1 220 € en EUR dans l'app.
+

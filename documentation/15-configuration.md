@@ -76,7 +76,7 @@ Après modification d'une valeur lue par l'API, `make redeploy`. Les crons relis
 
 | Constante / module | Variable d'env | Défaut | Note |
 |---|---|---|---|
-| `config.STRATEGY_MODE` | `STRATEGY_MODE` | `core_satellite` (était `basket` avant 2026-12-02) | `basket` \| `legacy` \| **`core_satellite`** (ADR-022, valeur prod au 2026-11-20) |
+| `config.STRATEGY_MODE` | `STRATEGY_MODE` | `core_satellite` (était `basket` avant 2026-12-02) | `basket` \| `legacy` \| **`core_satellite`** (ADR-022) — ne concerne que le **paper Alpaca gelé** ; le compte réel suit ADR-024 (manuel, sans variable) |
 | `config.BASKET_MAX_PER_SECTOR` | `BASKET_MAX_PER_SECTOR` | `0` | plafond par secteur dans `compute_ranks` (0 = off) |
 | `_scoring.ACTIVE_WEIGHT_PROFILE` | `TITAN_WEIGHT_PROFILE` | `v14_1` | prod : `equal_7` (info/UI seulement en cœur-satellite) ; `v15_value_quality` disponible mais **réfuté** |
 | `auto_approve.RISK_MIN_BASKET` | `AUTO_APPROVE_RISK_MIN_BASKET` | `10` | plancher « Bilan » en mode basket (pilier Risk = solidité du bilan) |

@@ -2,15 +2,19 @@
 
 Par ordre de valeur attendue sur le PnL, avec le critère de « fini ».
 
-> ✅ **À jour au 2026-12-02** — priorités actuelles (eToro seul, argent réel) ; les sections « Court terme »
+> ✅ **À jour au 2026-12-04** — priorités actuelles (eToro seul, argent réel, ADR-024) ; les sections « Court terme »
 > et suivantes plus bas datent de l'ère basket/Alpaca et sont conservées pour l'historique.
 >
-> 1. **2026-12-03** : exécuter le plan ADR-023 (audit §9) — 13 clôtures + RSP ≈ 70 %, journaliser, écrire `data/etoro/strategy_targets.json`.
-> 2. **2027-01-04** : premier rebalance satellite (30 titres, ordres par `instrumentId`).
-> 3. **Phase 2** (audit §4) : snapshot eToro historisé chaque jour, page « Aujourd'hui » (actions à décider, perf vs RSP/SPY, concentration copy incluse), bouton « Vérifier un ordre », sauvegardes hors VPS + test de restauration.
+> 1. ~~2026-12-03 : clôturer les actions directes~~ ✅ 16 clôtures faites (0992.HK, KMAR.OL en attente d'ouverture).
+> 2. **2026-12-04** : achat VWCE.DE ≈ 80 % (ordre USD via Claude + ordre EUR de 1 220 € par l'utilisateur dans l'app).
+> 3. **Chaque mois jusqu'à fin 2028** : 140 € → XEON.DE en euros. **Décembre 2027** : revue du besoin mariage.
+> 4. **Avant le 31/12/2026** : vérifier que toutes les clôtures sont faites dans l'année ; préparer 3916 ×2, 2074, 2047.
+> 5. **Phase 2** (audit §4) : snapshot eToro historisé chaque jour, page « Aujourd'hui » (actions à décider, perf vs RSP/SPY, concentration copy incluse), bouton « Vérifier un ordre », sauvegardes hors VPS + test de restauration.
 > 4. **Phase 3** : retirer ou étiqueter « sans edge » tout ce qui vient de TITAN / prix cible / buy_signal dans l'UI et Telegram ; bloquer la calibration sur données rétro-remplies.
 > 5. **Phase 4** : archiver le code mort (≈ 18 k lignes, ADR à écrire), pre-commit dans l'auto-sync.
 
+> 🧭 **2026-12-03 — ADR-024** : recherche 6 agents ([audits/2026-12-strategie/](audits/2026-12-strategie/README.md)), le compte réel passe à 80 % VWCE / 20 % coussin ; ADR-022/023 abandonnés pour le réel (RSP = CFD).
+>
 > 🧭 **2026-11-20 — compte paper en cœur-satellite (ADR-022)** : 70 % RSP + 30 % momentum 12-1, paramètres figés 24 mois ; recherche : rapport supprimé le 2026-12-02 (git 3277ae1). Prochaine brique utile : univers S&P 500 point-in-time avec délistés.
 >
 > 🔎 **2026-12-02 — audit complet 10 agents** : voir [audits/2026-12-02-audit-complet.md](audits/2026-12-02-audit-complet.md) — recadrage eToro seul (argent réel), Alpaca mis de côté ; plan Phase 0→4. Les audits antérieurs ont été supprimés (historique git).

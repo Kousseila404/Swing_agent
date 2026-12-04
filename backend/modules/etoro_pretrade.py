@@ -58,6 +58,8 @@ MIN_ORDER_USD = 10.0        # minimum eToro sur actions
 ETF_BROAD = frozenset({
     "RSP", "SPY", "VOO", "IVV", "VTI", "ITOT", "SPLG", "QQQ", "VT", "ACWI",
     "URTH", "IWDA.L", "CSPX.L", "VUSA.L", "EUNL.DE", "SXR8.DE",
+    # ADR-024 (2026-12-03) : supports UCITS réels du compte eToro.
+    "VWCE.DE", "VWRA.L", "XDEW.DE", "XEON.DE",
 })
 
 # Secteurs des lignes hors `universe.json` (actions non US / small caps).
