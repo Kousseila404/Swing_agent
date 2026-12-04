@@ -1,0 +1,84 @@
+{
+ "_source": "execute-read GET /api/v2/portfolios/{username}/gain/daily?minDate=..&maxDate=.. (route publique), 2026-12-04 ~16:50Z ; totalGain = gain compos\u00e9 sur la fen\u00eatre. Zech 2025-08-20 recalcul\u00e9 \u00e0 partir des gains quotidiens de la fen\u00eatre 2025-08-01..31.",
+ "windows": {
+  "petelu": {
+   "2025-07-08": {
+    "minDate": "2025-07-08",
+    "maxDate": "2025-07-31",
+    "totalGain": 0.078474
+   },
+   "2025-09-06": {
+    "minDate": "2025-09-06",
+    "maxDate": "2025-09-30",
+    "totalGain": 0.072725
+   },
+   "_check_2025-08-01_09-05": {
+    "minDate": "2025-08-01",
+    "maxDate": "2025-09-05",
+    "totalGain": 0.024419
+   }
+  },
+  "robchamow": {
+   "2024-07-05": {
+    "minDate": "2024-07-05",
+    "maxDate": "2024-07-31",
+    "totalGain": -0.039234
+   }
+  },
+  "FundManagerZech": {
+   "2023-12-06": {
+    "minDate": "2023-12-06",
+    "maxDate": "2023-12-31",
+    "totalGain": 0.01488
+   },
+   "2025-06-05": {
+    "minDate": "2025-06-05",
+    "maxDate": "2025-06-30",
+    "totalGain": 0.022955
+   },
+   "2025-08-20": {
+    "minDate": "2025-08-20",
+    "maxDate": "2025-08-31",
+    "totalGain": 0.022366
+   },
+   "_check_2025-08-01_31": {
+    "minDate": "2025-08-01",
+    "maxDate": "2025-08-31",
+    "totalGain": 0.056028
+   }
+  },
+  "leandrool": {
+   "2023-12-02": {
+    "minDate": "2023-12-02",
+    "maxDate": "2023-12-31",
+    "totalGain": 0.04411
+   },
+   "2024-05-28": {
+    "minDate": "2024-05-28",
+    "maxDate": "2024-05-31",
+    "totalGain": -0.027648
+   },
+   "2024-10-04": {
+    "minDate": "2024-10-04",
+    "maxDate": "2024-10-31",
+    "totalGain": 0.022381
+   },
+   "2025-06-05": {
+    "minDate": "2025-06-05",
+    "maxDate": "2025-06-30",
+    "totalGain": 0.037415
+   },
+   "2025-07-01": {
+    "minDate": "2025-07-01",
+    "maxDate": "2025-07-31",
+    "totalGain": 0.0143,
+    "_note": "= mois complet (gain mensuel)"
+   },
+   "2025-09-08": {
+    "minDate": "2025-09-08",
+    "maxDate": "2025-09-30",
+    "totalGain": 0.022725
+   }
+  }
+ }
+}
