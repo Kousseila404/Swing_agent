@@ -338,11 +338,11 @@ RESULTS["user_rule"] = RULE
 P("\n\n##### Borne du biais du survivant (morts simulées)")
 
 
-def surv_sim(h_year, X, tilt, L=24, Hh=12, reps=10, seed=7):
+def surv_sim(h_year, X, tilt, L=24, Hh=12, reps=10, seed=7, metric="gain"):
     """chaque membre d'une cohorte meurt au mois k ~ géométrique(h mensuel) ; rendement X ce mois-là,
     puis sort du portefeuille. tilt=True : hazard proportionnel au rang de volatilité (moyenne h)."""
     rng = np.random.default_rng(seed)
-    acc = {"Q5": [], "ALL": [], "TOP10": [], "RULE10": []}
+    acc = {"Q5": [], "Q1": [], "ALL": [], "TOP10": [], "RULE10": []}
     for rep in range(reps):
         ports = {}
         for T in FORM:
@@ -365,10 +365,10 @@ def surv_sim(h_year, X, tilt, L=24, Hh=12, reps=10, seed=7):
                     arr[k[j] - 1, j] = X
                     arr[k[j]:, j] = np.nan
             fut = pd.DataFrame(arr, index=fut.index, columns=fut.columns)
-            s = m["gain"]
+            s = m[metric]
             qq = quint(s)
-            rule = m[m["vol"] <= V5]["gain"].sort_values(ascending=False).index[:10]
-            for g, mem in {"Q5": qq.index[qq == 5], "ALL": s.index,
+            rule = m[m["vol"] <= V5][metric].sort_values(ascending=False).index[:10]
+            for g, mem in {"Q5": qq.index[qq == 5], "Q1": qq.index[qq == 1], "ALL": s.index,
                            "TOP10": s.sort_values(ascending=False).index[:10], "RULE10": rule}.items():
                 ports.setdefault(g, {})[str(T)] = fut[mem].mean(axis=1)
         for g, v in ports.items():
@@ -384,7 +384,48 @@ for h_year, X, tilt in [(0.0, 0.0, False), (0.05, -0.5, False), (0.10, -0.5, Fal
     SURV[f"h{h_year:.2f}|X{X}|tilt{tilt}"] = res
     P(f"  hazard {h_year:.0%}/an, perte à la mort {X:+.0%}, {'hazard ∝ volatilité' if tilt else 'hazard uniforme'} : "
       + ", ".join(f"{g} {v*100:+.1f} pts/an vs World" for g, v in res.items()))
+P("  -- même simulation, tri sur l'alpha 36 mois, détention 24 mois (le seul signal de persistance du §2) :")
+for h_year, X, tilt in [(0.0, 0.0, False), (0.10, -0.5, False), (0.10, -0.5, True), (0.20, -0.5, True), (0.20, -1.0, True)]:
+    res = surv_sim(h_year, X, tilt, L=36, Hh=24, reps=1 if h_year == 0 else 10, metric="alpha")
+    SURV[f"alpha36|h{h_year:.2f}|X{X}|tilt{tilt}"] = res
+    P(f"  hazard {h_year:.0%}/an, perte {X:+.0%}, {'∝ vol' if tilt else 'uniforme'} : "
+      + ", ".join(f"{g} {v*100:+.1f}" for g, v in res.items()) + f" ; Q5−Q1 {100*(res['Q5']-res['Q1']):+.1f} pts/an")
 RESULTS["survivorship"] = SURV
+
+# Décomposition du signal alpha (L36/H24) : alpha CAPM de l'écart Q5−Q1, et filtre vol <= V5 (traders copiables)
+P("\n##### Signal alpha 36 mois -> 24 mois : décomposition")
+for lab, filt in (("tous", None), ("vol<=V5", lambda m: m["vol"] <= V5)):
+    if filt is None:
+        ports, sizes = build_cohorts(36, "alpha", 24)
+    else:
+        # quintiles à l'intérieur du sous-univers peu volatil
+        ports, sizes = {}, []
+        for T in FORM:
+            win = eligible(T, 36)
+            if win is None or win.shape[1] < 25:
+                continue
+            m = metrics(win, T, 36)
+            m = m[filt(m)]
+            if len(m) < 25:
+                continue
+            i = months.get_loc(T)
+            fut = R.iloc[i + 1: i + 25]
+            if fut.empty:
+                continue
+            qq = quint(m["alpha"])
+            sizes.append((str(T), len(m)))
+            for g, mem in {"Q1": qq.index[qq == 1], "Q5": qq.index[qq == 5], "ALL": m.index,
+                           "TOP10": m["alpha"].sort_values(ascending=False).index[:10]}.items():
+                ports.setdefault(g, {})[str(T)] = fut[mem].mean(axis=1)
+        ports = {g: pd.DataFrame(v) for g, v in ports.items()}
+    ser = calendar(ports)
+    d = (ser["Q5"] - ser["Q1"]).dropna()
+    a_, b_, se_, t_, n_ = nw_capm(d.values, (W.reindex(d.index) - RF.reindex(d.index)).values, 24)
+    tab = summarize(ser, 24, lab)
+    P(f"  [{lab}] {len(sizes)} cohortes, éligibles médian {int(np.median([s for _, s in sizes]))} ; "
+      f"Q5−Q1 alpha CAPM {a_*1200:+.1f} %/an (t NW {t_:+.2f}), beta de l'écart {b_:+.2f}")
+    P(tab[["ann_ret", "ex_world", "t_ex", "alpha", "t_alpha", "beta", "n"]].round(3).to_string())
+    RESULTS[f"alpha_signal_{lab}"] = dict(spread_alpha=a_ * 12, t=t_, beta=b_, table=tab.round(4).to_dict(orient="index"))
 
 # Où étaient les 4 traders copiés à la date de sélection (fin 2023) ?
 P("\nRang des 4 traders copiés au 2023-12 (L=24, gain) :")
