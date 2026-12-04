@@ -92,7 +92,9 @@ def gains(rank_file="rankings_pi_LastTwoYears.json", sub="gain", keep=lambda it:
     os.makedirs(os.path.join(RAW, sub), exist_ok=True)
     items = [it for it in json.load(open(os.path.join(RAW, rank_file)))["items"] if keep(it)]
     # les historiques longs d'abord (ce sont eux qui servent au walk-forward)
-    items.sort(key=lambda it: -(it.get("WeeksSinceRegistration") or 0))
+    # priorité : comptes actifs avant déc. 2021 (TenYearGain != FiveYearGain), puis ancienneté d'inscription
+    items.sort(key=lambda it: (abs((it.get("TenYearGain") or 0) - (it.get("FiveYearGain") or 0)) < 1e-6,
+                               -(it.get("WeeksSinceRegistration") or 0)))
     if os.environ.get("REVERSE"):  # second processus : parcourt la liste dans l'autre sens
         items = items[::-1]
     n = 0
