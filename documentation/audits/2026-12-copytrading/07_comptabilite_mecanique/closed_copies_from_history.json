@@ -1,0 +1,96 @@
+{
+ "_source": "execute-read GET /api/v1/trading/info/trade/history minDate=2023-11-01 pages 1-4 (pageSize 1000), 3 085 trades clos uniques, 2026-12-04 ~16:45Z. socialTradeId = identifiant de la copie. Les trades clos des 4 copies ACTIVES ne figurent pas dans cette route.",
+ "closed_copies": [
+  {
+   "mirror_id_socialTradeId": 9403986,
+   "n_closed_trades": 123,
+   "first_open": "2024-05-28T08:03",
+   "last_close": "2025-01-31T14:31",
+   "sum_netProfit_usd": 7.19,
+   "sum_fees_usd": -3.4,
+   "registration_lot_initialInvestment_usd": 47.2,
+   "registration_lot_n": 10
+  },
+  {
+   "mirror_id_socialTradeId": 9424618,
+   "n_closed_trades": 137,
+   "first_open": "2024-06-05T01:30",
+   "last_close": "2025-07-11T13:31",
+   "sum_netProfit_usd": 193.38,
+   "sum_fees_usd": -2.38,
+   "registration_lot_initialInvestment_usd": 32.46,
+   "registration_lot_n": 3
+  },
+  {
+   "mirror_id_socialTradeId": 9739626,
+   "n_closed_trades": 72,
+   "first_open": "2024-10-15T07:00",
+   "last_close": "2025-06-06T07:04",
+   "sum_netProfit_usd": -14.26,
+   "sum_fees_usd": -36.0,
+   "registration_lot_initialInvestment_usd": 884.34,
+   "registration_lot_n": 3
+  },
+  {
+   "mirror_id_socialTradeId": 9933693,
+   "n_closed_trades": 738,
+   "first_open": "2024-12-11T16:44",
+   "last_close": "2026-08-19T13:30",
+   "sum_netProfit_usd": 87.32,
+   "sum_fees_usd": 26.1,
+   "registration_lot_initialInvestment_usd": 3606.37,
+   "registration_lot_n": 167
+  },
+  {
+   "mirror_id_socialTradeId": 10134711,
+   "n_closed_trades": 340,
+   "first_open": "2025-02-08T15:56",
+   "last_close": "2026-03-09T01:30",
+   "sum_netProfit_usd": -10.35,
+   "sum_fees_usd": 2.52,
+   "registration_lot_initialInvestment_usd": 16.85,
+   "registration_lot_n": 4
+  },
+  {
+   "mirror_id_socialTradeId": 10161527,
+   "n_closed_trades": 101,
+   "first_open": "2025-02-18T14:30",
+   "last_close": "2025-06-05T13:31",
+   "sum_netProfit_usd": -14.08,
+   "sum_fees_usd": -0.19,
+   "registration_lot_initialInvestment_usd": 126.78,
+   "registration_lot_n": 22
+  },
+  {
+   "mirror_id_socialTradeId": 10567954,
+   "n_closed_trades": 512,
+   "first_open": "2025-07-07T13:47",
+   "last_close": "2026-04-29T13:48",
+   "sum_netProfit_usd": 24.26,
+   "sum_fees_usd": -32.8,
+   "registration_lot_initialInvestment_usd": 357.76,
+   "registration_lot_n": 127
+  },
+  {
+   "mirror_id_socialTradeId": 10567955,
+   "n_closed_trades": 148,
+   "first_open": "2025-07-07T13:47",
+   "last_close": "2025-12-16T14:48",
+   "sum_netProfit_usd": -2.05,
+   "sum_fees_usd": -1.31,
+   "registration_lot_initialInvestment_usd": 123.51,
+   "registration_lot_n": 29
+  },
+  {
+   "mirror_id_socialTradeId": 11090045,
+   "n_closed_trades": 833,
+   "first_open": "2026-01-08T20:38",
+   "last_close": "2026-08-19T13:30",
+   "sum_netProfit_usd": -33.6,
+   "sum_fees_usd": -2.39,
+   "registration_lot_initialInvestment_usd": 594.15,
+   "registration_lot_n": 155
+  }
+ ],
+ "direct_closed_trades": 81
+}
