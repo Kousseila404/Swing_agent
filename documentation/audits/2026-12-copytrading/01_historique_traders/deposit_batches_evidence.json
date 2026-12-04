@@ -1,0 +1,29 @@
+{
+ "_source": "mirror_positions_2026-12-04.json (positionId groupés par lots d'ids consécutifs) + get-my-positions-and-orders (scope=mirrorId, detail=full) pour les dates d'ouverture ; execute-read POST /api/v1/trading/info/aggregate-portfolio (mirrorLevel=totals) pour les financements.",
+ "_lecture": "Un lot de dizaines de positions ouvertes à la même milliseconde, au même cours, sur les mêmes titres que le trader détient déjà = ouverture de copie (« copier les positions ouvertes ») ou AJOUT DE FONDS à une copie existante. Les montants indiqués sont ceux des positions de ces lots ENCORE OUVERTES (une partie a été clôturée depuis) : ce sont des minorants des dépôts.",
+ "mirror_funding": {
+  "leandrool": {"mirrorDepositTotal": 1555.0, "mirrorWithdrawalTotal": 0.0},
+  "FundManagerZech": {"mirrorDepositTotal": 1500.0, "mirrorWithdrawalTotal": 0.0},
+  "robchamow": {"mirrorDepositTotal": 1000.0, "mirrorWithdrawalTotal": 0.0},
+  "petelu": {"mirrorDepositTotal": 1043.33, "mirrorWithdrawalTotal": 0.0}
+ },
+ "batches": {
+  "leandrool": [
+   {"first_id": 2568056425, "date": "2023-12-01T19:02Z", "nature": "ouverture de la copie (plus ancienne position encore ouverte, GOOG 1,50 $)"},
+   {"first_id": 3035134396, "date": "2025-06-05T13:51Z", "positions_open": 23, "invested_still_open_usd": 31.5, "nature": "ajout de fonds probable"},
+   {"first_id": 3056353947, "date": "2025-07-01T13:51Z", "positions_open": 38, "invested_still_open_usd": 52.8, "nature": "ajout de fonds probable"},
+   {"first_id": 3120489359, "date": "2025-09-08T11:54Z", "positions_open": 99, "symbols": 10, "invested_still_open_usd": 187.0, "nature": "ajout de fonds probable (même jour que petelu)"}
+  ],
+  "FundManagerZech": [
+   {"first_id": 2570169050, "date": "≈2023-12-04 (interpolation des ids)", "nature": "ouverture de la copie"},
+   {"first_id": 3107082901, "date": "≈2025-08-20/21", "positions_open": 9, "invested_still_open_usd": 50.3, "nature": "ajout de fonds possible"}
+  ],
+  "robchamow": [
+   {"first_id": 2759942551, "date": "2024-07-05T13:31Z", "nature": "ouverture de la copie (AXP) ; mirrorId 9495062 interpolé → 2024-07-04"}
+  ],
+  "petelu": [
+   {"first_id": 3062568155, "date": "2025-07-07T13:47Z", "positions_open": 27, "invested_still_open_usd": 192.0, "nature": "ouverture de la copie"},
+   {"first_id": 3120300248, "date": "2025-09-08T07:21Z", "positions_open": 31, "invested_still_open_usd": 407.5, "nature": "ajout de fonds probable"}
+  ]
+ }
+}
