@@ -495,5 +495,59 @@
    -606.1,
    -417.24
   ]
+ },
+ "plausible_interval_total": {
+  "gap_vs_urth_usd": [
+   -570.14,
+   -435.07
+  ],
+  "gap_vs_vwce_eur": [
+   -539.29,
+   -425.46
+  ],
+  "zech_range_usd": [
+   -155.6,
+   -135.15
+  ],
+  "zech_range_eur": [
+   -150.0,
+   -133.36
+  ]
+ },
+ "TWR": {
+  "leandrool": {
+   "trader_twr_usd": 0.783,
+   "copy_twr_usd_approx": 0.7553,
+   "copy_twr_eur_approx": 0.7608,
+   "urth_usd": 0.6301,
+   "vwce_eur": 0.6331,
+   "years": 3.0
+  },
+  "FundManagerZech": {
+   "trader_twr_usd": 0.5931,
+   "copy_twr_usd_approx": 0.5558,
+   "copy_twr_eur_approx": 0.5528,
+   "urth_usd": 0.6418,
+   "vwce_eur": 0.6331,
+   "years": 2.99
+  },
+  "robchamow": {
+   "trader_twr_usd": 0.2971,
+   "copy_twr_usd_approx": 0.2743,
+   "copy_twr_eur_approx": 0.2666,
+   "urth_usd": 0.3804,
+   "vwce_eur": 0.3773,
+   "years": 2.41,
+   "copy_twr_usd_exact": 0.2742
+  },
+  "petelu": {
+   "trader_twr_usd": 0.184,
+   "copy_twr_usd_approx": 0.1862,
+   "copy_twr_eur_approx": 0.287,
+   "urth_usd": 0.2009,
+   "vwce_eur": 0.301,
+   "years": 1.4,
+   "copy_twr_usd_from_sl_base": 0.1782
+  }
  }
 }
