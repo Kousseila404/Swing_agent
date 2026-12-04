@@ -1,0 +1,5 @@
+leandrool        n=540 inv= 1862.29 pnl=  -99.46 inv+pnl+cash= 1764.07 units*bid+cash= 1771.89 | résumé value=1772.33 invested=1555.0 openPnl=202.6 closedPnl=293.8 inv+closed=1848.80
+FundManagerZech  n=200 inv= 1810.42 pnl= -192.00 inv+pnl+cash= 1694.68 units*bid+cash= 1680.66 | résumé value=1695.72 invested=1500.0 openPnl=103.86 closedPnl=294.82 inv+closed=1794.82
+robchamow        n=205 inv= 1397.66 pnl= -162.97 inv+pnl+cash= 1236.11 units*bid+cash= 1240.42 | résumé value=1240.58 invested=1000.0 openPnl=230.2 closedPnl=388.7 inv+closed=1388.70
+petelu           n=73 inv= 1181.35 pnl=  -22.97 inv+pnl+cash= 1176.24 units*bid+cash= 1175.85 | résumé value=1176.17 invested=1043.33 openPnl=114.1 closedPnl=137.14 inv+closed=1180.47
+{'positionId': 3652623559, 'market': {'instrumentId': 7, 'symbol': 'AUDUSD'}, 'direction': 'long', 'units': 240.460089, 'invested': 15.93, 'pnl': -1.65, 'pnlPercent': -10.35}
