@@ -129,7 +129,7 @@ Mêmes fenêtres, du début de chaque copie au 2026-12-02 :
 
 **Lecture.**
 - leandrool est la seule copie qui bat l'indice **en rendement pondéré par le temps** : +75 % contre +63 %.
-- Elle perd pourtant ≈ 180 $ **en argent réel** : 81 % des fonds y sont arrivés entre juin et septembre 2025. Le trader a fait +0,6 % du 2025-09-08 au 2026-12-02, contre ≈ +17 % pour URTH.
+- Elle perd pourtant ≈ 180 $ **en argent réel** : 81 % des fonds y sont arrivés entre juin et septembre 2025. Le trader a fait +0,6 % du 2025-09-08 au 2026-12-02, contre +14,8 % pour URTH.
 - C'est le coût du calendrier des versements (01 §4.2), désormais chiffré sur flux exacts.
 
 ## 4. Écart de suivi copie / trader sur toute la durée (mission 3)

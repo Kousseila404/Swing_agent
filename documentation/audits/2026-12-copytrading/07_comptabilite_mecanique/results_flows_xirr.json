@@ -495,5 +495,97 @@
    -606.1,
    -417.24
   ]
+ },
+ "plausible_interval_total": {
+  "gap_vs_urth_usd": [
+   -570.14,
+   -435.07
+  ],
+  "gap_vs_vwce_eur": [
+   -539.29,
+   -425.46
+  ],
+  "zech_range_usd": [
+   -155.6,
+   -135.15
+  ],
+  "zech_range_eur": [
+   -150.0,
+   -133.36
+  ]
+ },
+ "TWR": {
+  "leandrool": {
+   "trader_twr_usd": 0.783,
+   "copy_twr_usd_approx": 0.7553,
+   "copy_twr_eur_approx": 0.7608,
+   "urth_usd": 0.6301,
+   "vwce_eur": 0.6331,
+   "years": 3.0
+  },
+  "FundManagerZech": {
+   "trader_twr_usd": 0.5931,
+   "copy_twr_usd_approx": 0.5558,
+   "copy_twr_eur_approx": 0.5528,
+   "urth_usd": 0.6418,
+   "vwce_eur": 0.6331,
+   "years": 2.99
+  },
+  "robchamow": {
+   "trader_twr_usd": 0.2971,
+   "copy_twr_usd_approx": 0.2743,
+   "copy_twr_eur_approx": 0.2666,
+   "urth_usd": 0.3804,
+   "vwce_eur": 0.3773,
+   "years": 2.41,
+   "copy_twr_usd_exact": 0.2742
+  },
+  "petelu": {
+   "trader_twr_usd": 0.184,
+   "copy_twr_usd_approx": 0.1862,
+   "copy_twr_eur_approx": 0.287,
+   "urth_usd": 0.2009,
+   "vwce_eur": 0.301,
+   "years": 1.4,
+   "copy_twr_usd_from_sl_base": 0.1782
+  }
+ },
+ "tracking_since_last_funds_change_exact": {
+  "leandrool": {
+   "since": "2025-09-08",
+   "years": 1.23,
+   "value_after_last_funds_change": 1837.79,
+   "copy_growth": 0.9815,
+   "trader_growth": 1.0064,
+   "tracking_total": -0.0247,
+   "tracking_per_year": -0.0201
+  },
+  "FundManagerZech": {
+   "since": "2025-08-20",
+   "years": 1.28,
+   "value_after_last_funds_change": 1632.43,
+   "copy_growth": 1.0609,
+   "trader_growth": 1.0695,
+   "tracking_total": -0.0081,
+   "tracking_per_year": -0.0063
+  },
+  "petelu": {
+   "since": "2025-09-08",
+   "years": 1.23,
+   "value_after_last_funds_change": 1074.52,
+   "copy_growth": 1.0774,
+   "trader_growth": 1.0716,
+   "tracking_total": 0.0055,
+   "tracking_per_year": 0.0044
+  },
+  "robchamow": {
+   "since": "2024-07-04",
+   "years": 2.41,
+   "value_after_last_funds_change": 1000.0,
+   "copy_growth": 1.2742,
+   "trader_growth": 1.2971,
+   "tracking_total": -0.0176,
+   "tracking_per_year": -0.0074
+  }
  }
 }
