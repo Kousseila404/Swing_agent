@@ -110,6 +110,6 @@ if __name__ == "__main__":
         rankings_partitioned(sys.argv[2] if len(sys.argv) > 2 else "LastTwoYears")
     elif what == "rankings_copied":
         # univers élargi : non-PI avec copieurs (pour comparaison)
-        rankings_partitioned("LastTwoYears", "popularInvestor=false&copiersmin=10", "nonpi_copied")
+        rankings_partitioned("LastTwoYears", "popularInvestor=false&copiersmin=1", "nonpi_copied")
     elif what == "gain":
         gains(sys.argv[2] if len(sys.argv) > 2 else "rankings_pi_LastTwoYears.json")
