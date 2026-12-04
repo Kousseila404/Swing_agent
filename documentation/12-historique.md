@@ -168,3 +168,9 @@ sont le déploiement continu).
   VWCE.DE ≈ 3 040 $ (go explicite) ; l'utilisateur passe l'ordre VWCE de
   1 220 € en EUR dans l'app.
 
+## 2026-12-04 — Achat VWCE (ADR-024)
+- 10:35 Paris : 3 030 $ de VWCE.DE exécutés (16,557 parts à 169,40 €,
+  position 3654533782). Cash USD ≈ 1 081 $ (coussin à 3 %). 0992.HK et
+  KMAR.OL clôturées. Reste : l'utilisateur place 1 360 € du compte Cash EUR
+  dans l'app (VWCE, et XEON pour l'apport de 140 €).
+

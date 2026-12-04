@@ -247,3 +247,9 @@ l'utilisateur : le coussin de 20 % reste en **cash USD rémunéré 3 %** sur le
 compte Trading (pas de frais d'achat/vente, le dollar tend à monter face à
 l'euro lors des krachs) ; XEON reste le support des apports en EUR pour le
 mariage. Achat de VWCE (≈ 80 %) prévu à la séance Xetra suivante.
+
+**ADR-024 — achat VWCE (2026-12-04 10:35 Paris)** : 3 030 $ de VWCE.DE au
+marché sur Xetra (ordre 1661327080, position 3654533782), 16,557 parts à
+169,40 €, sans levier ni stop/TP. Cash USD restant ≈ 1 081 $ (coussin). Le
+solde Cash EUR (1 360 €, dont l'apport de 140 €) est placé par l'utilisateur
+dans l'app, en EUR : VWCE, et/ou XEON pour l'apport.
