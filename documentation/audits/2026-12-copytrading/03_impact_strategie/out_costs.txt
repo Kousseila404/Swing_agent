@@ -1,0 +1,21 @@
+Spread aller-retour pondéré (proxy séance) : 0.126 % ; part non-USD des positions : 34 %
+  YALA      spread relevé 2.58 % utilisé 2.58 % poids 2.2 %
+  9503.T    spread relevé 0.66 % utilisé 0.66 % poids 0.6 %
+  CBRS.DE   spread relevé 0.30 % utilisé 0.30 % poids 0.5 %
+  TEP.PA    spread relevé 0.21 % utilisé 0.21 % poids 1.4 %
+  0390.HK   spread relevé 0.19 % utilisé 0.19 % poids 2.2 %
+  GFC.PA    spread relevé 0.16 % utilisé 0.16 % poids 2.9 %
+  RACE      spread relevé 0.15 % utilisé 0.15 % poids 0.9 %
+  NAS.OL    spread relevé 0.15 % utilisé 0.15 % poids 4.2 %
+
+Friction annuelle (en % de la valeur des copies) selon rotation et conversion non-USD par sens :
+rotation/an | conv 0 % | conv 0,15 % | conv 0,5 %
+ 0.5x | 0.24 % | 0.29 % | 0.41 %
+ 1.0x | 0.30 % | 0.40 % | 0.64 %
+ 2.0x | 0.43 % | 0.63 % | 1.11 %
+ 3.0x | 0.55 % | 0.86 % | 1.58 %
+
+Vente des 4 copies (Close) : spread demi-aller 0.063 % ≈ 4 $ ; conversion non-USD 0-0,15 % ≈ 0-3 $ ; commission 0 (copie) 
+Piège « Detach/Keep » puis ventes manuelles : 1 018 positions × 1-2 $ ≈ 1018-1018 $ (HK/Tokyo 2 $) = 17 % des copies
+Réinvestissement en VWCE.DE depuis USD : 0,15 % (frais observés, 02-strategie.md) × 5885 $ ≈ 9 $ ; spread VWCE 0.024 %
+VWCE : TER 0,19-0,22 % (fiche Vanguard ; 0,14 % cité en 05) + spread ≈ 0,02 % ; ~0,2 %/an
